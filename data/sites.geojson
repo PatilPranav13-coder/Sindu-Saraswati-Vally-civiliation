@@ -1,0 +1,263 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "site-harappa",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.87,
+          30.63
+        ]
+      },
+      "properties": {
+        "name": "Harappa",
+        "region": "Punjab",
+        "precision": "approximate",
+        "sourceIds": [
+          "V1940",
+          "MILL",
+          "TABLET",
+          "ISO"
+        ],
+        "major": true,
+        "periods": [
+          "Early",
+          "Mature",
+          "Late"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-mohenjo-daro",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.14,
+          27.33
+        ]
+      },
+      "properties": {
+        "name": "Mohenjo-daro",
+        "region": "Lower Indus",
+        "precision": "approximate",
+        "sourceIds": [
+          "M1931",
+          "M1938",
+          "U138",
+          "GIS",
+          "GINI"
+        ],
+        "major": true,
+        "periods": [
+          "Mature"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-dholavira",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.21,
+          23.89
+        ]
+      },
+      "properties": {
+        "name": "Dholavira",
+        "region": "Gujarat",
+        "precision": "approximate",
+        "sourceIds": [
+          "U1645",
+          "ASI",
+          "WGT"
+        ],
+        "major": true,
+        "periods": [
+          "Early",
+          "Mature",
+          "Late"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-rakhigarhi",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.11,
+          29.29
+        ]
+      },
+      "properties": {
+        "name": "Rakhigarhi",
+        "region": "Ghaggar-Hakra",
+        "precision": "approximate",
+        "sourceIds": [
+          "ASI",
+          "DNA",
+          "PIB"
+        ],
+        "major": true,
+        "periods": [
+          "Early",
+          "Mature"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-lothal",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.25,
+          22.52
+        ]
+      },
+      "properties": {
+        "name": "Lothal",
+        "region": "Gujarat",
+        "precision": "approximate",
+        "sourceIds": [
+          "ASI",
+          "LOT",
+          "GULF"
+        ],
+        "major": false,
+        "periods": [
+          "Mature",
+          "Late"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-kalibangan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.13,
+          29.47
+        ]
+      },
+      "properties": {
+        "name": "Kalibangan",
+        "region": "Ghaggar-Hakra",
+        "precision": "approximate",
+        "sourceIds": [
+          "ASI",
+          "GIO"
+        ],
+        "major": false,
+        "periods": [
+          "Early",
+          "Mature"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-banawali",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.39,
+          29.53
+        ]
+      },
+      "properties": {
+        "name": "Banawali",
+        "region": "Ghaggar-Hakra",
+        "precision": "approximate",
+        "sourceIds": [
+          "ASI",
+          "LAND"
+        ],
+        "major": false,
+        "periods": [
+          "Early",
+          "Mature"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-surkotada",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.83,
+          23.62
+        ]
+      },
+      "properties": {
+        "name": "Surkotada",
+        "region": "Gujarat",
+        "precision": "approximate",
+        "sourceIds": [
+          "ASI"
+        ],
+        "major": false,
+        "periods": [
+          "Mature",
+          "Late"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-chanhudaro",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.32,
+          26.17
+        ]
+      },
+      "properties": {
+        "name": "Chanhudaro",
+        "region": "Lower Indus",
+        "precision": "approximate",
+        "sourceIds": [
+          "MILL",
+          "ERN",
+          "ICIT"
+        ],
+        "major": false,
+        "periods": [
+          "Mature",
+          "Late"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-ganeriwala",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          71,
+          28.97
+        ]
+      },
+      "properties": {
+        "name": "Ganeriwala",
+        "region": "Ghaggar-Hakra",
+        "precision": "approximate",
+        "sourceIds": [
+          "LAND",
+          "ICIT"
+        ],
+        "major": true,
+        "periods": [
+          "Mature"
+        ]
+      }
+    }
+  ]
+}

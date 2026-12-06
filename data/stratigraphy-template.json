@@ -1,0 +1,16 @@
+[
+  {
+    "id": "example-upper",
+    "label": "Teaching example upper context",
+    "source": "Synthetic teaching example, not archaeological evidence",
+    "above": [
+      "example-lower"
+    ]
+  },
+  {
+    "id": "example-lower",
+    "label": "Teaching example lower context",
+    "source": "Synthetic teaching example, not archaeological evidence",
+    "above": []
+  }
+]

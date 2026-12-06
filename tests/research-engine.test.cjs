@@ -1,0 +1,10 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),r=require('../src/research-engine.js');
+const rows=[{segments:[['740','032','000','031'],['740','031']]}];
+test('n-grams do not bridge damage or lines',()=>assert.equal(r.ngramStats(rows,2).total,2));
+test('allograph mappings are explicit',()=>assert.equal(r.ngramStats(rows,1,r.parseAliases('032=740')).counts[0][1],3));
+test('measurement validation and residual',()=>{assert.equal(r.massStats([{id:'a',mass_g:27,source:'fixture'}],13.5).meanRelativeError,0);assert.throws(()=>r.massStats([{mass_g:-1}],13.5))});
+test('stratigraphy rejects cycles',()=>assert.throws(()=>r.validateContexts([{id:'a',label:'A',source:'fixture',above:['a']}])));
+test('stratigraphy levels',()=>assert.equal(r.validateContexts([{id:'a',label:'A',source:'fixture',above:['b']},{id:'b',label:'B',source:'fixture',above:[]}])[0].level,1));
+test('geographic distance',()=>assert.ok(Math.abs(r.hDistance({latitude:0,longitude:0},{latitude:0,longitude:1})-111.195)<.1));
+test('conditional and pooled randomization are reproducible',()=>{for(const m of ['conditional','pooled']){const x=r.experiment(rows,'740',50,42,m);assert.deepEqual(x,r.experiment(rows,'740',50,42,m));assert.ok(x.p>0&&x.p<=1)}});
+test('familywise correction',()=>assert.equal(r.adjustP([{p:.04},{p:.08}])[0].bonferroni,.08));
