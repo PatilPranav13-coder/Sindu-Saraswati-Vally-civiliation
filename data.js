@@ -482,6 +482,34 @@ window.IVC={
       "Site records",
       "https://doam.gov.pk/public/sites/9481",
       "2001"
+    ],
+    [
+      "KEN10",
+      "J. Mark Kenoyer — Measuring the Harappan world: Insights into the Indus order and cosmology",
+      "Science",
+      "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      "2010"
+    ],
+    [
+      "METAPI",
+      "The Metropolitan Museum of Art — Collection API and Open Access",
+      "Museum catalogue",
+      "https://metmuseum.github.io/",
+      "2026"
+    ],
+    [
+      "NMD",
+      "National Museum, New Delhi — Harappan Civilization Gallery",
+      "Museum catalogue",
+      "https://www.nationalmuseumindia.gov.in/en/harappan-civilization",
+      ""
+    ],
+    [
+      "H3D",
+      "Wayne Belcher — Ancient Harappa in 3D",
+      "Architecture",
+      "https://www.harappa.com/slideshows/ancient-harappa-3d",
+      ""
     ]
   ],
   "sites": [
@@ -1217,6 +1245,48 @@ window.IVC={
       "https://www.metmuseum.org/art/collection/search/324720",
       324720,
       null
+    ],
+    [
+      "Ceramic sherd 57.99.3",
+      "Pottery",
+      "Ceramic",
+      "Damb Sadaat, Indus region",
+      "Early to mid-3rd millennium BCE",
+      "Excavation date not stated; acquired by museum 1957",
+      "9.19 × 5.69 cm",
+      "Vessel fragment; original vessel use unknown.",
+      "The Met • 57.99.3",
+      "https://www.metmuseum.org/art/collection/search/324705",
+      324705,
+      null
+    ],
+    [
+      "Early Harappan yellow limestone weight (Mound AB)",
+      "Measurement",
+      "Yellow limestone",
+      "Harappa",
+      "Kot Diji phase, approximately 2800–2600 BCE",
+      "Mound AB, Trench 39 N; associated dated hearths",
+      "9.7 × 9.5 × 7.1 mm",
+      "Published mass: 1.7 g. Published assignment to Hemmy category B",
+      "Present repository not verified",
+      "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      null,
+      null
+    ],
+    [
+      "Early Harappan white quartzite weight (Mound E)",
+      "Measurement",
+      "White quartzite",
+      "Harappa",
+      "Kot Diji phase, approximately 2800–2600 BCE",
+      "Mound E, NW corner, Trench 52",
+      "Not reported",
+      "Published mass: 102.95 g. Published assignment to Hemmy category J; possible reuse as hammerstone/pestle; numerical fit is poor and assignment should be tested",
+      "Present repository not verified",
+      "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      null,
+      null
     ]
   ],
   "types": [
@@ -1381,6 +1451,11 @@ window.IVC={
         "Before the urban civilization",
         "Mehrgarh's long village sequence is an antecedent, not a Mature Harappan city. Its cemetery chronology has recently been revised; Nausharo offers evidence of regional transitions.",
         "UMEH,MUT,PKNAU"
+      ],
+      [
+        "A changing chronology",
+        "Harappa's site-specific subperiods should not be confused with dates for other sites. The Neolithic cemetery boundary modeled for Mehrgarh is a different kind of chronological observation.",
+        "KEN10,MUT"
       ]
     ],
     "science": [
@@ -1413,6 +1488,11 @@ window.IVC={
         "Reading construction measurements",
         "Farmana's report preserves dimensions, context and relative sequence for rooms, walls and possible bathing features. Such evidence supports direct comparative study rather than assuming uniform planning.",
         "FAR08"
+      ],
+      [
+        "Early weight systems",
+        "Two weight-like stone objects described by Kenoyer come from separate sectors of Early Harappan Harappa. A comparative table gives published mean masses for weight classes; the relationship between observed masses and ancient standards must be tested rather than assumed.",
+        "KEN10"
       ]
     ],
     "trade": [
@@ -1435,6 +1515,11 @@ window.IVC={
         "External and coastal settlements",
         "Shortugai in the Oxus region and Balakot near Sonmiani Bay supply evidence for investigating regional interaction. A proposed exchange route is not a directly observed journey.",
         "SHOR,BAL74"
+      ],
+      [
+        "Measurement and exchange",
+        "Weights and scale equipment can be examined as instruments of exchange or administrative control. Their distribution alone cannot determine whether merchants, civic bodies or other institutions operated them.",
+        "KEN10,WGT"
       ]
     ],
     "culture": [
@@ -1462,6 +1547,11 @@ window.IVC={
         "Local lives and regional variability",
         "Farmana's excavated settlement and cemetery reveal domestic activities and mortuary contexts; Balakot's early and mature phases supply a different coastal context. Neither stands for all communities.",
         "FAR08,BAL74"
+      ],
+      [
+        "Craft and manufacturing sequences",
+        "Evidence for chert and agate manufacturing debris can connect bead workshops with weight production. Raw materials, rough blanks, shaping, abrasion and finishing are distinct stages; incomplete sequences should remain open hypotheses.",
+        "KEN10,ERN,TABLET"
       ]
     ],
     "religion": [
@@ -1501,6 +1591,11 @@ window.IVC={
         "Heritage conservation and the surviving record",
         "Archaeological deposits can be lost through cultivation, erosion, salt damage and environmental exposure. UNESCO site records and preservation documentation are essential for distinguishing surviving evidence from modern reconstruction.",
         "U138,U1645,PKPEE"
+      ],
+      [
+        "Preservation as a research problem",
+        "Site erosion, water and salt damage can alter the surviving sample; heritage documentation should be consulted when comparing the preserved dimensions of structures.",
+        "U138,U1645"
       ]
     ],
     "excavations": [

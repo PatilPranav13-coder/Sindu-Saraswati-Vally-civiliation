@@ -569,6 +569,13 @@
       "classification": "Heritage listing",
       "url": "https://whc.unesco.org/en/list/1645/",
       "title": "UNESCO — Dholavira: a Harappan City"
+    },
+    "KEN10": {
+      "author": "J. Mark Kenoyer",
+      "year": 2010,
+      "classification": "Scholarly chapter based on excavation research",
+      "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      "title": "Measuring the Harappan world"
     }
   },
   "claims": [
@@ -1099,6 +1106,38 @@
       "verification": "Government inventory description checked",
       "qualification": "Government inventory point; no excavation extent.",
       "kind": "Reported observation"
+    },
+    {
+      "id": "claim-harappa-ab-39n-weight",
+      "recordId": "weights",
+      "statement": "Kenoyer reports a 1.7 g yellow limestone object from Mound AB, Trench 39 N; associated dated hearths.",
+      "sourceId": "KEN10",
+      "author": "J. Mark Kenoyer",
+      "publicationYear": 2010,
+      "page": "115",
+      "figure": null,
+      "table": null,
+      "section": "Cubical stone weights",
+      "sourceUrl": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      "verification": "Source page and text inspected",
+      "qualification": "Published assignment to Hemmy category B",
+      "kind": "Reported measurement"
+    },
+    {
+      "id": "claim-harappa-e-52-weight",
+      "recordId": "weights",
+      "statement": "Kenoyer reports a 102.95 g white quartzite object from Mound E, NW corner, Trench 52.",
+      "sourceId": "KEN10",
+      "author": "J. Mark Kenoyer",
+      "publicationYear": 2010,
+      "page": "115",
+      "figure": null,
+      "table": null,
+      "section": "Cubical stone weights",
+      "sourceUrl": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      "verification": "Source page and text inspected",
+      "qualification": "Published assignment to Hemmy category J; possible reuse as hammerstone/pestle; numerical fit is poor and assignment should be tested",
+      "kind": "Reported measurement"
     }
   ],
   "recordKinds": {
@@ -1547,6 +1586,62 @@
       "sourceId": "GINI",
       "claimId": "gini-dkg-late",
       "qualification": "Not a radiocarbon date."
+    },
+    {
+      "id": "harappa-2",
+      "siteId": "site-harappa",
+      "label": "Harappa Period 2 (Kot Diji)",
+      "olderBCE": 2800,
+      "youngerBCE": 2600,
+      "type": "Conventional site-phase interval",
+      "sample": null,
+      "laboratory": null,
+      "method": "Published site chronology",
+      "sourceId": "KEN10",
+      "claimId": null,
+      "qualification": "Kenoyer (2010), table 9.1. Conventional phase boundaries, not individual calibrated dates."
+    },
+    {
+      "id": "harappa-3a",
+      "siteId": "site-harappa",
+      "label": "Harappa Period 3A",
+      "olderBCE": 2600,
+      "youngerBCE": 2450,
+      "type": "Conventional site-phase interval",
+      "sample": null,
+      "laboratory": null,
+      "method": "Published site chronology",
+      "sourceId": "KEN10",
+      "claimId": null,
+      "qualification": "Kenoyer (2010), table 9.1. Conventional phase boundaries, not individual calibrated dates."
+    },
+    {
+      "id": "harappa-3b",
+      "siteId": "site-harappa",
+      "label": "Harappa Period 3B",
+      "olderBCE": 2450,
+      "youngerBCE": 2200,
+      "type": "Conventional site-phase interval",
+      "sample": null,
+      "laboratory": null,
+      "method": "Published site chronology",
+      "sourceId": "KEN10",
+      "claimId": null,
+      "qualification": "Kenoyer (2010), table 9.1. Conventional phase boundaries, not individual calibrated dates."
+    },
+    {
+      "id": "harappa-3c",
+      "siteId": "site-harappa",
+      "label": "Harappa Period 3C",
+      "olderBCE": 2200,
+      "youngerBCE": 1900,
+      "type": "Conventional site-phase interval",
+      "sample": null,
+      "laboratory": null,
+      "method": "Published site chronology",
+      "sourceId": "KEN10",
+      "claimId": null,
+      "qualification": "Kenoyer (2010), table 9.1. Conventional phase boundaries, not individual calibrated dates."
     }
   ],
   "corpusRegistry": [
@@ -1632,5 +1727,376 @@
       ]
     }
   ],
-  "notes": "New records paraphrase checked source text. Missing pages, uncertainty, laboratory values and exact loci remain null. Existing articles are not retroactively labelled claim-verified."
+  "notes": "New records paraphrase checked source text. Missing pages, uncertainty, laboratory values and exact loci remain null. Existing articles are not retroactively labelled claim-verified.",
+  "metrology": {
+    "sourceId": "KEN10",
+    "individuals": [
+      {
+        "id": "harappa-ab-39n-weight",
+        "site": "Harappa",
+        "siteId": "site-harappa",
+        "context": "Mound AB, Trench 39 N; associated dated hearths",
+        "period": "Kot Diji phase, approximately 2800–2600 BCE",
+        "material": "Yellow limestone",
+        "shape": "Cubical",
+        "dimensions_mm": [
+          9.7,
+          9.5,
+          7.1
+        ],
+        "mass_g": 1.7,
+        "ratio": 2,
+        "ratioStatus": "Published assignment to Hemmy category B",
+        "instrument": null,
+        "uncertainty_g": null,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, Cubical stone weights",
+        "verification": "Published text and page image checked"
+      },
+      {
+        "id": "harappa-e-52-weight",
+        "site": "Harappa",
+        "siteId": "site-harappa",
+        "context": "Mound E, NW corner, Trench 52",
+        "period": "Kot Diji phase, approximately 2800–2600 BCE",
+        "material": "White quartzite",
+        "shape": "Cubical, rounded edges; one polished face",
+        "dimensions_mm": null,
+        "mass_g": 102.95,
+        "ratio": 160,
+        "ratioStatus": "Published assignment to Hemmy category J; possible reuse as hammerstone/pestle; numerical fit is poor and assignment should be tested",
+        "instrument": null,
+        "uncertainty_g": null,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, Cubical stone weights",
+        "verification": "Published text and page image checked"
+      }
+    ],
+    "classMeans": [
+      {
+        "id": "harp-harappa-A",
+        "series": "HARP Harappa",
+        "category": "A",
+        "ratio": 1,
+        "mass_g": 0.86,
+        "n": 7,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-A",
+        "series": "Vats Harappa",
+        "category": "A",
+        "ratio": 1,
+        "mass_g": 0.95,
+        "n": 1,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-A",
+        "series": "Mackay Mohenjo-daro",
+        "category": "A",
+        "ratio": 1,
+        "mass_g": 0.87,
+        "n": 5,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "harp-harappa-B",
+        "series": "HARP Harappa",
+        "category": "B",
+        "ratio": 2,
+        "mass_g": 1.78,
+        "n": 13,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-B",
+        "series": "Vats Harappa",
+        "category": "B",
+        "ratio": 2,
+        "mass_g": 1.66,
+        "n": 12,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-B",
+        "series": "Mackay Mohenjo-daro",
+        "category": "B",
+        "ratio": 2,
+        "mass_g": 1.77,
+        "n": 13,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "harp-harappa-D",
+        "series": "HARP Harappa",
+        "category": "D",
+        "ratio": 4,
+        "mass_g": 3.52,
+        "n": 12,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-D",
+        "series": "Vats Harappa",
+        "category": "D",
+        "ratio": 4,
+        "mass_g": 3.5,
+        "n": 20,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-D",
+        "series": "Mackay Mohenjo-daro",
+        "category": "D",
+        "ratio": 4,
+        "mass_g": 3.43,
+        "n": 31,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "harp-harappa-E",
+        "series": "HARP Harappa",
+        "category": "E",
+        "ratio": 8,
+        "mass_g": 6.61,
+        "n": 8,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-E",
+        "series": "Vats Harappa",
+        "category": "E",
+        "ratio": 8,
+        "mass_g": 6.83,
+        "n": 27,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-E",
+        "series": "Mackay Mohenjo-daro",
+        "category": "E",
+        "ratio": 8,
+        "mass_g": 6.83,
+        "n": 45,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "harp-harappa-F",
+        "series": "HARP Harappa",
+        "category": "F",
+        "ratio": 16,
+        "mass_g": 13.86,
+        "n": 10,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-F",
+        "series": "Vats Harappa",
+        "category": "F",
+        "ratio": 16,
+        "mass_g": 13.67,
+        "n": 28,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-F",
+        "series": "Mackay Mohenjo-daro",
+        "category": "F",
+        "ratio": 16,
+        "mass_g": 13.73,
+        "n": 91,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "harp-harappa-G",
+        "series": "HARP Harappa",
+        "category": "G",
+        "ratio": 32,
+        "mass_g": 26.7,
+        "n": 7,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-G",
+        "series": "Vats Harappa",
+        "category": "G",
+        "ratio": 32,
+        "mass_g": 27.06,
+        "n": 59,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-G",
+        "series": "Mackay Mohenjo-daro",
+        "category": "G",
+        "ratio": 32,
+        "mass_g": 27.41,
+        "n": 94,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "harp-harappa-H",
+        "series": "HARP Harappa",
+        "category": "H",
+        "ratio": 64,
+        "mass_g": 51.97,
+        "n": 3,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-H",
+        "series": "Vats Harappa",
+        "category": "H",
+        "ratio": 64,
+        "mass_g": 54.73,
+        "n": 18,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-H",
+        "series": "Mackay Mohenjo-daro",
+        "category": "H",
+        "ratio": 64,
+        "mass_g": 54.36,
+        "n": 23,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "harp-harappa-J",
+        "series": "HARP Harappa",
+        "category": "J",
+        "ratio": 160,
+        "mass_g": 120.81,
+        "n": 4,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "vats-harappa-J",
+        "series": "Vats Harappa",
+        "category": "J",
+        "ratio": 160,
+        "mass_g": 130.38,
+        "n": 18,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      },
+      {
+        "id": "mackay-mohenjo-daro-J",
+        "series": "Mackay Mohenjo-daro",
+        "category": "J",
+        "ratio": 160,
+        "mass_g": 136.02,
+        "n": 11,
+        "source": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+        "locator": "p. 115, table 9.3",
+        "uncertainty_g": null,
+        "kind": "Published group mean, not individual specimen"
+      }
+    ],
+    "qualification": "Two individually described excavated objects and a selection of common class means. Published class assignments are inputs, not independent proof of standardization. The groups may not be independent random samples; counts do not imply raw observations."
+  },
+  "modelSources": [
+    {
+      "id": "bm-seal-external",
+      "title": "Seal from Mohenjo-daro, British Museum",
+      "creator": "Alessandro Ceccarelli",
+      "date": "2015-09-29",
+      "accession": "1947,0416.2",
+      "source": "https://sketchfab.com/3d-models/seal-mohenjo-daro-british-museum-ea4f061f0a4e4d08b67ac1926877347c",
+      "provenance": "External creator-published 3D model identified by museum accession; acquisition technique, measurement accuracy and redistribution rights not independently verified.",
+      "rights": "View at original host; no asset redistribution."
+    },
+    {
+      "id": "harappa-reconstruction",
+      "title": "Ancient Harappa in 3D",
+      "creator": "Wayne Belcher / HARP context",
+      "source": "https://www.harappa.com/slideshows/ancient-harappa-3d",
+      "provenance": "Published excavation-informed visualization, not a scan. External slideshow.",
+      "rights": "View at original host; no reproduction."
+    }
+  ],
+  "revision": {
+    "baseline": "5b12344455e5f1d7c4a9c0cc9819624a9f1a056a",
+    "date": "2026-12-06",
+    "notes": [
+      "Added two sourced individual weight records and 24 published group means.",
+      "Added five source-checked museum catalogue objects.",
+      "Added four conventional Harappa phase intervals."
+    ],
+    "previousCounts": {
+      "sites": 29,
+      "artifacts": 22,
+      "sources": 69,
+      "claims": 33
+    }
+  }
 }

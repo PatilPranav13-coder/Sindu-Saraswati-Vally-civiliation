@@ -484,6 +484,34 @@
       "category": "Site records",
       "url": "https://doam.gov.pk/public/sites/9481",
       "publicationDate": "2001"
+    },
+    {
+      "id": "KEN10",
+      "title": "J. Mark Kenoyer — Measuring the Harappan world: Insights into the Indus order and cosmology",
+      "category": "Science",
+      "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      "publicationDate": "2010"
+    },
+    {
+      "id": "METAPI",
+      "title": "The Metropolitan Museum of Art — Collection API and Open Access",
+      "category": "Museum catalogue",
+      "url": "https://metmuseum.github.io/",
+      "publicationDate": "2026"
+    },
+    {
+      "id": "NMD",
+      "title": "National Museum, New Delhi — Harappan Civilization Gallery",
+      "category": "Museum catalogue",
+      "url": "https://www.nationalmuseumindia.gov.in/en/harappan-civilization",
+      "publicationDate": null
+    },
+    {
+      "id": "H3D",
+      "title": "Wayne Belcher — Ancient Harappa in 3D",
+      "category": "Architecture",
+      "url": "https://www.harappa.com/slideshows/ancient-harappa-3d",
+      "publicationDate": null
     }
   ],
   "sites": [
@@ -1419,6 +1447,58 @@
       "sourceUrl": "https://www.metmuseum.org/art/collection/search/324720",
       "museumObjectId": 324720,
       "mediaId": null
+    },
+    {
+      "id": "artifact-ceramic-sherd-57-99-3-the-met-57-99-3",
+      "name": "Ceramic sherd 57.99.3",
+      "category": "Pottery",
+      "material": "Ceramic",
+      "findspot": "Damb Sadaat, Indus region",
+      "siteIds": [],
+      "dateDescription": "Early to mid-3rd millennium BCE",
+      "discovery": "Excavation date not stated; acquired by museum 1957",
+      "dimensions": "9.19 × 5.69 cm",
+      "interpretation": "Vessel fragment; original vessel use unknown.",
+      "collection": "The Met • 57.99.3",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/324705",
+      "museumObjectId": 324705,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-early-harappan-yellow-limestone-weight-mound-ab-present-repository-not-verified",
+      "name": "Early Harappan yellow limestone weight (Mound AB)",
+      "category": "Measurement",
+      "material": "Yellow limestone",
+      "findspot": "Harappa",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "dateDescription": "Kot Diji phase, approximately 2800–2600 BCE",
+      "discovery": "Mound AB, Trench 39 N; associated dated hearths",
+      "dimensions": "9.7 × 9.5 × 7.1 mm",
+      "interpretation": "Published mass: 1.7 g. Published assignment to Hemmy category B",
+      "collection": "Present repository not verified",
+      "sourceUrl": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      "museumObjectId": null,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-early-harappan-white-quartzite-weight-mound-e-present-repository-not-verified",
+      "name": "Early Harappan white quartzite weight (Mound E)",
+      "category": "Measurement",
+      "material": "White quartzite",
+      "findspot": "Harappa",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "dateDescription": "Kot Diji phase, approximately 2800–2600 BCE",
+      "discovery": "Mound E, NW corner, Trench 52",
+      "dimensions": "Not reported",
+      "interpretation": "Published mass: 102.95 g. Published assignment to Hemmy category J; possible reuse as hammerstone/pestle; numerical fit is poor and assignment should be tested",
+      "collection": "Present repository not verified",
+      "sourceUrl": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
+      "museumObjectId": null,
+      "mediaId": null
     }
   ],
   "media": [
@@ -1760,6 +1840,16 @@
       ]
     },
     {
+      "id": "topic-about-a-changing-chronology",
+      "section": "about",
+      "title": "A changing chronology",
+      "description": "Harappa's site-specific subperiods should not be confused with dates for other sites. The Neolithic cemetery boundary modeled for Mehrgarh is a different kind of chronological observation.",
+      "sourceIds": [
+        "KEN10",
+        "MUT"
+      ]
+    },
+    {
       "id": "topic-science-engineered-drill-material",
       "section": "science",
       "title": "Engineered drill material",
@@ -1816,6 +1906,15 @@
       ]
     },
     {
+      "id": "topic-science-early-weight-systems",
+      "section": "science",
+      "title": "Early weight systems",
+      "description": "Two weight-like stone objects described by Kenoyer come from separate sectors of Early Harappan Harappa. A comparative table gives published mean masses for weight classes; the relationship between observed masses and ancient standards must be tested rather than assumed.",
+      "sourceIds": [
+        "KEN10"
+      ]
+    },
+    {
       "id": "topic-trade-a-connected-world",
       "section": "trade",
       "title": "A connected world",
@@ -1854,6 +1953,16 @@
       "sourceIds": [
         "SHOR",
         "BAL74"
+      ]
+    },
+    {
+      "id": "topic-trade-measurement-and-exchange",
+      "section": "trade",
+      "title": "Measurement and exchange",
+      "description": "Weights and scale equipment can be examined as instruments of exchange or administrative control. Their distribution alone cannot determine whether merchants, civic bodies or other institutions operated them.",
+      "sourceIds": [
+        "KEN10",
+        "WGT"
       ]
     },
     {
@@ -1906,6 +2015,17 @@
       "sourceIds": [
         "FAR08",
         "BAL74"
+      ]
+    },
+    {
+      "id": "topic-culture-craft-and-manufacturing-sequences",
+      "section": "culture",
+      "title": "Craft and manufacturing sequences",
+      "description": "Evidence for chert and agate manufacturing debris can connect bead workshops with weight production. Raw materials, rough blanks, shaping, abrasion and finishing are distinct stages; incomplete sequences should remain open hypotheses.",
+      "sourceIds": [
+        "KEN10",
+        "ERN",
+        "TABLET"
       ]
     },
     {
@@ -1976,6 +2096,16 @@
         "U138",
         "U1645",
         "PKPEE"
+      ]
+    },
+    {
+      "id": "topic-decline-preservation-as-a-research-problem",
+      "section": "decline",
+      "title": "Preservation as a research problem",
+      "description": "Site erosion, water and salt damage can alter the surviving sample; heritage documentation should be consulted when comparing the preserved dimensions of structures.",
+      "sourceIds": [
+        "U138",
+        "U1645"
       ]
     },
     {
