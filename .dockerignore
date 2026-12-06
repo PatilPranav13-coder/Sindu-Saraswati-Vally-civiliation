@@ -1,0 +1,9 @@
+.git
+private-data
+*.sqlite3*
+*.db*
+.env
+__pycache__
+node_modules
+playwright-report
+test-results
