@@ -258,6 +258,495 @@
           "Mature"
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "site-mehrgarh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.6068,
+          29.4163
+        ]
+      },
+      "properties": {
+        "name": "Mehrgarh",
+        "region": "Balochistan",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKMEH",
+          "UMEH",
+          "MUT"
+        ],
+        "major": false,
+        "periods": [
+          "Neolithic antecedent"
+        ],
+        "settlementType": "Neolithic / Chalcolithic antecedent",
+        "coordinateQualification": "DOAM inventory position. UNESCO tentative-list coordinates differ substantially (29.2125, 67.6708); unresolved. No precise mound survey claimed."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-kot-diji",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.7046,
+          27.3483
+        ]
+      },
+      "properties": {
+        "name": "Kot Diji",
+        "region": "Lower Indus",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKKOT"
+        ],
+        "major": false,
+        "periods": [
+          "Early"
+        ],
+        "settlementType": "Pre-urban settlement",
+        "coordinateQualification": "Government inventory coordinates rounded; exact trench location not verified."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-nausharo",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.5964,
+          29.3588
+        ]
+      },
+      "properties": {
+        "name": "Nausharo",
+        "region": "Balochistan",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKNAU",
+          "UMEH"
+        ],
+        "major": false,
+        "periods": [
+          "Early",
+          "Mature"
+        ],
+        "settlementType": "Multiperiod settlement",
+        "coordinateQualification": "Government inventory position; no trench-level precision."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-bhirrana",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.55,
+          29.55
+        ]
+      },
+      "properties": {
+        "name": "Bhirrana",
+        "region": "Ghaggar-Hakra",
+        "precision": "approximate",
+        "sourceIds": [
+          "BHIR"
+        ],
+        "major": false,
+        "periods": [
+          "Early",
+          "Mature"
+        ],
+        "settlementType": "Multiperiod settlement",
+        "coordinateQualification": "Article gives coordinates to the nearest minute; reported chronology is study-specific."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-farmana",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3083,
+          29.0406
+        ]
+      },
+      "properties": {
+        "name": "Farmana",
+        "region": "Ghaggar-Hakra",
+        "precision": "approximate",
+        "sourceIds": [
+          "FAR08",
+          "ISO"
+        ],
+        "major": false,
+        "periods": [
+          "Early",
+          "Mature"
+        ],
+        "settlementType": "Settlement and cemetery",
+        "coordinateQualification": "Approximate datum from Shinde et al. (2008), fig. 7; not individual findspots."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-balakot",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.725,
+          25.475
+        ]
+      },
+      "properties": {
+        "name": "Balakot",
+        "region": "Makran coast",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKBAL",
+          "BAL74"
+        ],
+        "major": false,
+        "periods": [
+          "Early",
+          "Mature"
+        ],
+        "settlementType": "Coastal settlement",
+        "coordinateQualification": "Government inventory area is total site extent, not excavated area."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-sutkagen-dor",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.9667,
+          25.5167
+        ]
+      },
+      "properties": {
+        "name": "Sutkagen Dor",
+        "region": "Makran coast",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKSUT"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Western settlement / possible exchange node",
+        "coordinateQualification": "Inventory position only; other published map positions differ."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-shortugai",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69.5112,
+          37.3114
+        ]
+      },
+      "properties": {
+        "name": "Shortugai",
+        "region": "Oxus region",
+        "precision": "approximate",
+        "sourceIds": [
+          "SHOR",
+          "SHORMAP"
+        ],
+        "major": false,
+        "periods": [
+          "Mature"
+        ],
+        "settlementType": "External Harappan-associated settlement",
+        "coordinateQualification": "OSM mapped feature via Mapcarta, secondary; exact surveyed location unverified."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-amri",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.0163,
+          25.1743
+        ]
+      },
+      "properties": {
+        "name": "Amri",
+        "region": "Lower Indus",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKAMR",
+          "AMR22"
+        ],
+        "major": false,
+        "periods": [
+          "Early",
+          "Mature",
+          "Late"
+        ],
+        "settlementType": "Multiperiod mound",
+        "coordinateQualification": "Government inventory coordinates conflict with another secondary Amri gazetteer; location remains provisional."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-daimabad",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.7008,
+          19.5103
+        ]
+      },
+      "properties": {
+        "name": "Daimabad",
+        "region": "Deccan",
+        "precision": "approximate",
+        "sourceIds": [
+          "DAI86",
+          "DAIMAP"
+        ],
+        "major": false,
+        "periods": [
+          "Late"
+        ],
+        "settlementType": "Regional Late Harappan-associated settlement",
+        "coordinateQualification": "Secondary mapped locality; trench positions and exact site limits unverified."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-rehman-dheri",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.8183,
+          31.9967
+        ]
+      },
+      "properties": {
+        "name": "Rehman Dheri",
+        "region": "Gomal plain",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKREH"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Bronze Age settlement",
+        "coordinateQualification": "Rectangular extent estimated from reported bounding dimensions; not excavated area."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-peer-surahayo",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.8,
+          27.3833
+        ]
+      },
+      "properties": {
+        "name": "Peer Surahayo",
+        "region": "Lower Indus",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKPEE"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed settlement",
+        "coordinateQualification": "Survey inventory; excavated area not reported."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-ml-1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.6263,
+          30.3474
+        ]
+      },
+      "properties": {
+        "name": "ML-1",
+        "region": "Northern Balochistan",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKML1"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed settlement",
+        "coordinateQualification": "Reported survey extent, not excavation area; phase assignment remains broad."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-dsl-1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.1114,
+          30.5499
+        ]
+      },
+      "properties": {
+        "name": "DSL-1",
+        "region": "Northern Balochistan",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKDSL1"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed settlement",
+        "coordinateQualification": "Reported survey extent, not excavation area."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-dsl-2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.1152,
+          30.5499
+        ]
+      },
+      "properties": {
+        "name": "DSL-2",
+        "region": "Northern Balochistan",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKDSL2"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed settlement",
+        "coordinateQualification": "Reported survey extent, not excavation area."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-dsl-4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.1256,
+          30.5477
+        ]
+      },
+      "properties": {
+        "name": "DSL-4",
+        "region": "Northern Balochistan",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKDSL4"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed settlement",
+        "coordinateQualification": "Reported survey extent, not excavation area."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-dsl-5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.1236,
+          30.5578
+        ]
+      },
+      "properties": {
+        "name": "DSL-5",
+        "region": "Northern Balochistan",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKDSL5"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed settlement",
+        "coordinateQualification": "Reported survey extent, not excavation area."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-baga-kot",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.5835,
+          32.764
+        ]
+      },
+      "properties": {
+        "name": "Baga Kot",
+        "region": "Salt Range",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKBAG"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed early regional settlement",
+        "coordinateQualification": "Government inventory point; no excavation extent."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site-ratta-churra",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.273,
+          32.9248
+        ]
+      },
+      "properties": {
+        "name": "Ratta Churra",
+        "region": "Salt Range",
+        "precision": "approximate",
+        "sourceIds": [
+          "PKRAT"
+        ],
+        "major": false,
+        "periods": [
+          "Regional/uncertain"
+        ],
+        "settlementType": "Surveyed early regional settlement",
+        "coordinateQualification": "Government inventory point; no excavation extent."
+      }
     }
   ]
 }

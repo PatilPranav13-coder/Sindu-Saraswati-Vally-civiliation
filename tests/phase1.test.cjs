@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f
 const ctx=vm.createContext({window:{}});
 for(const f of ['data.js','encyclopedia-data.js'])vm.runInContext(read(f),ctx,{filename:f});
 const d=JSON.parse(JSON.stringify(ctx.window.IVC)),e=JSON.parse(JSON.stringify(ctx.window.IVC_ENC));
-test('archive references, coordinates, records and photo metadata validate',()=>{const r=model.validateArchive(d,e);assert.deepEqual(r.errors,[]);assert.ok(e.length>=29);assert.equal(d.sites.length,10)});
+test('archive references, coordinates, records and photo metadata validate',()=>{const r=model.validateArchive(d,e);assert.deepEqual(r.errors,[]);assert.ok(e.length>=29);assert.ok(d.sites.length>=29)});
 test('structured export has not drifted from canonical data',()=>assert.deepEqual(model.normalizeArchive(d,e),JSON.parse(read('data/archive.json'))));
 test('unknown references, invalid coordinates and unsafe URLs fail validation',()=>{const bad=structuredClone(d);bad.sites[0][9]='UNKNOWN';bad.sites[0][2]=200;bad.refs[0][3]='javascript:alert(1)';assert.ok(model.validateArchive(bad,e).errors.length>=3)});
 test('preferred terminology, original academic terminology and artifact lookup work',()=>{const ix=model.buildSearchIndex(d,e,{home:'Home',about:'Sindhu–Saraswati Civilization'});for(const q of ['Sindhu Saraswati Valley','Indus Valley'])assert.ok(model.findMatches(ix,q).some(r=>r.route==='about'));assert.ok(model.findMatches(ix,'Priest-King').some(r=>r.route==='object-priest-king'));assert.ok(model.findMatches(ix,'Great Bath').some(r=>r.route==='object-great-bath'));assert.deepEqual(model.findMatches(ix,''),[])});

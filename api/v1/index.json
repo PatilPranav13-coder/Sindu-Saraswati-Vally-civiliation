@@ -7,7 +7,8 @@
     "sites": "../../data/sites.geojson",
     "research": "../../data/research-records.json",
     "corpusSource": "https://github.com/sheoran1/indus_valley_script_corpus/blob/30308260d8da50151a79185c9e98404db9da331a/inscriptions.csv",
-    "paper": "../../research-paper.pdf"
+    "paper": "../../research-paper.pdf",
+    "evidence": "../../data/evidence-ledger.json"
   },
   "note": "No authentication required for public read-only records. Original source rights apply."
 }

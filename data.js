@@ -314,6 +314,174 @@ window.IVC={
       "Technology",
       "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202005%20Faience%20Workshop.pdf",
       "2005"
+    ],
+    [
+      "PKMEH",
+      "Pakistan Department of Archaeology and Museums — Mehrgarh",
+      "Site records",
+      "https://doam.gov.pk/public/sites/8911",
+      ""
+    ],
+    [
+      "UMEH",
+      "Archaeological Site of Mehrgarh — Pakistan tentative-list submission",
+      "Site records",
+      "https://whc.unesco.org/en/tentativelists/1876/",
+      "2004"
+    ],
+    [
+      "PKKOT",
+      "Pakistan Department of Archaeology and Museums — Diji-Ji-Takri Remains",
+      "Site records",
+      "https://doam.gov.pk/public/sites/5205",
+      "2015"
+    ],
+    [
+      "PKNAU",
+      "Pakistan Department of Archaeology and Museums — Nausharo",
+      "Site records",
+      "https://doam.gov.pk/public/sites/8927",
+      ""
+    ],
+    [
+      "BHIR",
+      "Sarkar et al. — Oxygen isotope in archaeological bioapatites from India",
+      "Environment",
+      "https://doi.org/10.1038/srep26555",
+      "2016"
+    ],
+    [
+      "FAR08",
+      "Shinde, Osada, Uesugi & Kumar — A Report on Excavations at Farmana 2007–08",
+      "Excavations",
+      "https://www.academia.edu/695516/A_Report_on_Excavations_at_Farmana_2007_08",
+      "2008"
+    ],
+    [
+      "PKBAL",
+      "Pakistan Department of Archaeology and Museums — Balakot (Lasbela)",
+      "Site records",
+      "https://doam.gov.pk/public/sites/8750",
+      ""
+    ],
+    [
+      "BAL74",
+      "Dales — Excavations at Balakot, Pakistan, 1973",
+      "Excavations",
+      "https://doi.org/10.1179/jfa.1974.1.1-2.3",
+      "1974"
+    ],
+    [
+      "PKSUT",
+      "Pakistan Department of Archaeology and Museums — Sutkagen-Dor",
+      "Site records",
+      "https://doam.gov.pk/public/sites/8639",
+      "1990"
+    ],
+    [
+      "SHOR",
+      "Dupree — Notes on Shortugai: A Harappan Site in Northern Afghanistan",
+      "Site records",
+      "https://www.harappa.com/content/notes-shortugai-harappan-site-northern-afghanistan",
+      ""
+    ],
+    [
+      "SHORMAP",
+      "Shortugai — mapped archaeological feature",
+      "Site records",
+      "https://mapcarta.com/N2551946042",
+      ""
+    ],
+    [
+      "PKAMR",
+      "Pakistan Department of Archaeology and Museums — Amri Mound",
+      "Site records",
+      "https://doam.gov.pk/public/sites/5154",
+      "2015"
+    ],
+    [
+      "AMR22",
+      "Amri Mound, Jamshoro — Directorate General of Antiquities, Sindh",
+      "Site records",
+      "https://antiquities.sindhculture.gov.pk/tour/amri-mound-jamshoro/",
+      "2022"
+    ],
+    [
+      "DAI86",
+      "Sali — Daimabad, 1976–79",
+      "Excavations",
+      "https://books.google.com/books/about/Daimabad_1976_79.html?id=HoQMAQAAMAAJ",
+      "1986"
+    ],
+    [
+      "DAIMAP",
+      "Daimabad — mapped locality and archaeological site",
+      "Site records",
+      "https://en.wikipedia.org/wiki/Daimabad",
+      ""
+    ],
+    [
+      "PKREH",
+      "Pakistan Department of Archaeology and Museums — Rehman Dheri",
+      "Site records",
+      "https://doam.gov.pk/public/sites/4696",
+      "2005"
+    ],
+    [
+      "PKPEE",
+      "Pakistan Department of Archaeology and Museums — Peer Surahayo",
+      "Site records",
+      "https://doam.gov.pk/public/sites/7222",
+      "2014"
+    ],
+    [
+      "PKML1",
+      "Pakistan Department of Archaeology and Museums — ML-1",
+      "Site records",
+      "https://doam.gov.pk/public/sites/9089",
+      "2018"
+    ],
+    [
+      "PKDSL1",
+      "Pakistan Department of Archaeology and Museums — DSL-1",
+      "Site records",
+      "https://doam.gov.pk/public/sites/9084",
+      "2018"
+    ],
+    [
+      "PKDSL2",
+      "Pakistan Department of Archaeology and Museums — DSL-2",
+      "Site records",
+      "https://doam.gov.pk/public/sites/9085",
+      "2018"
+    ],
+    [
+      "PKDSL4",
+      "Pakistan Department of Archaeology and Museums — DSL-4",
+      "Site records",
+      "https://doam.gov.pk/public/sites/9086",
+      "2018"
+    ],
+    [
+      "PKDSL5",
+      "Pakistan Department of Archaeology and Museums — DSL-5",
+      "Site records",
+      "https://doam.gov.pk/public/sites/9088",
+      "2018"
+    ],
+    [
+      "PKBAG",
+      "Pakistan Department of Archaeology and Museums — Baga Kot",
+      "Site records",
+      "https://doam.gov.pk/public/sites/9472",
+      "2001"
+    ],
+    [
+      "PKRAT",
+      "Pakistan Department of Archaeology and Museums — Ratta Churra",
+      "Site records",
+      "https://doam.gov.pk/public/sites/9481",
+      "2001"
     ]
   ],
   "sites": [
@@ -445,6 +613,253 @@ window.IVC={
       "Surface material; comprehensive artifact inventory unavailable.",
       "What knowledge is lost when a city remains unexcavated?",
       "LAND,ICIT",
+      ""
+    ],
+    [
+      "Mehrgarh",
+      "Kachhi, Balochistan, Pakistan",
+      29.4163,
+      67.6068,
+      "Balochistan",
+      "French mission directed by J.-F. Jarrige; long Neolithic and Chalcolithic sequence.",
+      "Mud-brick architecture, storage interpretations and formal cemeteries.",
+      "Early farming evidence and burial assemblages.",
+      "How did village lifeways precede urbanism?",
+      "PKMEH,UMEH,MUT",
+      ""
+    ],
+    [
+      "Kot Diji",
+      "Khairpur, Sindh, Pakistan",
+      27.3483,
+      68.7046,
+      "Lower Indus",
+      "F. A. Khan excavated the prehistoric Diji-Ji-Takri remains.",
+      "Chalcolithic mound distinct from the adjacent eighteenth-century fort.",
+      "Pre-Harappan cultural assemblages; detailed catalogue not transcribed.",
+      "How did regional traditions change before urbanism?",
+      "PKKOT",
+      ""
+    ],
+    [
+      "Nausharo",
+      "Kachhi, Balochistan, Pakistan",
+      29.3588,
+      67.5964,
+      "Balochistan",
+      "French archaeological research in the Kachhi plain; detailed field chronology requires primary report review.",
+      "Four cultural periods reported in the inventory, including residential structures.",
+      "Ceramics, figurines and Harappan seals.",
+      "How did local traditions and urban networks interact?",
+      "PKNAU,UMEH",
+      ""
+    ],
+    [
+      "Bhirrana",
+      "Fatehabad, Haryana, India",
+      29.55,
+      75.55,
+      "Ghaggar-Hakra",
+      "Excavations in the 2000s; 2016 isotope study discusses cultural levels and reported dates.",
+      "Multiple cultural levels from early regional traditions through Harappan occupation.",
+      "Archaeological bioapatite and dated samples discussed by Sarkar et al.",
+      "How should different dating methods be compared?",
+      "BHIR",
+      ""
+    ],
+    [
+      "Farmana",
+      "Rohtak, Haryana, India",
+      29.0406,
+      76.3083,
+      "Ghaggar-Hakra",
+      "Shinde, Osada, Uesugi and Kumar published the 2007–08 excavation report; see its chapters II–VII.",
+      "Main mound with residential complexes, a main street and cemetery; published stepped sequence of index trenches.",
+      "Pottery, copper bangles, structures and burial evidence.",
+      "How can a precisely recorded context constrain interpretation?",
+      "FAR08,ISO",
+      ""
+    ],
+    [
+      "Balakot",
+      "Las Bela / Hub region, Balochistan, Pakistan",
+      25.475,
+      66.725,
+      "Makran coast",
+      "Dales reports excavations in winter 1973–74.",
+      "Early Indus period below Mature Harappan occupation.",
+      "Regional ceramics and coastal archaeological evidence.",
+      "How did maritime livelihoods and exchange develop?",
+      "PKBAL,BAL74",
+      ""
+    ],
+    [
+      "Sutkagen Dor",
+      "Near Suntsar, Makran, Balochistan, Pakistan",
+      25.5167,
+      61.9667,
+      "Makran coast",
+      "Government inventory cites Besenval and Sanlaville’s 1990 survey.",
+      "Settlement partly on a rock outcrop near the Dasht river.",
+      "Find-level catalogue not verified for this record.",
+      "Was this a coastal exchange node or another type of settlement?",
+      "PKSUT",
+      ""
+    ],
+    [
+      "Shortugai",
+      "Takhar, Afghanistan",
+      37.3114,
+      69.5112,
+      "Oxus region",
+      "Dupree discusses the Harappan settlement in the Oxus region; excavation seasons not independently checked.",
+      "Northern settlement associated with long-distance contacts.",
+      "Harappan material and potential connections to lapis exchange; specific find records need primary review.",
+      "What evidence can distinguish trade from migration?",
+      "SHOR,SHORMAP",
+      ""
+    ],
+    [
+      "Amri",
+      "Jamshoro, Sindh, Pakistan",
+      25.1743,
+      68.0163,
+      "Lower Indus",
+      "N. G. Majumdar reported the remains in 1929; J.-M. Casal excavated 1959–62.",
+      "Government summary records pre-Harappan pottery below Harappan deposits and later occupation.",
+      "Distinctive Amri ceramics; sequence and later admixture need report-level review.",
+      "What does stratigraphic continuity tell us about cultural change?",
+      "PKAMR,AMR22",
+      ""
+    ],
+    [
+      "Daimabad",
+      "Ahilyanagar (Ahmednagar), Maharashtra, India",
+      19.5103,
+      74.7008,
+      "Deccan",
+      "S. A. Sali’s excavation monograph (1986) records the Chalcolithic site; ASI field history requires full report review.",
+      "Multiperiod Deccan site, including a Late Harappan-associated phase.",
+      "Regional ceramics and other Chalcolithic finds; famous metal hoard attribution is not asserted here.",
+      "How did Harappan-related material reach the Deccan?",
+      "DAI86,DAIMAP",
+      ""
+    ],
+    [
+      "Rehman Dheri",
+      "Dera Ismail Khan, Khyber Pakhtunkhwa, Pakistan",
+      31.9967,
+      70.8183,
+      "Gomal plain",
+      "Government inventory cites 2003 Gomal survey published in 2005.",
+      "Reported mound extent 600 by 450 metres, preserved height 7 metres.",
+      "Surface pottery, stone tools, bangles and figurines.",
+      "What can a survey reveal before excavation?",
+      "PKREH",
+      ""
+    ],
+    [
+      "Peer Surahayo",
+      "Khairpur, Sindh, Pakistan",
+      27.3833,
+      68.8,
+      "Lower Indus",
+      "Inventory cites regional Kot Dijian settlement survey (2014–15).",
+      "Two small mounds; one reportedly altered by cultivation.",
+      "Surface Kot Dijian and Indus pottery, terracotta, chert and grinding stones.",
+      "How does cultivation alter settlement evidence?",
+      "PKPEE",
+      ""
+    ],
+    [
+      "ML-1",
+      "Loralai, Balochistan, Pakistan",
+      30.3474,
+      68.6263,
+      "Northern Balochistan",
+      "2018 Bori transect survey, cited by government inventory.",
+      "Surveyed site with reported extent of 105,000 square metres.",
+      "Kot Diji and Harappan-associated surface evidence.",
+      "How should survey discoveries be compared with excavated cities?",
+      "PKML1",
+      ""
+    ],
+    [
+      "DSL-1",
+      "Loralai, Balochistan, Pakistan",
+      30.5499,
+      68.1114,
+      "Northern Balochistan",
+      "2018 Bori transect survey, cited by government inventory.",
+      "Reported survey extent of 48,000 square metres.",
+      "Kot Diji and Harappan-associated surface evidence.",
+      "How extensive was regional settlement?",
+      "PKDSL1",
+      ""
+    ],
+    [
+      "DSL-2",
+      "Loralai, Balochistan, Pakistan",
+      30.5499,
+      68.1152,
+      "Northern Balochistan",
+      "2018 Bori transect survey, cited by government inventory.",
+      "Reported survey extent of 40,000 square metres.",
+      "Kot Diji and Harappan-associated surface evidence.",
+      "Can nearby surveyed sites be securely synchronized?",
+      "PKDSL2",
+      ""
+    ],
+    [
+      "DSL-4",
+      "Loralai, Balochistan, Pakistan",
+      30.5477,
+      68.1256,
+      "Northern Balochistan",
+      "2018 Bori transect survey, cited by government inventory.",
+      "Reported survey extent of 18,000 square metres.",
+      "Kot Diji and Harappan-associated surface evidence.",
+      "What regional settlement sizes are actually documented?",
+      "PKDSL4",
+      ""
+    ],
+    [
+      "DSL-5",
+      "Loralai, Balochistan, Pakistan",
+      30.5578,
+      68.1236,
+      "Northern Balochistan",
+      "2018 Bori transect survey, cited by government inventory.",
+      "Reported survey extent of 800 square metres.",
+      "Kot Diji and Harappan-associated surface evidence.",
+      "How should a small survey findspot be classified?",
+      "PKDSL5",
+      ""
+    ],
+    [
+      "Baga Kot",
+      "Chakwal, Punjab, Pakistan",
+      32.764,
+      72.5835,
+      "Salt Range",
+      "Inventory cites S. R. Dar’s 2001 research on pre- and Early Harappan evidence.",
+      "Archaeological settlement associated with the Kot Diji phase.",
+      "Detailed find list not transcribed.",
+      "How did the Salt Range participate in early regional networks?",
+      "PKBAG",
+      ""
+    ],
+    [
+      "Ratta Churra",
+      "Chakwal, Punjab, Pakistan",
+      32.9248,
+      72.273,
+      "Salt Range",
+      "Inventory cites S. R. Dar’s 2001 research on pre- and Early Harappan evidence.",
+      "Settlement associated with Kot Diji phase.",
+      "Detailed find list not transcribed.",
+      "How can archaeological survey coverage bias settlement counts?",
+      "PKRAT",
       ""
     ]
   ],
@@ -961,6 +1376,11 @@ window.IVC={
         "A question of order",
         "Shared weights, craft conventions and urban infrastructure suggest coordination. Political authority is poorly understood, and lack of obvious royal monuments does not establish an egalitarian society.",
         "WGT,GREEN,GINI"
+      ],
+      [
+        "Before the urban civilization",
+        "Mehrgarh's long village sequence is an antecedent, not a Mature Harappan city. Its cemetery chronology has recently been revised; Nausharo offers evidence of regional transitions.",
+        "UMEH,MUT,PKNAU"
       ]
     ],
     "science": [
@@ -988,6 +1408,11 @@ window.IVC={
         "Copper metallurgy and ceramics",
         "Metal procurement and fabrication, kiln-based pottery production, glazing and specialized drilling reveal skilled workers; the organization of production varied.",
         "METAL,MILL"
+      ],
+      [
+        "Reading construction measurements",
+        "Farmana's report preserves dimensions, context and relative sequence for rooms, walls and possible bathing features. Such evidence supports direct comparative study rather than assuming uniform planning.",
+        "FAR08"
       ]
     ],
     "trade": [
@@ -1005,6 +1430,11 @@ window.IVC={
         "Sealings as evidence",
         "Lothal clay sealings invite hypotheses about administrative archives, but absence of readable labels prevents definite assignments of offices or commodities.",
         "LOT,SEM"
+      ],
+      [
+        "External and coastal settlements",
+        "Shortugai in the Oxus region and Balakot near Sonmiani Bay supply evidence for investigating regional interaction. A proposed exchange route is not a directly observed journey.",
+        "SHOR,BAL74"
       ]
     ],
     "culture": [
@@ -1027,6 +1457,11 @@ window.IVC={
         "Burial",
         "Mortuary treatment varies; grave goods and body position are evidence, not a direct transcript of belief.",
         "ISO,DIS"
+      ],
+      [
+        "Local lives and regional variability",
+        "Farmana's excavated settlement and cemetery reveal domestic activities and mortuary contexts; Balakot's early and mature phases supply a different coastal context. Neither stands for all communities.",
+        "FAR08,BAL74"
       ]
     ],
     "religion": [
@@ -1061,6 +1496,11 @@ window.IVC={
         "Resilience hypothesis",
         "Mixed cropping may have helped populations adapt during de-urbanization. Test this with directly dated plant remains across occupation phases at the same site.",
         "PET,LAND"
+      ],
+      [
+        "Heritage conservation and the surviving record",
+        "Archaeological deposits can be lost through cultivation, erosion, salt damage and environmental exposure. UNESCO site records and preservation documentation are essential for distinguishing surviving evidence from modern reconstruction.",
+        "U138,U1645,PKPEE"
       ]
     ],
     "excavations": [
@@ -1078,6 +1518,11 @@ window.IVC={
         "Research gaps",
         "A 2025 lithics review emphasizes missing quantitative publication. Ganeriwala is less understood than the extensively excavated major cities. Old excavation labels require re-evaluation.",
         "LITH,ASI,GREEN"
+      ],
+      [
+        "Farmana: a stepped stratigraphic sequence",
+        "The 2007–08 report correlates the main deposits across index trenches 1–3. Study the main sequence alongside the excavation drawings; the local sublayers and cuts are not represented in the simplified graph.",
+        "FAR08"
       ]
     ],
     "news": [
