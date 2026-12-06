@@ -1,0 +1,13 @@
+{
+  "name": "sindhu-saraswati-archaeology",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Evidence-led static archaeological research portal",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "export:data": "node scripts/export-data.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

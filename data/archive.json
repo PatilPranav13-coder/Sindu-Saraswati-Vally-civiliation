@@ -1,0 +1,2991 @@
+{
+  "schemaVersion": "1.0.0",
+  "preferredName": "Sindhu–Saraswati Valley Civilization of Bharat",
+  "sources": [
+    {
+      "id": "ASI",
+      "title": "Archaeological Survey of India — excavation reports",
+      "category": "Excavations",
+      "url": "https://asi.nic.in/pages/Publications/excavationReports",
+      "publicationDate": null
+    },
+    {
+      "id": "M1931",
+      "title": "Marshall — Mohenjo-daro and the Indus Civilization",
+      "category": "Excavations",
+      "url": "https://www.harappa.com/content/Mohenjo-daro-and-the-Indus-Civilization",
+      "publicationDate": "1931"
+    },
+    {
+      "id": "V1940",
+      "title": "Vats — Excavations at Harappa",
+      "category": "Excavations",
+      "url": "https://www.ndl.iitkgp.ac.in/ch_document/ignca_asi_books/ignca_dobasi/3523",
+      "publicationDate": "1940"
+    },
+    {
+      "id": "M1938",
+      "title": "Mackay — Further Excavations at Mohenjo-Daro",
+      "category": "Excavations",
+      "url": "https://virasat.dcpune.ac.in/jspui/handle/123456789/34928",
+      "publicationDate": "1938"
+    },
+    {
+      "id": "U138",
+      "title": "UNESCO — Archaeological Ruins at Moenjodaro",
+      "category": "Site records",
+      "url": "https://whc.unesco.org/en/list/138",
+      "publicationDate": "1980"
+    },
+    {
+      "id": "U1645",
+      "title": "UNESCO — Dholavira: a Harappan City",
+      "category": "Site records",
+      "url": "https://whc.unesco.org/en/list/1645/",
+      "publicationDate": "2021"
+    },
+    {
+      "id": "MET",
+      "title": "The Met — Art of the First Cities",
+      "category": "Museum",
+      "url": "https://www.metmuseum.org/exhibitions/listings/2003/art-of-the-first-cities",
+      "publicationDate": "2003"
+    },
+    {
+      "id": "CISI",
+      "title": "Corpus of Indus Seals and Inscriptions — University of Helsinki",
+      "category": "Corpus",
+      "url": "https://researchportal.helsinki.fi/en/projects/corpus-of-indus-seals-and-inscriptions/",
+      "publicationDate": null
+    },
+    {
+      "id": "MAH",
+      "title": "Mahadevan — The Indus Script: Texts, Concordance and Tables",
+      "category": "Corpus",
+      "url": "https://mysteriesdept.com/sources/SRC0CWY36900NM9/the-indus-script-texts-concordance-and-tables",
+      "publicationDate": "1977"
+    },
+    {
+      "id": "FULS",
+      "title": "Fuls — Corpus of Indus Inscriptions",
+      "category": "Corpus",
+      "url": "https://www.harappa.com/content/corpus-indus-inscriptions",
+      "publicationDate": "2022–23"
+    },
+    {
+      "id": "ICIT",
+      "title": "ICIT-derived machine-readable corpus",
+      "category": "Dataset",
+      "url": "https://github.com/sheoran1/indus_valley_script_corpus",
+      "publicationDate": null
+    },
+    {
+      "id": "CISID",
+      "title": "CISI digitization (work in progress)",
+      "category": "Dataset",
+      "url": "https://github.com/mayig/indus-valley-script-corpus",
+      "publicationDate": null
+    },
+    {
+      "id": "INDUS",
+      "title": "Induscript — searchable inscriptions",
+      "category": "Dataset",
+      "url": "https://induscript.com/explore/inscriptions",
+      "publicationDate": null
+    },
+    {
+      "id": "HF",
+      "title": "Indus decipherment datasets / alternative allograph inventories",
+      "category": "Dataset",
+      "url": "https://huggingface.co/datasets/joyboseroy/indus_decipher",
+      "publicationDate": null
+    },
+    {
+      "id": "REG",
+      "title": "Two Sign-Regimes reproducibility deposit (not independently replicated)",
+      "category": "Dataset",
+      "url": "https://github.com/ShaktiOSindia/indus-sign-regimes-deposit",
+      "publicationDate": "2026"
+    },
+    {
+      "id": "RAO",
+      "title": "Rao et al. — Entropic evidence for linguistic structure",
+      "category": "Script",
+      "url": "https://doi.org/10.1126/science.1170391",
+      "publicationDate": "2009"
+    },
+    {
+      "id": "MARK",
+      "title": "Rao et al. — A Markov model of the Indus script",
+      "category": "Script",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2721819/",
+      "publicationDate": "2009"
+    },
+    {
+      "id": "YAD",
+      "title": "Yadav et al. — Statistical Analysis of the Indus Script Using n-Grams",
+      "category": "Script",
+      "url": "https://doi.org/10.1371/journal.pone.0009506",
+      "publicationDate": "2010"
+    },
+    {
+      "id": "FARM",
+      "title": "Farmer, Sproat & Witzel — The Collapse of the Indus-Script Thesis",
+      "category": "Script",
+      "url": "https://doi.org/10.11588/ejvs.2004.2.620",
+      "publicationDate": "2004"
+    },
+    {
+      "id": "SPROAT",
+      "title": "Sproat — Statistical Comparison of Written Language and Nonlinguistic Symbol Systems",
+      "category": "Script",
+      "url": "https://www.cambridge.org/core/journals/language/article/abs/statistical-comparison-of-written-language-and-nonlinguistic-symbol-systems/9D2C4213767B8A8DEBEC765AB6517955",
+      "publicationDate": "2014"
+    },
+    {
+      "id": "REPLY",
+      "title": "Rao et al. — Reply to Richard Sproat",
+      "category": "Script",
+      "url": "https://aclanthology.org/J10-4016/",
+      "publicationDate": "2010"
+    },
+    {
+      "id": "PAR",
+      "title": "Parpola — Deciphering the Indus Script",
+      "category": "Script",
+      "url": "https://researchportal.helsinki.fi/en/publications/deciphering-the-indus-script-2/",
+      "publicationDate": "1994"
+    },
+    {
+      "id": "PAR2",
+      "title": "Parpola — Tasks, Methods and Results in the Study of the Indus Script",
+      "category": "Script",
+      "url": "https://doi.org/10.1017/S0035869X00132873",
+      "publicationDate": null
+    },
+    {
+      "id": "SEM",
+      "title": "Mukhopadhyay — Semantic scope of Indus inscriptions",
+      "category": "Script",
+      "url": "https://doi.org/10.1057/s41599-023-02320-7",
+      "publicationDate": "2023"
+    },
+    {
+      "id": "MUT",
+      "title": "Mutin et al. — New radiocarbon dates of tooth enamel at Mehrgarh",
+      "category": "Environment",
+      "url": "https://doi.org/10.1038/s41598-025-92621-5",
+      "publicationDate": "2025"
+    },
+    {
+      "id": "GIO",
+      "title": "Giosan et al. — Fluvial landscapes of the Harappan civilization",
+      "category": "Environment",
+      "url": "https://doi.org/10.1073/pnas.1112743109",
+      "publicationDate": "2012"
+    },
+    {
+      "id": "PET",
+      "title": "Petrie et al. — Feeding ancient cities in South Asia",
+      "category": "Environment",
+      "url": "https://doi.org/10.15184/aqy.2016.210",
+      "publicationDate": "2016"
+    },
+    {
+      "id": "LAND",
+      "title": "Landscapes of Urbanization and De-Urbanization",
+      "category": "Environment",
+      "url": "https://doi.org/10.1080/00934690.2018.1464332",
+      "publicationDate": "2018"
+    },
+    {
+      "id": "DRO",
+      "title": "Solanki et al. — River drought forcing of the Harappan metamorphosis",
+      "category": "Environment",
+      "url": "https://doi.org/10.1038/s43247-025-02901-1",
+      "publicationDate": "2025"
+    },
+    {
+      "id": "ISO",
+      "title": "Valentine et al. — Selective urban migration: isotope study",
+      "category": "Biology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4414352/",
+      "publicationDate": "2015"
+    },
+    {
+      "id": "DIS",
+      "title": "Robbins Schug et al. — Infection, Disease, and Biosocial Processes",
+      "category": "Biology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3866234/",
+      "publicationDate": "2013"
+    },
+    {
+      "id": "TRA",
+      "title": "Robbins Schug et al. — A peaceful realm? Trauma and social differentiation",
+      "category": "Biology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29539378/",
+      "publicationDate": "2012"
+    },
+    {
+      "id": "DNA",
+      "title": "Shinde et al. — An Ancient Harappan Genome",
+      "category": "Biology",
+      "url": "https://doi.org/10.1016/j.cell.2019.08.048",
+      "publicationDate": "2019"
+    },
+    {
+      "id": "MILL",
+      "title": "Miller — Associations and Ideologies in Urban Craft Production",
+      "category": "Technology",
+      "url": "https://doi.org/10.1525/ap3a.2007.17.1.37",
+      "publicationDate": "2008"
+    },
+    {
+      "id": "METAL",
+      "title": "Hoffman & Miller — Copper-base metals in the Indus Civilization",
+      "category": "Technology",
+      "url": "https://doi.org/10.1007/s10963-009-9024-4",
+      "publicationDate": "2009"
+    },
+    {
+      "id": "ERN",
+      "title": "Nature India — Harappans engineered their own super-stone",
+      "category": "Research news",
+      "url": "https://www.nature.com/articles/d44151-025-00231-x",
+      "publicationDate": "2025"
+    },
+    {
+      "id": "LITH",
+      "title": "Where Are the Lithics of Chalcolithic Indus Civilization?",
+      "category": "Technology",
+      "url": "https://doi.org/10.1080/01977261.2025.2523610",
+      "publicationDate": "2025"
+    },
+    {
+      "id": "WGT",
+      "title": "Bronze Age Weights from Mesopotamia, Iran & Greater Indus Valley",
+      "category": "Technology",
+      "url": "https://doi.org/10.23797/9783529099007",
+      "publicationDate": "2022"
+    },
+    {
+      "id": "GREEN",
+      "title": "Green — Killing the Priest-King: Addressing Egalitarianism",
+      "category": "Society",
+      "url": "https://doi.org/10.1007/s10814-020-09147-9",
+      "publicationDate": "2021"
+    },
+    {
+      "id": "GINI",
+      "title": "Green, Alam & Petrie — Inequality declined at Mohenjo-daro",
+      "category": "Society",
+      "url": "https://doi.org/10.15184/aqy.2026.10359",
+      "publicationDate": "2026"
+    },
+    {
+      "id": "LOT",
+      "title": "Were the Cretulae from Lothal Part of an Administrative Archive?",
+      "category": "Trade",
+      "url": "https://doi.org/10.1080/02666030.2024.2401206",
+      "publicationDate": "2024"
+    },
+    {
+      "id": "GULF",
+      "title": "Laursen — Westward transmission of Indus sealing technology",
+      "category": "Trade",
+      "url": "https://doi.org/10.1111/j.1600-0471.2010.00329.x",
+      "publicationDate": "2010"
+    },
+    {
+      "id": "PIB",
+      "title": "PIB — Rakhigarhi human remains transferred for scientific research",
+      "category": "Research news",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2276489&lang=2&reg=48",
+      "publicationDate": "2026"
+    },
+    {
+      "id": "GIS",
+      "title": "Mohenjo-daro's small public structures — GIS and 3D modelling",
+      "category": "Architecture",
+      "url": "https://www.repository.cam.ac.uk/items/97ed7230-fc3a-4901-b976-1ca11b7a71fc",
+      "publicationDate": null
+    },
+    {
+      "id": "TABLET",
+      "title": "Kenoyer — Harappa faience and steatite tablet workshop",
+      "category": "Technology",
+      "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202005%20Faience%20Workshop.pdf",
+      "publicationDate": "2005"
+    }
+  ],
+  "sites": [
+    {
+      "id": "site-harappa",
+      "name": "Harappa",
+      "location": "Punjab, Pakistan",
+      "coordinates": {
+        "latitude": 30.63,
+        "longitude": 72.87,
+        "precision": "approximate"
+      },
+      "region": "Punjab",
+      "excavationHistory": "Daya Ram Sahni began excavations in 1920–21; earlier nineteenth-century reports and later HARP fieldwork document the mounds.",
+      "layout": "Multiple walled mounds, streets, houses, workshops, cemetery areas.",
+      "finds": "Seals, inscribed tablets, weights, faience and steatite production debris.",
+      "researchQuestion": "How did different crafts share one urban system?",
+      "sourceIds": [
+        "V1940",
+        "MILL",
+        "TABLET",
+        "ISO"
+      ],
+      "imageFile": "Archaeological site of Harappa.jpg"
+    },
+    {
+      "id": "site-mohenjo-daro",
+      "name": "Mohenjo-daro",
+      "location": "Sindh, Pakistan",
+      "coordinates": {
+        "latitude": 27.33,
+        "longitude": 68.14,
+        "precision": "approximate"
+      },
+      "region": "Lower Indus",
+      "excavationHistory": "R. D. Banerji investigated the site in 1922; Marshall and Mackay directed extensive excavations in the 1920s–30s.",
+      "layout": "Elevated mound and lower settlement; Great Bath, wells, brick drains, courtyard houses.",
+      "finds": "Dancing Girl, carved steatite figures, seal matrices, weights.",
+      "researchQuestion": "What can public infrastructure tell us about power?",
+      "sourceIds": [
+        "M1931",
+        "M1938",
+        "U138",
+        "GIS",
+        "GINI"
+      ],
+      "imageFile": "The Great Bath of Moen jo daro.jpg"
+    },
+    {
+      "id": "site-dholavira",
+      "name": "Dholavira",
+      "location": "Khadir island, Gujarat, India",
+      "coordinates": {
+        "latitude": 23.89,
+        "longitude": 70.21,
+        "precision": "approximate"
+      },
+      "region": "Gujarat",
+      "excavationHistory": "Identified in 1967–68 by J. P. Joshi; excavations led by R. S. Bisht from 1989–90.",
+      "layout": "Stone fortifications, differentiated enclosures, reservoirs, channels, gateways.",
+      "finds": "Ten-sign signboard, weights, beads and stone architecture.",
+      "researchQuestion": "What does a city become when water is its most precious resource?",
+      "sourceIds": [
+        "U1645",
+        "ASI",
+        "WGT"
+      ],
+      "imageFile": "System of reservoirs and canals found at Dholavira.jpg"
+    },
+    {
+      "id": "site-rakhigarhi",
+      "name": "Rakhigarhi",
+      "location": "Haryana, India",
+      "coordinates": {
+        "latitude": 29.29,
+        "longitude": 76.11,
+        "precision": "approximate"
+      },
+      "region": "Ghaggar-Hakra",
+      "excavationHistory": "Surveyed in the twentieth century; ASI excavations in the 1990s and more recent research by Deccan College and ASI.",
+      "layout": "Large multi-mound settlement with residential, craft and burial contexts.",
+      "finds": "Pottery, beads, seals, burial remains; one published ancient genome in 2019.",
+      "researchQuestion": "Can a single skeleton speak for a whole civilization?",
+      "sourceIds": [
+        "ASI",
+        "DNA",
+        "PIB"
+      ],
+      "imageFile": null
+    },
+    {
+      "id": "site-lothal",
+      "name": "Lothal",
+      "location": "Gujarat, India",
+      "coordinates": {
+        "latitude": 22.52,
+        "longitude": 72.25,
+        "precision": "approximate"
+      },
+      "region": "Gujarat",
+      "excavationHistory": "Discovered during ASI surveys in the 1950s; excavated by S. R. Rao from 1955.",
+      "layout": "Brick platforms, a large basin interpreted by some as a dock, drainage, craft areas.",
+      "finds": "Beads, sealings, weights, pottery.",
+      "researchQuestion": "Does a basin establish a maritime port, or must other evidence agree?",
+      "sourceIds": [
+        "ASI",
+        "LOT",
+        "GULF"
+      ],
+      "imageFile": null
+    },
+    {
+      "id": "site-kalibangan",
+      "name": "Kalibangan",
+      "location": "Rajasthan, India",
+      "coordinates": {
+        "latitude": 29.47,
+        "longitude": 74.13,
+        "precision": "approximate"
+      },
+      "region": "Ghaggar-Hakra",
+      "excavationHistory": "Recognized during mid-twentieth-century surveys; ASI excavated extensively in 1960–69.",
+      "layout": "Early and Mature Harappan enclosures, streets, agricultural furrows; ritual interpretations disputed.",
+      "finds": "Pottery, seals, terracotta objects.",
+      "researchQuestion": "How can marks in soil preserve the memory of farming?",
+      "sourceIds": [
+        "ASI",
+        "GIO"
+      ],
+      "imageFile": null
+    },
+    {
+      "id": "site-banawali",
+      "name": "Banawali",
+      "location": "Haryana, India",
+      "coordinates": {
+        "latitude": 29.53,
+        "longitude": 75.39,
+        "precision": "approximate"
+      },
+      "region": "Ghaggar-Hakra",
+      "excavationHistory": "Excavated in the 1970s and 1980s under R. S. Bisht.",
+      "layout": "Early and Mature settlement phases; walled layouts and domestic structures.",
+      "finds": "Ceramics, seals, beads; terracotta plough models reported.",
+      "researchQuestion": "What remains the same when a settlement is redesigned?",
+      "sourceIds": [
+        "ASI",
+        "LAND"
+      ],
+      "imageFile": null
+    },
+    {
+      "id": "site-surkotada",
+      "name": "Surkotada",
+      "location": "Kutch, Gujarat, India",
+      "coordinates": {
+        "latitude": 23.62,
+        "longitude": 70.83,
+        "precision": "approximate"
+      },
+      "region": "Gujarat",
+      "excavationHistory": "Identified by J. P. Joshi in 1964; excavated in the early 1970s.",
+      "layout": "Fortified settlement with stone and mud-brick construction.",
+      "finds": "Pottery, beads, animal remains; equid identification debated.",
+      "researchQuestion": "What separates an observation from its interpretation?",
+      "sourceIds": [
+        "ASI"
+      ],
+      "imageFile": null
+    },
+    {
+      "id": "site-chanhudaro",
+      "name": "Chanhudaro",
+      "location": "Sindh, Pakistan",
+      "coordinates": {
+        "latitude": 26.17,
+        "longitude": 68.32,
+        "precision": "approximate"
+      },
+      "region": "Lower Indus",
+      "excavationHistory": "Identified by N. G. Majumdar; excavated in the 1930s by E. J. H. Mackay.",
+      "layout": "Small urban craft center; bead and seal manufacture.",
+      "finds": "Drill bits, beads, seals and craft debris.",
+      "researchQuestion": "Can a workshop reveal more about a society than a palace?",
+      "sourceIds": [
+        "MILL",
+        "ERN",
+        "ICIT"
+      ],
+      "imageFile": null
+    },
+    {
+      "id": "site-ganeriwala",
+      "name": "Ganeriwala",
+      "location": "Cholistan, Punjab, Pakistan",
+      "coordinates": {
+        "latitude": 28.97,
+        "longitude": 71,
+        "precision": "approximate"
+      },
+      "region": "Ghaggar-Hakra",
+      "excavationHistory": "Recorded during Cholistan surveys led by M. R. Mughal; relatively little excavation and publication compared with major cities.",
+      "layout": "Large settlement mound; detailed city layout remains insufficiently known.",
+      "finds": "Surface material; comprehensive artifact inventory unavailable.",
+      "researchQuestion": "What knowledge is lost when a city remains unexcavated?",
+      "sourceIds": [
+        "LAND",
+        "ICIT"
+      ],
+      "imageFile": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "artifact-dancing-girl-national-museum-new-delhi",
+      "name": "Dancing Girl",
+      "category": "Sculpture",
+      "material": "Bronze",
+      "findspot": "Mohenjo-daro",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "dateDescription": "Mature Harappan, broadly 2600–1900 BCE",
+      "discovery": "1926",
+      "dimensions": "c. 10.8 cm high",
+      "interpretation": "A small cast human figure; its popular name is an interpretation, not a known occupation.",
+      "collection": "National Museum, New Delhi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dancing_girl_of_Mohenjo-daro.jpg",
+      "museumObjectId": null,
+      "mediaId": "media-dancing-girl"
+    },
+    {
+      "id": "artifact-unicorn-stamp-seal-fragment-the-met-49-40-3",
+      "name": "Unicorn stamp seal fragment",
+      "category": "Seals",
+      "material": "Steatite",
+      "findspot": "Indus Valley; exact findspot not specified in museum record",
+      "siteIds": [],
+      "dateDescription": "2600–1900 BCE",
+      "discovery": "Find year not stated; acquired 1949",
+      "dimensions": "3.87 × 3.87 × 1.97 cm",
+      "interpretation": "Inscribed stamp seal; possible identification or administration, but specific text unknown.",
+      "collection": "The Met • 49.40.3",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/324064",
+      "museumObjectId": 324064,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-bar-shaped-plaque-seal-the-met-49-40-4",
+      "name": "Bar-shaped plaque seal",
+      "category": "Seals",
+      "material": "Steatite",
+      "findspot": "Indus Valley; precise site not stated",
+      "siteIds": [],
+      "dateDescription": "3rd millennium BCE",
+      "discovery": "Find year not stated; acquired 1949",
+      "dimensions": "3.44 × 1.86 × 0.9 cm",
+      "interpretation": "A rectangular seal or plaque; exact use unknown.",
+      "collection": "The Met • 49.40.4",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/324065",
+      "museumObjectId": 324065,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-seal-with-an-ox-the-met-1984-482",
+      "name": "Seal with an Ox",
+      "category": "Seals",
+      "material": "Steatite",
+      "findspot": "Pakistan; precise site not stated",
+      "siteIds": [],
+      "dateDescription": "Museum date: 3000–1500 BCE",
+      "discovery": "Find year not stated; acquired 1984",
+      "dimensions": "2 × 2 cm",
+      "interpretation": "Carved stamp seal with animal representation; text not readable.",
+      "collection": "The Met • 1984.482",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/38287",
+      "museumObjectId": 38287,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-ceramic-sherd-1-the-met-57-99-11",
+      "name": "Ceramic sherd 1",
+      "category": "Pottery",
+      "material": "Ceramic",
+      "findspot": "Damb Sadaat, Indus region",
+      "siteIds": [],
+      "dateDescription": "Early to mid-3rd millennium BCE",
+      "discovery": "Find year not stated; acquired 1957",
+      "dimensions": "5.31 × 4.09 cm",
+      "interpretation": "Pottery fragment, useful for reconstructing ceramic production and chronology; original vessel use unknown.",
+      "collection": "The Met • 57.99.11",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/324713",
+      "museumObjectId": 324713,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-ceramic-sherd-2-the-met-57-99-9",
+      "name": "Ceramic sherd 2",
+      "category": "Pottery",
+      "material": "Ceramic",
+      "findspot": "Damb Sadaat, Indus region",
+      "siteIds": [],
+      "dateDescription": "Early to mid-3rd millennium BCE",
+      "discovery": "Find year not stated; acquired 1957",
+      "dimensions": "5.99 × 3.81 cm",
+      "interpretation": "Pottery fragment, useful for reconstructing ceramic production and chronology; original vessel use unknown.",
+      "collection": "The Met • 57.99.9",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/324711",
+      "museumObjectId": 324711,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-ceramic-sherd-3-the-met-57-99-19",
+      "name": "Ceramic sherd 3",
+      "category": "Pottery",
+      "material": "Ceramic",
+      "findspot": "Damb Sadaat, Indus region",
+      "siteIds": [],
+      "dateDescription": "Early to mid-3rd millennium BCE",
+      "discovery": "Find year not stated; acquired 1957",
+      "dimensions": "7.01 × 4.39 cm",
+      "interpretation": "Pottery fragment, useful for reconstructing ceramic production and chronology; original vessel use unknown.",
+      "collection": "The Met • 57.99.19",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/324721",
+      "museumObjectId": 324721,
+      "mediaId": null
+    },
+    {
+      "id": "artifact-ceramic-sherd-4-the-met-57-99-4",
+      "name": "Ceramic sherd 4",
+      "category": "Pottery",
+      "material": "Ceramic",
+      "findspot": "Damb Sadaat, Indus region",
+      "siteIds": [],
+      "dateDescription": "Early to mid-3rd millennium BCE",
+      "discovery": "Find year not stated; acquired 1957",
+      "dimensions": "9.8 × 5.11 cm",
+      "interpretation": "Pottery fragment, useful for reconstructing ceramic production and chronology; original vessel use unknown.",
+      "collection": "The Met • 57.99.4",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/324706",
+      "museumObjectId": 324706,
+      "mediaId": null
+    }
+  ],
+  "media": [
+    {
+      "id": "media-great-bath",
+      "title": "Great Bath",
+      "file": "The Great Bath of Moen jo daro.jpg",
+      "creator": "Kashifdayo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "site": "Mohenjo-daro",
+      "caption": "Brick-lined bathing tank; its exact social or ritual function is debated.",
+      "dateDescription": "1920s excavations; photo 2015",
+      "sourceIds": [
+        "M1931"
+      ]
+    },
+    {
+      "id": "media-reservoirs-and-canals",
+      "title": "Reservoirs and canals",
+      "file": "System of reservoirs and canals found at Dholavira.jpg",
+      "creator": "Bhajish Bharathan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "site": "Dholavira",
+      "caption": "Water storage and management infrastructure.",
+      "dateDescription": "1989–2005 excavation program; photo 2017",
+      "sourceIds": [
+        "U1645"
+      ]
+    },
+    {
+      "id": "media-excavated-harappa",
+      "title": "Excavated Harappa",
+      "file": "Archaeological site of Harappa.jpg",
+      "creator": "M.sohailtariq",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "site": "Harappa",
+      "caption": "Archaeological remains; photograph shows preserved brick features, not original roofs.",
+      "dateDescription": "Excavations from 1920–21; photo 2007",
+      "sourceIds": [
+        "V1940"
+      ]
+    },
+    {
+      "id": "media-dancing-girl",
+      "title": "Dancing Girl",
+      "file": "Dancing girl of Mohenjo-daro.jpg",
+      "creator": "Gary Todd",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "site": "Mohenjo-daro",
+      "caption": "Bronze figurine; exact function and identity unknown.",
+      "dateDescription": "1926; photograph derived from 2015 image",
+      "sourceIds": [
+        "M1931"
+      ]
+    }
+  ],
+  "objectTypes": [
+    {
+      "id": "type-cubical-stone-weights",
+      "name": "Cubical stone weights",
+      "category": "Weights",
+      "material": "Chert and other stones",
+      "description": "Standardized mass ratios suggest shared systems of measurement; not proof of a single government.",
+      "sourceIds": [
+        "WGT"
+      ]
+    },
+    {
+      "id": "type-carnelian-beads",
+      "name": "Carnelian beads",
+      "category": "Jewellery",
+      "material": "Carnelian",
+      "description": "Heat treatment, polishing and exceptionally long drilled holes document specialist production.",
+      "sourceIds": [
+        "ERN"
+      ]
+    },
+    {
+      "id": "type-faience-and-steatite-tablets",
+      "name": "Faience and steatite tablets",
+      "category": "Inscribed objects",
+      "material": "Faience / steatite",
+      "description": "Workshop remains at Harappa establish that some inscribed objects were manufactured together.",
+      "sourceIds": [
+        "TABLET"
+      ]
+    },
+    {
+      "id": "type-clay-sealings",
+      "name": "Clay sealings",
+      "category": "Administration",
+      "material": "Clay",
+      "description": "Impressions and attachment traces can preserve information about sealing practices. Lothal archive interpretation remains debated.",
+      "sourceIds": [
+        "LOT"
+      ]
+    },
+    {
+      "id": "type-terracotta-figurines",
+      "name": "Terracotta figurines",
+      "category": "Figurines",
+      "material": "Fired clay",
+      "description": "Human and animal forms may have been used in play, ritual or other settings; individual purposes are uncertain.",
+      "sourceIds": [
+        "MET"
+      ]
+    },
+    {
+      "id": "type-copper-and-bronze-implements",
+      "name": "Copper and bronze implements",
+      "category": "Tools",
+      "material": "Copper alloys",
+      "description": "Metal tools and objects document procurement, alloying and working techniques.",
+      "sourceIds": [
+        "METAL"
+      ]
+    },
+    {
+      "id": "type-chipped-stone-implements",
+      "name": "Chipped-stone implements",
+      "category": "Tools",
+      "material": "Chert",
+      "description": "Many excavation reports inadequately quantify lithic assemblages, leaving a gap in our knowledge.",
+      "sourceIds": [
+        "LITH"
+      ]
+    },
+    {
+      "id": "type-shell-bangles-and-ornaments",
+      "name": "Shell bangles and ornaments",
+      "category": "Ornaments",
+      "material": "Marine shell",
+      "description": "Coastal materials and specialist workshops show long-distance exchange and craft organization.",
+      "sourceIds": [
+        "MILL"
+      ]
+    }
+  ],
+  "architecture": [
+    {
+      "id": "architecture-house",
+      "name": "Courtyard house",
+      "category": "Domestic",
+      "site": "Mohenjo-daro / Harappa",
+      "siteIds": [
+        "site-harappa",
+        "site-mohenjo-daro"
+      ],
+      "description": "Rooms arranged around an internal open space occur in excavated house plans. Upper stories and roof details are less securely known.",
+      "researchQuestion": "Light, privacy and household work",
+      "sourceIds": [
+        "M1931",
+        "GIS"
+      ],
+      "model": "house",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-bath",
+      "name": "Great Bath",
+      "category": "Public",
+      "site": "Mohenjo-daro",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "description": "Waterproofed brick tank with stairs and surrounding rooms. Exact use remains disputed.",
+      "researchQuestion": "Water, gathering and ritual possibilities",
+      "sourceIds": [
+        "M1931",
+        "U138"
+      ],
+      "model": "bath",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-drain",
+      "name": "Street and drainage",
+      "category": "Infrastructure",
+      "site": "Mohenjo-daro / Harappa",
+      "siteIds": [
+        "site-harappa",
+        "site-mohenjo-daro"
+      ],
+      "description": "Covered brick drains, access openings, bathing platforms and street connections occur in many excavated areas.",
+      "researchQuestion": "Managing wastewater and maintenance",
+      "sourceIds": [
+        "M1938",
+        "U138"
+      ],
+      "model": "drain",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-reservoir",
+      "name": "Reservoir complex",
+      "category": "Water",
+      "site": "Dholavira",
+      "siteIds": [
+        "site-dholavira"
+      ],
+      "description": "Large stone-lined reservoirs, channels and steps harnessed seasonal water; specific flow routes varied.",
+      "researchQuestion": "Storage in a semi-arid setting",
+      "sourceIds": [
+        "U1645"
+      ],
+      "model": "reservoir",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-well",
+      "name": "Well",
+      "category": "Water",
+      "site": "Mohenjo-daro",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "description": "Circular brick-lined wells provided access to water; some occur within residential compounds.",
+      "researchQuestion": "Water access",
+      "sourceIds": [
+        "M1931"
+      ],
+      "model": "well",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-gate",
+      "name": "Fortified enclosure",
+      "category": "Public",
+      "site": "Dholavira / Surkotada",
+      "siteIds": [
+        "site-dholavira",
+        "site-surkotada"
+      ],
+      "description": "Walls, gateways and differentiated enclosures survive. Military, symbolic and administrative roles may overlap.",
+      "researchQuestion": "Boundaries and access",
+      "sourceIds": [
+        "U1645",
+        "ASI"
+      ],
+      "model": "gate",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-storage",
+      "name": "Storage platform",
+      "category": "Public",
+      "site": "Harappa",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "description": "Large brick platforms traditionally called granaries; their exact original use is disputed.",
+      "researchQuestion": "Storage hypothesis, not established function",
+      "sourceIds": [
+        "V1940",
+        "GREEN"
+      ],
+      "model": "storage",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-dock",
+      "name": "Basin at Lothal",
+      "category": "Water",
+      "site": "Lothal",
+      "siteIds": [
+        "site-lothal"
+      ],
+      "description": "Large rectangular basin has been interpreted as a dockyard; alternative water-management interpretations exist.",
+      "researchQuestion": "Possible maritime or water function",
+      "sourceIds": [
+        "ASI",
+        "LOT"
+      ],
+      "model": "dock",
+      "modelStatus": "illustrative schematic"
+    },
+    {
+      "id": "architecture-brick",
+      "name": "Brick module",
+      "category": "Construction",
+      "site": "Many sites",
+      "siteIds": [],
+      "description": "A 1:2:4 proportion is frequently documented in Mature Harappan bricks, with variation by place and phase.",
+      "researchQuestion": "Modularity and interoperability",
+      "sourceIds": [
+        "M1931",
+        "WGT"
+      ],
+      "model": "brick",
+      "modelStatus": "illustrative schematic"
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic-about-a-civilization-of-networks",
+      "section": "about",
+      "title": "A civilization of networks",
+      "description": "The Early (c.3300–2600 BCE), Mature (c.2600–1900 BCE) and Late (c.1900–1300 BCE) phases are conventional guides, not simultaneous boundaries everywhere. Earlier village traditions shaped the urban phase. Population estimates are uncertain; excavations cover only a fraction of settlements.",
+      "sourceIds": [
+        "GIO",
+        "LAND",
+        "MUT"
+      ]
+    },
+    {
+      "id": "topic-about-naming-and-geography",
+      "section": "about",
+      "title": "Naming and geography",
+      "description": "This portal uses Sindhu–Saraswati Valley Civilization of Bharat as its preferred editorial name. Indus Valley Civilization and Harappan Civilization remain standard archaeological terms and are preserved in original publications and museum records. Sites span present-day India, Pakistan and adjacent regions. The identification of the Ghaggar-Hakra with the textual Sarasvati and the ancient river's flow history are debated; ancient settlement networks do not map onto modern national borders.",
+      "sourceIds": [
+        "GIO",
+        "LAND"
+      ]
+    },
+    {
+      "id": "topic-about-a-question-of-order",
+      "section": "about",
+      "title": "A question of order",
+      "description": "Shared weights, craft conventions and urban infrastructure suggest coordination. Political authority is poorly understood, and lack of obvious royal monuments does not establish an egalitarian society.",
+      "sourceIds": [
+        "WGT",
+        "GREEN",
+        "GINI"
+      ]
+    },
+    {
+      "id": "topic-science-engineered-drill-material",
+      "section": "science",
+      "title": "Engineered drill material",
+      "description": "2025 reporting describes mineralogical work suggesting certain Ernestite bead drill material was manufactured at high temperature rather than simply quarried. Replication across workshops matters.",
+      "sourceIds": [
+        "ERN"
+      ]
+    },
+    {
+      "id": "topic-science-craft-organization",
+      "section": "science",
+      "title": "Craft organization",
+      "description": "Different technical processes cluster in different areas at Harappa. An excavated faience and steatite workshop reveals production of tablets and beads.",
+      "sourceIds": [
+        "MILL",
+        "TABLET"
+      ]
+    },
+    {
+      "id": "topic-science-measurement",
+      "section": "science",
+      "title": "Measurement",
+      "description": "Cubical weights and brick proportions reveal standardization. The institutions maintaining these norms remain an open question.",
+      "sourceIds": [
+        "WGT"
+      ]
+    },
+    {
+      "id": "topic-science-agricultural-knowledge",
+      "section": "science",
+      "title": "Agricultural knowledge",
+      "description": "Direct dating of crop remains in the Rakhigarhi hinterland shows mixed summer and winter crops. Local communities adapted to different ecologies.",
+      "sourceIds": [
+        "PET"
+      ]
+    },
+    {
+      "id": "topic-science-copper-metallurgy-and-ceramics",
+      "section": "science",
+      "title": "Copper metallurgy and ceramics",
+      "description": "Metal procurement and fabrication, kiln-based pottery production, glazing and specialized drilling reveal skilled workers; the organization of production varied.",
+      "sourceIds": [
+        "METAL",
+        "MILL"
+      ]
+    },
+    {
+      "id": "topic-trade-a-connected-world",
+      "section": "trade",
+      "title": "A connected world",
+      "description": "Materials, weights and seal technologies connect Harappan communities to each other and to Gulf and Mesopotamian trade. Meluhha is commonly associated with the Indus sphere, not a securely decoded Harappan self-name.",
+      "sourceIds": [
+        "GULF",
+        "WGT"
+      ]
+    },
+    {
+      "id": "topic-trade-goods-and-livelihoods",
+      "section": "trade",
+      "title": "Goods and livelihoods",
+      "description": "Farming, herding, shell working, carnelian beads, metals and pottery supported diverse urban and rural economies.",
+      "sourceIds": [
+        "PET",
+        "MILL",
+        "METAL"
+      ]
+    },
+    {
+      "id": "topic-trade-sealings-as-evidence",
+      "section": "trade",
+      "title": "Sealings as evidence",
+      "description": "Lothal clay sealings invite hypotheses about administrative archives, but absence of readable labels prevents definite assignments of offices or commodities.",
+      "sourceIds": [
+        "LOT",
+        "SEM"
+      ]
+    },
+    {
+      "id": "topic-culture-everyday-work",
+      "section": "culture",
+      "title": "Everyday work",
+      "description": "Courtyards, wells, hearths, pottery, agricultural remains, tools and ornaments reveal activities without preserving names or voices. Clothing reconstruction is tentative because textiles rarely survive.",
+      "sourceIds": [
+        "M1931",
+        "MILL",
+        "PET"
+      ]
+    },
+    {
+      "id": "topic-culture-movement-and-identity",
+      "section": "culture",
+      "title": "Movement and identity",
+      "description": "Isotope analyses at Harappa and Farmana identify mobility in sampled burial populations. A 2019 genome from one Rakhigarhi individual is important but not representative of all Harappans.",
+      "sourceIds": [
+        "ISO",
+        "DNA"
+      ]
+    },
+    {
+      "id": "topic-culture-health-play-and-inequality",
+      "section": "culture",
+      "title": "Health, play and inequality",
+      "description": "Figurines and wheeled terracotta models may relate to play or other activities. Trauma and disease evidence shows uneven experiences; not all residents necessarily enjoyed equal well-being.",
+      "sourceIds": [
+        "MET",
+        "TRA",
+        "DIS"
+      ]
+    },
+    {
+      "id": "topic-culture-burial",
+      "section": "culture",
+      "title": "Burial",
+      "description": "Mortuary treatment varies; grave goods and body position are evidence, not a direct transcript of belief.",
+      "sourceIds": [
+        "ISO",
+        "DIS"
+      ]
+    },
+    {
+      "id": "topic-religion-the-limits-of-iconography",
+      "section": "religion",
+      "title": "The limits of iconography",
+      "description": "Seals display animals and composite or seated figures. Labels such as 'proto-Shiva' or 'mother goddess' are hypotheses, not confirmed identities. A picture alone cannot establish a theology.",
+      "sourceIds": [
+        "PAR",
+        "MET"
+      ]
+    },
+    {
+      "id": "topic-religion-water-and-ritual",
+      "section": "religion",
+      "title": "Water and ritual",
+      "description": "The Great Bath is real; its exact function is not. Ritual use is a plausible but unproved interpretation.",
+      "sourceIds": [
+        "U138",
+        "M1931"
+      ]
+    },
+    {
+      "id": "topic-religion-what-burials-reveal",
+      "section": "religion",
+      "title": "What burials reveal",
+      "description": "Graves can reveal treatment of the dead, health and goods. They cannot alone establish doctrine, deity names or a continuous later tradition.",
+      "sourceIds": [
+        "ISO",
+        "DIS"
+      ]
+    },
+    {
+      "id": "topic-decline-change-rather-than-disappearance",
+      "section": "decline",
+      "title": "Change rather than disappearance",
+      "description": "After c.1900 BCE, many large cities declined and settlement patterns changed. Regional continuity and dispersal caution against a single catastrophic-collapse narrative.",
+      "sourceIds": [
+        "LAND"
+      ]
+    },
+    {
+      "id": "topic-decline-water-climate-and-adaptation",
+      "section": "decline",
+      "title": "Water, climate and adaptation",
+      "description": "Monsoon variability, hydrological change, trade disruption and social choices likely interacted. A 2025 model identifies persistent drought episodes but is not proof of sole causation.",
+      "sourceIds": [
+        "GIO",
+        "DRO"
+      ]
+    },
+    {
+      "id": "topic-decline-resilience-hypothesis",
+      "section": "decline",
+      "title": "Resilience hypothesis",
+      "description": "Mixed cropping may have helped populations adapt during de-urbanization. Test this with directly dated plant remains across occupation phases at the same site.",
+      "sourceIds": [
+        "PET",
+        "LAND"
+      ]
+    },
+    {
+      "id": "topic-excavations-the-archive-is-a-time-machine",
+      "section": "excavations",
+      "title": "The archive is a time machine",
+      "description": "Nineteenth-century observations preceded systematic excavations at Harappa and Mohenjo-daro in the 1920s. Marshall (1931), Mackay (1938) and Vats (1940) preserve extensive early documentation.",
+      "sourceIds": [
+        "M1931",
+        "M1938",
+        "V1940"
+      ]
+    },
+    {
+      "id": "topic-excavations-methods",
+      "section": "excavations",
+      "title": "Methods",
+      "description": "Stratigraphy, radiocarbon dating, archaeobotany, residue chemistry, isotope analysis, osteology, ancient DNA, GIS and paleography answer distinct questions. Context matters more than an isolated object.",
+      "sourceIds": [
+        "MUT",
+        "ISO",
+        "DNA",
+        "GIS"
+      ]
+    },
+    {
+      "id": "topic-excavations-research-gaps",
+      "section": "excavations",
+      "title": "Research gaps",
+      "description": "A 2025 lithics review emphasizes missing quantitative publication. Ganeriwala is less understood than the extensively excavated major cities. Old excavation labels require re-evaluation.",
+      "sourceIds": [
+        "LITH",
+        "ASI",
+        "GREEN"
+      ]
+    },
+    {
+      "id": "topic-news-2026-residential-inequality",
+      "section": "news",
+      "title": "2026 • Residential inequality",
+      "description": "A study estimates declining residential-area inequality in examined parts of Mohenjo-daro. House area is a limited proxy, not evidence for absolute equality.",
+      "sourceIds": [
+        "GINI"
+      ]
+    },
+    {
+      "id": "topic-news-june-2026-rakhigarhi",
+      "section": "news",
+      "title": "June 2026 • Rakhigarhi",
+      "description": "Government reporting announced transfer of excavated skeletal material for scientific analysis. Treat pending tests as pending, not new genetic conclusions.",
+      "sourceIds": [
+        "PIB"
+      ]
+    },
+    {
+      "id": "topic-news-december-2025-ernestite",
+      "section": "news",
+      "title": "December 2025 • Ernestite",
+      "description": "Research reporting suggests Harappan artisans engineered hard drill material used to bore beads.",
+      "sourceIds": [
+        "ERN"
+      ]
+    },
+    {
+      "id": "topic-news-november-2025-river-drought",
+      "section": "news",
+      "title": "November 2025 • River drought",
+      "description": "Hydrological modelling examines prolonged droughts and urban transformation.",
+      "sourceIds": [
+        "DRO"
+      ]
+    },
+    {
+      "id": "topic-news-april-2025-mehrgarh-chronology",
+      "section": "news",
+      "title": "April 2025 • Mehrgarh chronology",
+      "description": "Direct enamel dates from 23 burials suggest a cemetery beginning around 5200–4900 BCE, challenging earlier chronologies for that context. Not a date for all South Asian farming.",
+      "sourceIds": [
+        "MUT"
+      ]
+    },
+    {
+      "id": "topic-news-2024-lothal-sealings",
+      "section": "news",
+      "title": "2024 • Lothal sealings",
+      "description": "A contextual study revisits whether clay sealings formed part of an administrative archive.",
+      "sourceIds": [
+        "LOT"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "period-before-3300-bce-village-traditions",
+      "dateDescription": "Before 3300 BCE",
+      "title": "Village traditions",
+      "description": "Earlier agricultural and craft communities precede urbanism. A 2025 study revises the dates of Mehrgarh's aceramic cemetery.",
+      "sourceIds": [
+        "MUT"
+      ]
+    },
+    {
+      "id": "period-3300-2600-bce-early-harappan",
+      "dateDescription": "3300–2600 BCE",
+      "title": "Early Harappan",
+      "description": "Regional traditions, growing settlement complexity and early exchange networks.",
+      "sourceIds": [
+        "LAND"
+      ]
+    },
+    {
+      "id": "period-2600-1900-bce-mature-harappan",
+      "dateDescription": "2600–1900 BCE",
+      "title": "Mature Harappan",
+      "description": "Large urban centers, seals, extensive crafts, shared weights and infrastructure.",
+      "sourceIds": [
+        "U138",
+        "U1645",
+        "WGT"
+      ]
+    },
+    {
+      "id": "period-1900-1300-bce-late-harappan",
+      "dateDescription": "1900–1300 BCE",
+      "title": "Late Harappan",
+      "description": "Regional transformation, dispersal and continuing local traditions.",
+      "sourceIds": [
+        "LAND",
+        "DRO"
+      ]
+    },
+    {
+      "id": "period-1920-1924-ce-rediscovery",
+      "dateDescription": "1920–1924 CE",
+      "title": "Rediscovery",
+      "description": "Systematic excavations at Harappa and Mohenjo-daro establish a Bronze Age urban civilization in modern scholarship.",
+      "sourceIds": [
+        "V1940",
+        "M1931"
+      ]
+    },
+    {
+      "id": "period-1955-1969-ce-a-wider-geography",
+      "dateDescription": "1955–1969 CE",
+      "title": "A wider geography",
+      "description": "Excavations at Lothal and Kalibangan transform understanding of regional settlement and agriculture.",
+      "sourceIds": [
+        "ASI"
+      ]
+    },
+    {
+      "id": "period-1989-2005-ce-dholavira",
+      "dateDescription": "1989–2005 CE",
+      "title": "Dholavira",
+      "description": "Major excavation program exposes distinctive stone architecture and water systems.",
+      "sourceIds": [
+        "U1645",
+        "ASI"
+      ]
+    },
+    {
+      "id": "period-2019-2026-ce-laboratories-and-new-questions",
+      "dateDescription": "2019–2026 CE",
+      "title": "Laboratories and new questions",
+      "description": "Ancient DNA, direct dating, craft analysis and quantitative urban research sharpen unresolved questions.",
+      "sourceIds": [
+        "DNA",
+        "MUT",
+        "GINI"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hypothesis-multiple-inscription-registers",
+      "title": "Multiple inscription registers",
+      "hypothesis": "Different genres (seal, tablet, graffiti) may have different ordering rules.",
+      "test": "Compare held-out transition probabilities by object type while controlling for site, date, duplication and allographs.",
+      "sourceIds": [
+        "MARK",
+        "YAD",
+        "REG"
+      ],
+      "status": "proposed, unverified"
+    },
+    {
+      "id": "hypothesis-distributed-credentials",
+      "title": "Distributed credentials",
+      "hypothesis": "Motifs and inscriptions may communicate different layers of identity or authorization.",
+      "test": "Test repeated sealings from single secure contexts; compare motif and sequence redundancy.",
+      "sourceIds": [
+        "LOT",
+        "SEM"
+      ],
+      "status": "proposed, unverified"
+    },
+    {
+      "id": "hypothesis-measurement-as-a-key",
+      "title": "Measurement as a key",
+      "hypothesis": "Numerical-looking signs may relate to physical quantities in certain contexts.",
+      "test": "Record vessel capacity, residue, associated weights and inscription together; seek correlations against matched controls.",
+      "sourceIds": [
+        "WGT",
+        "SEM"
+      ],
+      "status": "proposed, unverified"
+    },
+    {
+      "id": "hypothesis-interoperable-institutions",
+      "title": "Interoperable institutions",
+      "hypothesis": "Shared standards could coexist with locally organized production.",
+      "test": "Compare measurement variance, workshop distribution and residential inequality across multiple cities.",
+      "sourceIds": [
+        "MILL",
+        "GREEN",
+        "GINI"
+      ],
+      "status": "proposed, unverified"
+    },
+    {
+      "id": "hypothesis-ecological-resilience",
+      "title": "Ecological resilience",
+      "hypothesis": "Mixed cropping may have made dispersal and local adaptation possible.",
+      "test": "Use directly dated crops at the same site across Mature and Late phases.",
+      "sourceIds": [
+        "PET",
+        "LAND"
+      ],
+      "status": "proposed, unverified"
+    }
+  ],
+  "encyclopedia": [
+    {
+      "id": "priest-king",
+      "name": "Priest-King (seated male sculpture)",
+      "category": "Sculpture",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan, generally late urban occupation; often dated c. 2200–1900 BCE",
+      "discovery": "1927; Dikshit excavations, DK area, object DK 1909",
+      "location": "National Museum of Pakistan, Karachi • accession 50.852",
+      "material": "White steatite (soapstone), low-fired",
+      "dimensions": "17.5 cm high × 11 cm wide (Kenoyer catalogue)",
+      "intro": "A small, carefully carved male bust became one of the best-known images of the Harappan world. Its familiar title is a modern interpretation, not the name or office of an identified historical person.",
+      "photos": [
+        {
+          "file": "Mohenjo-daro Priesterkönig.jpeg",
+          "author": "Mamoon Mengal",
+          "license": "CC BY-SA 1.0",
+          "caption": "Photograph of the sculpture, published via World66 and Wikimedia Commons."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Who was he?",
+          "text": "His personal identity, profession, name and dates of life are unknown. The sculpture might represent a high-status individual, a ritual figure or a stylized person; neither kingship nor priesthood is demonstrated.",
+          "status": "Uncertain"
+        },
+        {
+          "title": "Discovery and context",
+          "text": "The field number DK 1909 belongs to the Dikshit excavations at Mohenjo-daro. The piece was recovered in 1927; the excavation publication records a broken figure, so the findspot need not be the place where it was originally displayed.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How it was made",
+          "text": "The sculptor worked a soft stone and the object was fired. Incised eyes, a carefully arranged beard, a headband, armband and a garment decorated with repeating three-lobed and circular designs survive.",
+          "status": "Evidence"
+        },
+        {
+          "title": "What the original looked like",
+          "text": "Red pigment remains in parts of the garment decoration. Inlay and separately attached ornaments are plausible; small holes and recessed areas suggest missing details. Its lower part has not survived.",
+          "status": "Evidence"
+        },
+        {
+          "title": "History of the interpretation",
+          "text": "John Marshall's excavation volume published it in 1931 (pp. 356–357, plate XCVIII). Later comparisons with Near Eastern art and assumptions about early states encouraged a priestly or royal interpretation. The conventional name endured despite the lack of confirming texts.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "What it tells us",
+          "text": "The object documents specialist stone carving, ornament design and the visual presentation of identity. It cannot establish a monarchy or identify a ruler.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "J. M. Kenoyer — sculpture, material, accession and excavation reference",
+          "url": "https://www.harappa.com/slide/priest-king"
+        },
+        {
+          "title": "Kenoyer — side-view photograph",
+          "url": "https://www.harappa.com/slide/priest-king-side-view"
+        },
+        {
+          "title": "MAP Academy / Smarthistory — Priest-King sculpture",
+          "url": "https://smarthistory.org/the-priest-king-sculpture-from-the-indus-valley-civilization/"
+        },
+        {
+          "title": "Green (2021) — Killing the Priest-King: political organization",
+          "url": "https://doi.org/10.1007/s10814-020-09147-9"
+        }
+      ],
+      "question": "Can an impressive portrait tell us how a civilization governed itself?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "dancing-girl",
+      "name": "Dancing Girl (bronze figurine)",
+      "category": "Sculpture",
+      "site": "Mohenjo-daro",
+      "date": "National Museum: 2700–2100 BCE; broad museum dating, not a direct age measurement",
+      "discovery": "1926; HR area, Mohenjo-daro",
+      "location": "National Museum, New Delhi • Harappan gallery",
+      "material": "Bronze, lost-wax cast",
+      "dimensions": "10.5 × 5 × 2.5 cm (National Museum); some descriptions give height 10.8 cm",
+      "intro": "A tiny standing bronze figure preserves a striking posture and details of personal adornment. The person's identity and whether she represents a dancer are unknown.",
+      "photos": [
+        {
+          "file": "Dancing girl of Mohenjo-daro.jpg",
+          "author": "Gary Todd",
+          "license": "CC0 1.0",
+          "caption": "Photograph of the original figure in the National Museum; cropped file from Wikimedia Commons."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Who was she?",
+          "text": "The name reflects her stance: a hand at the hip and one bent leg. It does not prove her occupation or identify a particular girl.",
+          "status": "Uncertain"
+        },
+        {
+          "title": "Discovery",
+          "text": "The National Museum records the HR excavation area and 1926 discovery. The object originated in what is now Sindh, Pakistan, and the original is held in New Delhi.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Casting process",
+          "text": "In the lost-wax technique, a wax model is encased in a heat-resistant mould; the wax is removed by heating, molten metal fills the cavity, and the mould is removed after cooling. The finished figure preserves thin limbs and detailed ornaments.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Visible details",
+          "text": "The figure has a low arrangement of hair, many arm ornaments, a necklace and an asymmetrical standing posture. These are archaeological evidence of aesthetic choices and casting ability.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Original purpose",
+          "text": "It may have been a personal object, a representation of a person or a votive figure. Its original function has not been established.",
+          "status": "Uncertain"
+        },
+        {
+          "title": "Museum history",
+          "text": "The original is displayed in the National Museum's Harappan collection. Other museums hold replicas; a distinct bronze female figure from Mohenjo-daro survives in Karachi.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Museum, New Delhi — Anubhav: a tactile experience",
+          "url": "https://www.nationalmuseumindia.gov.in/en/anubhav-a-tactile-experience"
+        },
+        {
+          "title": "National Museum — Harappan Civilization gallery",
+          "url": "https://www.nationalmuseumindia.gov.in/en/harappan-civilization"
+        },
+        {
+          "title": "Kenoyer — a different bronze female figure, with reference to the New Delhi original",
+          "url": "https://www.harappa.com/slide/other-dancing-girl"
+        }
+      ],
+      "question": "What survives of a person's life when their name and words are lost?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "great-bath",
+      "name": "Great Bath — the public water tank",
+      "category": "Water engineering",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan, c. 2600–1900 BCE; exact construction year unknown",
+      "discovery": "Exposed in systematic excavations during the 1920s; published by Marshall in 1931",
+      "location": "In situ, western elevated mound (SD area), Mohenjo-daro, Sindh, Pakistan",
+      "material": "Fired brick, gypsum-based mortar, bitumen and masonry packing",
+      "dimensions": "Approx. 12 m north–south × 7 m east–west × 2.4 m maximum depth",
+      "intro": "One of the ancient city's largest surviving communal water structures. Its tank, stepped entrances, surrounding rooms and drainage arrangements show remarkable engineering; its precise social role remains debated.",
+      "photos": [
+        {
+          "file": "The Great Bath of Moen jo daro.jpg",
+          "author": "Kashifdayo",
+          "license": "CC BY-SA 4.0",
+          "caption": "The surviving tank and masonry, photographed in November 2015."
+        },
+        {
+          "file": "Great Bath, Mohenjo-daro 20160806 JYN-03.jpg",
+          "author": "Aakashaliraza",
+          "license": "CC BY-SA 4.0",
+          "caption": "A second view, August 2016."
+        },
+        {
+          "file": "Great bath view Mohenjodaro.JPG",
+          "author": "Saqib Qayyum",
+          "license": "CC BY-SA 3.0",
+          "caption": "The complex and its surroundings in March 2014."
+        }
+      ],
+      "model": "bath",
+      "sections": [
+        {
+          "title": "When and why was it built?",
+          "text": "It belongs to the urban Harappan period. No dated building inscription or readable records name its builders or give its exact year. Ritual cleansing is a common interpretation; access rules and ceremonies cannot be reconstructed securely.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "Design and entry",
+          "text": "Two opposing flights of steps descend from north and south. Low ledges across the base of the stairways allowed movement near the water. Adjacent rooms and colonnades formed a larger complex.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How did water enter?",
+          "text": "A well survives in a room east of the tank. It could have provided water carried by people; rainwater is another possibility. No confirmed supply pipe or inlet drain into the tank has been identified. Any depicted connection from the well is hypothetical.",
+          "status": "Uncertain"
+        },
+        {
+          "title": "How did it retain water?",
+          "text": "Closely fitted fired bricks, gypsum mortar and a protective bitumen layer along the sides limited seepage. The original floor and wall construction show multiple barriers rather than relying on brick alone.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How did water leave?",
+          "text": "The floor falls toward an outlet near the southwest corner. A smaller drain leads through the thick tank wall into a larger corbelled brick drain running toward the edge of the mound. This is physical evidence for controlled discharge and maintenance.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How much water could it hold?",
+          "text": "The bounding rectangular volume is 12 × 7 × 2.4 ≈ 202 cubic metres, or about 202,000 litres, before subtracting stairs and ledges. This is an upper-bound geometric illustration, not a measured operating capacity.",
+          "status": "Calculation"
+        },
+        {
+          "title": "What survives today?",
+          "text": "Parts of the exposed masonry have been restored with modern replacement bricks, and the surrounding colonnades include reconstruction. Photographs show excavated and conserved ruins, not an untouched Bronze Age structure.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer — Great Bath: structure and water supply",
+          "url": "https://www.harappa.com/content/great-bath-mohenjo-daro-c"
+        },
+        {
+          "title": "Kenoyer — Great Bath: outlet, ledges and conservation",
+          "url": "https://www.harappa.com/content/great-bath-mohenjo-daro-b"
+        },
+        {
+          "title": "Harappan hydro-technologies, Water 13 (2021), 2813",
+          "url": "https://doi.org/10.3390/w13202813"
+        },
+        {
+          "title": "UNESCO — Archaeological Ruins at Moenjodaro",
+          "url": "https://whc.unesco.org/en/list/138/"
+        }
+      ],
+      "question": "What can shared water infrastructure reveal about trust, maintenance and public life?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "other-dancer",
+      "name": "The other bronze female figure",
+      "category": "Sculpture",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan, broad urban phase",
+      "discovery": "DK area, excavation number DK 12728; published in Mackay (1938), p. 274, plate LXXIII",
+      "location": "National Museum of Pakistan, Karachi • NMP 50.883",
+      "material": "Copper/bronze",
+      "dimensions": "13.2 × 4.7 cm",
+      "intro": "A distinct standing female figure, often overshadowed by the famous New Delhi bronze.",
+      "photos": [],
+      "photoSource": {
+        "title": "Photographs of the Karachi figurine",
+        "url": "https://www.harappa.com/slide/other-dancing-girl"
+      },
+      "sections": [
+        {
+          "title": "Visible evidence",
+          "text": "A standing figure with an arm at the hip and an object resembling a bowl, ornaments and a low bun.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Why it matters",
+          "text": "Several metal figures survived despite the value of recyclable metal. They suggest sophisticated casting traditions and a variety of styles.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Identity and use",
+          "text": "No readable text names the figure or establishes a ritual or occupational identity.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer — catalogue entry and comparative interpretation",
+          "url": "https://www.harappa.com/slide/other-dancing-girl"
+        }
+      ],
+      "question": "How much of ancient metal art was melted down and lost?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "pashupati",
+      "name": "Pashupati seal (horned figure seal)",
+      "category": "Seals & inscriptions",
+      "site": "Mohenjo-daro",
+      "date": "National Museum: 2700–2100 BCE",
+      "discovery": "Excavated at Mohenjo-daro; exact field date not established in this record",
+      "location": "National Museum, New Delhi",
+      "material": "Conventionally described as a steatite seal; the museum tactile-guide entry lists terracotta, so material metadata requires reconciliation",
+      "dimensions": "3.4 × 3.4 × 1.4 cm (museum guide)",
+      "intro": "A small seal with a horned seated figure, surrounding animals and a short Indus inscription. Its modern name comes from one influential religious interpretation.",
+      "photos": [
+        {
+          "file": "Pasupati Seal, National Museum, New Delhi.jpg",
+          "author": "Nomu420",
+          "license": "CC BY-SA 3.0",
+          "caption": "Museum photograph of the famous seal."
+        }
+      ],
+      "sections": [
+        {
+          "title": "What can be seen?",
+          "text": "A horned headpiece, seated central figure, animal imagery and a row of signs.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Who is depicted?",
+          "text": "Marshall's proto-Shiva interpretation has been influential, but the identification is disputed. The image might represent a deity, ritual specialist or other symbolic figure. The inscription remains unread.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "What was a seal for?",
+          "text": "Stamp seals could leave repeatable impressions in clay. Administrative or identity functions are plausible; this particular seal's original use is unknown.",
+          "status": "Uncertain"
+        },
+        {
+          "title": "Why it matters",
+          "text": "The object brings together visual symbolism and the unresolved script. Visual similarities alone do not prove continuous religious identity.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Museum, New Delhi — Anubhav: a tactile experience",
+          "url": "https://www.nationalmuseumindia.gov.in/en/anubhav-a-tactile-experience"
+        },
+        {
+          "title": "National Museum — Harappan Civilization gallery",
+          "url": "https://www.nationalmuseumindia.gov.in/en/harappan-civilization"
+        },
+        {
+          "title": "Wikimedia Commons — Pashupati seal collection and object description",
+          "url": "https://commons.wikimedia.org/wiki/Category:Pashupati_seal"
+        }
+      ],
+      "question": "Can similar religious imagery establish a direct historical connection?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "female-terracotta",
+      "name": "Terracotta female figurines (‘Mother Goddess’)",
+      "category": "Sculpture",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan; National Museum tactile example dated 2700–2100 BCE",
+      "discovery": "Recovered during Mohenjo-daro excavations; exact year of photographed specimen not verified",
+      "location": "National Museum, New Delhi (photographed collection example)",
+      "material": "Terracotta",
+      "dimensions": "Museum tactile example: 23 × 5.54 cm; photographed specimen not independently matched to that measurement",
+      "intro": "Clay figurines preserve adornment, hairstyles and modeled human forms. The traditional goddess label is an interpretation, not a confirmed identity.",
+      "photos": [
+        {
+          "file": "Harappan Civilisation terracota, Mother Goddess, National Museum, New Delhi.jpg",
+          "author": "Nomu420",
+          "license": "CC BY-SA 3.0",
+          "caption": "Museum example of the figurine type; not confirmed as the same specimen as the tactile-guide entry."
+        }
+      ],
+      "sections": [
+        {
+          "title": "How they were made",
+          "text": "Clay was hand-shaped, ornament details applied or incised, then fired.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Possible uses",
+          "text": "Proposals include household ritual, play, symbolic representation and other uses. Some forms have features interpreted as holders for oil or incense, but one explanation cannot be applied to all figurines.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "What remains unknown",
+          "text": "Neither a named goddess nor a uniform fertility cult can be established from the form alone.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "National Museum, New Delhi — Anubhav: a tactile experience",
+          "url": "https://www.nationalmuseumindia.gov.in/en/anubhav-a-tactile-experience"
+        },
+        {
+          "title": "National Museum — Harappan Civilization gallery",
+          "url": "https://www.nationalmuseumindia.gov.in/en/harappan-civilization"
+        }
+      ],
+      "question": "How do modern assumptions influence what archaeologists call religious?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "unicorn-hr743",
+      "name": "Unicorn seal HR 743",
+      "category": "Seals & inscriptions",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan, c. 2600–1900 BCE",
+      "discovery": "HR area, HR 743; published Marshall 1931, plate CIII, 8",
+      "location": "National Museum of Pakistan, Karachi • NMP 50.192",
+      "material": "Fired, hardened steatite",
+      "dimensions": "5.08 × 5.08 cm",
+      "intro": "A large square stamp seal with an eight-sign inscription and a one-horned animal beside a device.",
+      "photos": [],
+      "photoSource": {
+        "title": "Photograph of HR 743 with catalogue details",
+        "url": "https://www.harappa.com/slide/unicorn-seal-0"
+      },
+      "sections": [
+        {
+          "title": "Manufacture",
+          "text": "The surface was carved in reverse so an impression would reproduce the design in opposite orientation. A pierced boss on the back could allow carrying or suspension.",
+          "status": "Evidence"
+        },
+        {
+          "title": "The motif",
+          "text": "The animal has bovine features and an elaborate device stands before it. Whether the creature is mythical, stylized or represented in profile remains debated.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "Significance",
+          "text": "Unicorn-type seals are common. Identity, authorization and exchange are plausible functions, not deciphered meanings.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer — complete catalogue and interpretation",
+          "url": "https://www.harappa.com/slide/unicorn-seal-0"
+        },
+        {
+          "title": "Rao et al. (2009) — statistical structure of inscriptions",
+          "url": "https://doi.org/10.1126/science.1170391"
+        }
+      ],
+      "question": "Did the image and the text communicate different kinds of information?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "unicorn-harappa",
+      "name": "Unicorn seal from Mound E",
+      "category": "Seals & inscriptions",
+      "site": "Harappa",
+      "date": "c. 2450–2200 BCE; Period 3B or early 3C",
+      "discovery": "Central Mound E, Harappa Archaeological Research Project; precise date not in linked caption",
+      "location": "HARP documented find; collection location not specified in linked record",
+      "material": "Steatite",
+      "dimensions": "Not supplied in linked record",
+      "intro": "A seal with a carefully incised animal and Indus signs from a dated context at Harappa.",
+      "photos": [],
+      "photoSource": {
+        "title": "Excavation photograph",
+        "url": "https://www.harappa.com/slide/unicorn-seal-1"
+      },
+      "sections": [
+        {
+          "title": "Why context matters",
+          "text": "Unlike an isolated antiquity, the mound and phase allow the inscription to be compared with earlier and later objects.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How an impression works",
+          "text": "Pressing a carved seal into clay reverses the design. Reading order must distinguish a matrix from its impression.",
+          "status": "Evidence"
+        },
+        {
+          "title": "What can be read",
+          "text": "The signs can be catalogued and compared, but no accepted translation exists.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "HARP — Mound E unicorn seal",
+          "url": "https://www.harappa.com/slide/unicorn-seal-1"
+        }
+      ],
+      "question": "Can a sign sequence preserve continuity over centuries?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "second-unicorn",
+      "name": "Unicorn seal from Room 603",
+      "category": "Seals & inscriptions",
+      "site": "Harappa",
+      "date": "Harappan occupation; precise layer date not specified here",
+      "discovery": "HARP 2000 field number H2000-4500/10007-01, Room 603, Trench 43, Mound F",
+      "location": "HARP field record; present collection not specified",
+      "material": "Carved seal",
+      "dimensions": "Not stated in linked record",
+      "intro": "The find and conservation photographs document a seal in its excavated context before it was cleaned.",
+      "photos": [],
+      "photoSource": {
+        "title": "In-situ photograph on the floor of Room 603",
+        "url": "https://www.harappa.com/slide/unicorn-seal-5"
+      },
+      "sections": [
+        {
+          "title": "Excavation history",
+          "text": "The seal was recovered on a room floor during the Trench 43 excavation. Its field number connects its pre-conservation and post-conservation images.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Research value",
+          "text": "A known room context makes it possible to investigate associated activities, rather than interpreting the signs alone.",
+          "status": "Evidence"
+        },
+        {
+          "title": "What remains unknown",
+          "text": "Its original owner and specific use are not identified.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "HARP — before conservation",
+          "url": "https://www.harappa.com/slide/unicorn-seal-5"
+        },
+        {
+          "title": "HARP — after conservation",
+          "url": "https://www.harappa.com/slide/unicorn-seal-6"
+        }
+      ],
+      "question": "What is lost when an artifact is separated from its archaeological context?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "dholavira-signboard",
+      "name": "Ten-sign inscription at Dholavira",
+      "category": "Seals & inscriptions",
+      "site": "Dholavira",
+      "date": "c. 2500–1900 BCE, Stage IV context according to archaeological slide record",
+      "discovery": "Western chamber of the northern gate of the fortified Castle; excavations began 1989–90; precise discovery date not verified here",
+      "location": "Dholavira excavation record; current storage/display of original pieces not independently confirmed",
+      "material": "Large white sign elements; the wooden support is inferred",
+      "dimensions": "Ten signs; precise original panel dimensions not established in this entry",
+      "intro": "Unusually large sign forms were recovered near a monumental entrance, providing a possible example of visible signage rather than a handheld seal.",
+      "photos": [],
+      "photoSource": {
+        "title": "ASI photograph of the ten-sign inscription",
+        "url": "https://www.harappa.com/slide/dholavira-symbols"
+      },
+      "sections": [
+        {
+          "title": "Discovery",
+          "text": "The pieces were found in the gate chamber, in a context that suggests an association with the entrance.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Layout",
+          "text": "Ten signs are visible in the published arrangement. One sign repeats four times.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Possible function",
+          "text": "A gate sign may have communicated identity, authority, access, place or another message. It is not possible to read its wording or establish its intended audience.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ASI — Dholavira symbols",
+          "url": "https://www.harappa.com/slide/dholavira-symbols"
+        },
+        {
+          "title": "UNESCO — Dholavira: a Harappan City",
+          "url": "https://whc.unesco.org/en/list/1645/"
+        }
+      ],
+      "question": "Who could read or recognize signs in Harappan public space?",
+      "siteIds": [
+        "site-dholavira"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "bead-hoard",
+      "name": "Carnelian and bronze necklace or belt",
+      "category": "Jewellery & craft",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan, urban occupation",
+      "discovery": "Hoard 2, DK Area, Room 1, House 1, Trench E; Marshall 1931, p. 520, plate CLI",
+      "location": "Mohenjo-daro Museum • MM1435",
+      "material": "Carnelian and copper-alloy beads and fittings",
+      "dimensions": "Long stone beads range from 8.22 to 12.4 cm",
+      "intro": "A remarkable composite ornament made with 42 elongated carnelian beads, 72 spherical bronze beads and additional fittings.",
+      "photos": [],
+      "photoSource": {
+        "title": "Catalogue photograph of MM1435",
+        "url": "https://www.harappa.com/slide/necklace-or-belt-mohenjo-daro"
+      },
+      "sections": [
+        {
+          "title": "How it was produced",
+          "text": "The stone pieces were shaped, polished and carefully perforated along their long axes. Metal fittings linked or spaced parts of the ornament.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Why the length matters",
+          "text": "Drilling exceptionally long narrow passages required precise specialist tools and considerable labor.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Possible use",
+          "text": "The composition could have formed a necklace or belt; its wearer and exact arrangement are unknown.",
+          "status": "Interpretation"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer — inventory, dimensions and hoard context",
+          "url": "https://www.harappa.com/slide/necklace-or-belt-mohenjo-daro"
+        },
+        {
+          "title": "Bead production and technological context",
+          "url": "https://www.harappa.com/blog/carnelian-beads"
+        }
+      ],
+      "question": "How did skilled labor and access to materials shape the value of an object?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "bead-pot",
+      "name": "The pot containing 133 beads",
+      "category": "Jewellery & craft",
+      "site": "Harappa",
+      "date": "Late Harappan, deposition around 1700 BCE",
+      "discovery": "Trench 38, Harappa; date of modern recovery not supplied in linked slide",
+      "location": "HARP excavation record; current collection not verified",
+      "material": "Ceramic pot containing carnelian, faience and other ornaments",
+      "dimensions": "133 beads and other decorative objects; vessel dimensions not stated",
+      "intro": "A small vessel preserves a collection of ornaments accumulated across different periods of occupation.",
+      "photos": [],
+      "photoSource": {
+        "title": "Excavated vessel and contents",
+        "url": "https://www.harappa.com/slide/pot-beads"
+      },
+      "sections": [
+        {
+          "title": "The contents",
+          "text": "The assemblage includes many carnelian and faience items, with objects of different ages.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How science revised the story",
+          "text": "A red-brown bead initially suspected to be glass was subsequently identified through analysis as crystalline rock. This is an example of archaeological self-correction.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Why it matters",
+          "text": "The context offers evidence of collecting, reuse and preservation of older objects long after the main urban phase.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "HARP — 133 objects and revised material identification",
+          "url": "https://www.harappa.com/slide/pot-beads"
+        },
+        {
+          "title": "HARP — initial examination",
+          "url": "https://www.harappa.com/slide/bead-pot-1"
+        }
+      ],
+      "question": "How long did people keep and reuse objects from earlier generations?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "weights",
+      "name": "Cubical stone weights and balances",
+      "category": "Measurement",
+      "site": "Harappa / Mohenjo-daro",
+      "date": "Mature Harappan, broad urban phase",
+      "discovery": "Several excavations; individual find dates vary",
+      "location": "Multiple collections; image: National Museum, New Delhi",
+      "material": "Often chert or other carefully shaped stones; balances include separate components",
+      "dimensions": "Harappa excavated series includes about 0.856 g and 13.7 g units",
+      "intro": "Carefully graded weights are material evidence of shared conventions across the Harappan network.",
+      "photos": [
+        {
+          "file": "Harappan (Indus Valley) Balance & Weights.jpg",
+          "author": "Gary Todd",
+          "license": "CC0 1.0",
+          "caption": "National Museum display of balance and weights; individual specimens are not matched to the Harappa weight series."
+        }
+      ],
+      "sections": [
+        {
+          "title": "How they worked",
+          "text": "A balance compares a commodity's mass against known weights. Many smaller Harappan weights approximately follow a doubling series; larger values can use other ratios.",
+          "status": "Evidence"
+        },
+        {
+          "title": "What they reveal",
+          "text": "Similar mass conventions across multiple settlements support trade and comparability of quantities.",
+          "status": "Evidence"
+        },
+        {
+          "title": "What they do not prove",
+          "text": "The organization that maintained the standards is unknown; standardized measurement is not direct proof of one state or a tax system.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer — excavated cubical weights from Harappa",
+          "url": "https://www.harappa.com/indus/21.html"
+        },
+        {
+          "title": "Bronze Age Weights from Mesopotamia, Iran and the Greater Indus Valley (2022)",
+          "url": "https://doi.org/10.23797/9783529099007"
+        },
+        {
+          "title": "National Museum of Pakistan catalogue discussion",
+          "url": "https://www.harappa.com/slide/weights"
+        }
+      ],
+      "question": "How can common standards enable coordination without a shared government?",
+      "siteIds": [
+        "site-harappa",
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "toy-carts",
+      "name": "Terracotta carts and wheels — first Harappa excavations",
+      "category": "Daily life",
+      "site": "Harappa",
+      "date": "Harappan occupation; exact manufacturing dates unknown",
+      "discovery": "1920–21 Sahni excavation campaign; field numbers A 292, A 168 and A 233",
+      "location": "ASI historical photograph and report; present collection not confirmed",
+      "material": "Terracotta",
+      "dimensions": "Individual measurements not supplied in linked archival record",
+      "intro": "Small clay carts with axle attachments and separate wheels from early Harappa excavations.",
+      "photos": [],
+      "photoSource": {
+        "title": "ASI historical photograph, silver plate 2749",
+        "url": "https://www.harappa.com/slide/two-terracotta-toy-carts"
+      },
+      "sections": [
+        {
+          "title": "Mechanical design",
+          "text": "The clay bodies have attachment points for axles and a front opening that could hold a pulling cord. Separate wheels were also found.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Discovery history",
+          "text": "Daya Ram Sahni described them in his report ending March 1921, including a wheel recovered inside a larger vessel at Mound F.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Possible purpose",
+          "text": "They are conventionally called toys or models. They reveal familiarity with wheeled vehicles, but their exact users and purpose cannot be established.",
+          "status": "Interpretation"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sahni (1921) — archival report and object numbers",
+          "url": "https://www.harappa.com/slide/two-terracotta-toy-carts"
+        }
+      ],
+      "question": "What might small objects reveal about children's lives and everyday transportation?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "bird-whistle",
+      "name": "Terracotta bird whistle and miniature objects",
+      "category": "Daily life",
+      "site": "Harappa",
+      "date": "Harappan occupation; exact manufacturing date unknown",
+      "discovery": "Published photograph from 1923–24 excavations, ASI 417/86",
+      "location": "ASI historical photograph; present object collection not verified",
+      "material": "Fired clay and stone",
+      "dimensions": "Not recorded in linked caption",
+      "intro": "A photographed group includes a bird-shaped whistle, a small pierced vessel, a weight and other miniature clay objects.",
+      "photos": [],
+      "photoSource": {
+        "title": "ASI photograph, silver plate 3399",
+        "url": "https://www.harappa.com/slide/terracotta-and-stone-objects"
+      },
+      "sections": [
+        {
+          "title": "How the whistle works",
+          "text": "A small opening near the tail is visible in the archaeological photograph; air blown into an appropriate cavity can create sound.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Archival interpretation",
+          "text": "The 1923–24 caption identified some pieces differently from later reassessment. Comparison of old catalogues with surviving objects can change their identification.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Possible purpose",
+          "text": "Sound-making, play or other use are possible; the original social setting is not recorded.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer (2023) — reinterpretation of ASI photograph",
+          "url": "https://www.harappa.com/slide/terracotta-and-stone-objects"
+        }
+      ],
+      "question": "Can sound be part of the archaeological record?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "perforated-jar",
+      "name": "Perforated cylindrical ceramic vessels",
+      "category": "Pottery",
+      "site": "Harappa / Mohenjo-daro and other settlements",
+      "date": "Harappan occupation; varies by specimen",
+      "discovery": "Numerous excavations; precise date of the illustrated specimen not supplied",
+      "location": "Multiple collections; linked example from National Museum of Pakistan photographic archive",
+      "material": "Wheel-formed fired clay with deliberately pierced holes",
+      "dimensions": "Varies by specimen",
+      "intro": "A distinctive vessel type that appears to have played a role in separating or processing materials.",
+      "photos": [],
+      "photoSource": {
+        "title": "Photograph and discussion of perforated jar",
+        "url": "https://www.harappa.com/slide/perforated-jar"
+      },
+      "sections": [
+        {
+          "title": "Manufacture",
+          "text": "Potters formed the cylindrical body and pierced holes before firing.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Potential uses",
+          "text": "Examples found inside other vessels suggest straining, fermentation or dairy processing; residue studies indicate that different uses may have existed.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "Evidence limitations",
+          "text": "A vessel's shape alone cannot identify its contents. Associated containers, use-wear and chemical residue analysis are needed.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer — archaeological and residue-based interpretations",
+          "url": "https://www.harappa.com/slide/perforated-jar"
+        }
+      ],
+      "question": "Could chemical traces tell us what ancient people cooked and drank?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "terracotta-tools",
+      "name": "Three clay vessels and a conical implement",
+      "category": "Pottery",
+      "site": "Harappa",
+      "date": "Harappan occupation",
+      "discovery": "1921 excavation report, A 257, A 245, C 1; ASI 531/86",
+      "location": "ASI photo archive; present collection not verified",
+      "material": "Terracotta",
+      "dimensions": "Early record gives heights about 2¾ and 2½ inches and cone length 2¼ inches",
+      "intro": "Three clay objects illustrate how artifact classification evolves as comparative evidence improves.",
+      "photos": [],
+      "photoSource": {
+        "title": "ASI photograph and original descriptions",
+        "url": "https://www.harappa.com/slide/three-crucibles"
+      },
+      "sections": [
+        {
+          "title": "Original interpretation",
+          "text": "Sahni's early catalogue described crucibles and an implement for thread production.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Later reassessment",
+          "text": "The objects may include a perforated vessel, a pointed goblet and a cone with uncertain functions. Some similar cones may have served several different purposes.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "Research value",
+          "text": "Original catalogues preserve field numbers and measurements even when modern specialists revise the identification.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ASI 1921 report and Kenoyer 2021 comments",
+          "url": "https://www.harappa.com/slide/three-crucibles"
+        }
+      ],
+      "question": "How can we recognize an ancient tool when no instructions survive?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "brick-well",
+      "name": "Circular brick wells",
+      "category": "Water engineering",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan, individual well phases vary",
+      "discovery": "Documented in 1920s–30s excavation campaigns",
+      "location": "In situ at Mohenjo-daro; examples in domestic compounds and public areas",
+      "material": "Fired brick masonry",
+      "dimensions": "Varies; photograph shows one surviving well",
+      "intro": "Water access within the city was organized around many wells, some incorporated into houses or shared spaces.",
+      "photos": [
+        {
+          "file": "A Tall well - Mohenjo-daro.jpg",
+          "author": "M.Bastle Ullah",
+          "license": "CC BY-SA 3.0",
+          "caption": "Tall well in the excavated ruins, photographed in 2010."
+        }
+      ],
+      "model": "well",
+      "sections": [
+        {
+          "title": "How water entered",
+          "text": "Water accumulated from the surrounding groundwater; the exact ancient depth and seasonal water levels varied.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How water was taken out",
+          "text": "People could draw water from the well with a vessel. No particular lifting equipment can be confidently reconstructed for every well.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Construction",
+          "text": "Circular brick lining stabilized the shaft. Rebuilding and rising street levels help explain tall exposed well masonry.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Social context",
+          "text": "Some wells appear within residential units while others served wider groups. Ownership and access rules remain unclear.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mohenjo-daro archaeological photograph archive",
+          "url": "https://www.harappa.com/slideshows/mohenjo-daro"
+        },
+        {
+          "title": "Harappan hydro-technologies, Water 13 (2021), 2813",
+          "url": "https://doi.org/10.3390/w13202813"
+        },
+        {
+          "title": "UNESCO — Archaeological Ruins at Moenjodaro",
+          "url": "https://whc.unesco.org/en/list/138/"
+        }
+      ],
+      "question": "Was water access managed by households, neighborhoods or shared institutions?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "street-drains",
+      "name": "Street drains, chutes and settling pits",
+      "category": "Water engineering",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan, rebuilt over occupation phases",
+      "discovery": "Early excavations in the 1920s–30s documented street and household drains",
+      "location": "In situ, multiple city areas including DK-G",
+      "material": "Fired bricks, mud mortar, stone or brick covers",
+      "dimensions": "Varied widths and depths; some large drains were much deeper than small house outlets",
+      "intro": "Many excavated streets contained channels that carried wastewater from houses, rather than merely hiding water below the road.",
+      "photos": [],
+      "photoSource": {
+        "title": "Mohenjo-daro street drainage — archaeological discussion",
+        "url": "https://www.harappa.com/blog/mohenjo-daro-street-drains"
+      },
+      "model": "drain",
+      "sections": [
+        {
+          "title": "Water inflow",
+          "text": "Bathing floors and domestic outlets directed wastewater into chutes or smaller channels.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Street-level drainage",
+          "text": "Gravity carried water along sloping masonry channels. Covering protected passages and sometimes allowed access for cleaning.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Maintenance",
+          "text": "Settling features could trap coarse solids before the water continued downstream. Drains were sometimes raised or reconstructed as occupation levels changed.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Limits",
+          "text": "This was not a modern pressurized sewage system. The connection, destination and maintenance of individual drains need site-specific evidence.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mohenjo-daro street drainage — archaeological discussion",
+          "url": "https://www.harappa.com/blog/mohenjo-daro-street-drains"
+        },
+        {
+          "title": "Mohenjo-daro archaeological photograph archive",
+          "url": "https://www.harappa.com/slideshows/mohenjo-daro"
+        },
+        {
+          "title": "Harappan hydro-technologies, Water 13 (2021), 2813",
+          "url": "https://doi.org/10.3390/w13202813"
+        }
+      ],
+      "question": "What institutions maintain infrastructure that must work for many households?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "courtyard-house",
+      "name": "Courtyard houses and domestic architecture",
+      "category": "Residential architecture",
+      "site": "Mohenjo-daro / Harappa",
+      "date": "Mature Harappan, c. 2600–1900 BCE; multiple building phases",
+      "discovery": "Extensive twentieth-century excavations",
+      "location": "In situ excavated house foundations and walls",
+      "material": "Fired or mud brick, masonry floors; timber and other perishable elements inferred",
+      "dimensions": "Highly variable by building and room",
+      "intro": "Excavated floor plans reveal internal spaces, walls, entrances and bathing areas arranged around courtyards in many houses.",
+      "photos": [],
+      "photoSource": {
+        "title": "Mohenjo-daro archaeological photograph archive",
+        "url": "https://www.harappa.com/slideshows/mohenjo-daro"
+      },
+      "model": "house",
+      "sections": [
+        {
+          "title": "Layout",
+          "text": "Some buildings group rooms around internal open areas, often with a street-facing entrance and restricted views into interiors.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Domestic water",
+          "text": "Where present, wells provided water and raised or paved washing surfaces directed wastewater to drains.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Lighting and climate",
+          "text": "An open central space may have helped daylight and ventilation, but ancient room usage and upper-floor forms remain uncertain.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "What cannot be reconstructed",
+          "text": "Original roof systems, exact wall heights, furniture, household composition and the uses of individual rooms are not always known.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mohenjo-daro archaeological photograph archive",
+          "url": "https://www.harappa.com/slideshows/mohenjo-daro"
+        },
+        {
+          "title": "UNESCO — Archaeological Ruins at Moenjodaro",
+          "url": "https://whc.unesco.org/en/list/138/"
+        },
+        {
+          "title": "Green, Alam and Petrie (2026) — residential inequality analysis",
+          "url": "https://doi.org/10.15184/aqy.2026.10359"
+        }
+      ],
+      "question": "What can a house reveal about privacy, family life and social difference?",
+      "siteIds": [
+        "site-harappa",
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "great-hall",
+      "name": "Mohenjo-daro’s so-called granary / Great Hall",
+      "category": "Public architecture",
+      "site": "Mohenjo-daro",
+      "date": "Mature Harappan; exact construction date unknown",
+      "discovery": "Excavated near the Great Bath in the twentieth century; published in early excavation reports",
+      "location": "In situ on the western mound",
+      "material": "Brick platforms and foundation blocks; timber superstructure hypothesized",
+      "dimensions": "Approx. 50 m east–west × 27 m north–south, divided into 27 blocks",
+      "intro": "A large, raised structure often called a granary in textbooks. Its actual original purpose is disputed.",
+      "photos": [],
+      "photoSource": {
+        "title": "Great Bath and adjoining monumental foundation",
+        "url": "https://www.harappa.com/indus/9.html"
+      },
+      "model": "storage",
+      "sections": [
+        {
+          "title": "Layout",
+          "text": "Narrow passages divide the massive brick substructure. Some square sockets may have held wooden supports.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Storage hypothesis",
+          "text": "Raised platforms and possible ventilation encouraged the traditional interpretation as a grain store.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "Why the name is debated",
+          "text": "Published evidence does not securely establish grain storage; a large hall is another possibility. The missing superstructure makes precise reconstruction impossible.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kenoyer — dimensions and debate over granary identification",
+          "url": "https://www.harappa.com/indus/9.html"
+        },
+        {
+          "title": "Mohenjo-daro archaeological photograph archive",
+          "url": "https://www.harappa.com/slideshows/mohenjo-daro"
+        }
+      ],
+      "question": "What happens when a convenient archaeological label becomes mistaken for a fact?",
+      "siteIds": [
+        "site-mohenjo-daro"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "dholavira-reservoir",
+      "name": "Dholavira's reservoir and channel network",
+      "category": "Water engineering",
+      "site": "Dholavira",
+      "date": "Harappan occupation, with major urban construction during the third millennium BCE and later modifications",
+      "discovery": "ASI excavations, 1989–90 through 2004–05",
+      "location": "In situ, Dholavira archaeological site, Khadir island, Gujarat",
+      "material": "Dressed and rough stone masonry, rock-cut surfaces",
+      "dimensions": "A documented reservoir measures approximately 73 × 30 m; other tanks vary",
+      "intro": "Large tanks and linked channels show how a city in a seasonally dry environment collected and stored scarce water.",
+      "photos": [
+        {
+          "file": "System of reservoirs and canals found at Dholavira.jpg",
+          "author": "Bhajish Bharathan",
+          "license": "CC BY-SA 4.0",
+          "caption": "Reservoir and canal system, photographed in May 2017."
+        }
+      ],
+      "model": "reservoir",
+      "sections": [
+        {
+          "title": "Water supply",
+          "text": "Seasonal streams and rainfall runoff could be diverted into storage structures through channels and drainage arrangements. Individual inflow routes differed.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How water was held",
+          "text": "Reservoir walls, cut surfaces and masonry created substantial storage spaces; stairs enabled access as water levels fell.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Engineering significance",
+          "text": "A linked water system could buffer seasonal variation. UNESCO identifies water management as a major aspect of the city's archaeological significance.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Unresolved operation",
+          "text": "Exact capacities, annual water budgets, distribution rules and maintenance regimes remain research questions.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "UNESCO — Dholavira: a Harappan City",
+          "url": "https://whc.unesco.org/en/list/1645/"
+        },
+        {
+          "title": "Dholavira reservoir photograph, feeding drain and dimensions",
+          "url": "https://www.harappa.com/slide/reservoir-dholavira"
+        },
+        {
+          "title": "A walk around Dholavira — photographs and archaeological notes",
+          "url": "https://www.harappa.com/slideshows/dholavira"
+        }
+      ],
+      "question": "How can a city organize its life around water scarcity?",
+      "siteIds": [
+        "site-dholavira"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "dholavira-gate",
+      "name": "Dholavira’s fortified enclosures and gateways",
+      "category": "Public architecture",
+      "site": "Dholavira",
+      "date": "Mature Harappan and successive settlement phases",
+      "discovery": "Major ASI excavation program from 1989–90",
+      "location": "In situ, Dholavira, Gujarat",
+      "material": "Stone walls, platforms, dressed stone and masonry",
+      "dimensions": "Individual gates and enclosures vary",
+      "intro": "The city's substantial stone boundaries, gateways and internally differentiated areas distinguish it from many brick-dominated Harappan cities.",
+      "photos": [],
+      "photoSource": {
+        "title": "A walk around Dholavira — photographs and archaeological notes",
+        "url": "https://www.harappa.com/slideshows/dholavira"
+      },
+      "model": "gate",
+      "sections": [
+        {
+          "title": "How the layout worked",
+          "text": "Enclosures and gateways separated areas and structured movement. Dressed stone elements survive at entrances.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Possible roles",
+          "text": "Walls could serve defense, restricted access, boundary-making, flood-related needs or symbolic functions. Multiple roles are possible.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "An important find",
+          "text": "The ten-sign inscription was found near a northern gateway, linking architecture to communication.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "UNESCO — Dholavira: a Harappan City",
+          "url": "https://whc.unesco.org/en/list/1645/"
+        },
+        {
+          "title": "A walk around Dholavira — photographs and archaeological notes",
+          "url": "https://www.harappa.com/slideshows/dholavira"
+        },
+        {
+          "title": "ASI — gate-associated inscription",
+          "url": "https://www.harappa.com/slide/dholavira-symbols"
+        }
+      ],
+      "question": "Do city walls divide people, protect them, or both?",
+      "siteIds": [
+        "site-dholavira"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "lothal-basin",
+      "name": "Lothal's monumental basin — proposed dockyard",
+      "category": "Water engineering",
+      "site": "Lothal",
+      "date": "Mature Harappan, third millennium BCE; exact construction date not known",
+      "discovery": "Excavated by S. R. Rao and ASI from 1955",
+      "location": "In situ, Lothal, Gujarat, India",
+      "material": "Brick-lined basin and associated channels",
+      "dimensions": "Large rectangular basin; see excavation plan for dimensions and phases",
+      "intro": "A major basin at the trading settlement of Lothal is widely described as a dockyard, although alternative reservoir interpretations remain in discussion.",
+      "photos": [
+        {
+          "file": "Lothal - dockyard.jpg",
+          "author": "Sanjunath S",
+          "license": "CC BY-SA 4.0",
+          "caption": "Photograph of the surviving basin, October 2016."
+        },
+        {
+          "file": "The Lothal Dockyard.jpg",
+          "author": "Jashjashjash",
+          "license": "CC BY-SA 4.0",
+          "caption": "Alternative view of the basin, November 2012."
+        }
+      ],
+      "model": "dock",
+      "sections": [
+        {
+          "title": "Discovery history",
+          "text": "S. R. Rao excavated Lothal in the 1950s–60s, interpreting its large basin in relation to tidal and maritime exchange.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How a dock might work",
+          "text": "A channel connected to an ancient watercourse could let boats enter at favorable water levels. Control of inflow and outflow would have been necessary for this proposed use.",
+          "status": "Hypothesis"
+        },
+        {
+          "title": "Alternative interpretation",
+          "text": "The basin could have served primarily as water storage. Secure paleochannel reconstruction, sediment evidence and associated infrastructure are crucial to distinguish explanations.",
+          "status": "Contested"
+        },
+        {
+          "title": "What is established",
+          "text": "Lothal's craft production, seals and links to exchange networks are archaeological evidence independent of the basin's disputed function.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Lothal basin: dock and reservoir interpretations",
+          "url": "https://www.harappa.com/slide/dockyard-lothal-summer"
+        },
+        {
+          "title": "A walk through Lothal — excavated structures",
+          "url": "https://www.harappa.com/slideshows/walk-through-lothal"
+        },
+        {
+          "title": "Archaeological Survey of India — excavation reports",
+          "url": "https://asi.nic.in/pages/Publications/excavationReports"
+        }
+      ],
+      "question": "What evidence would distinguish a dock from a reservoir?",
+      "siteIds": [
+        "site-lothal"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "lothal-sealings",
+      "name": "Lothal's clay sealings and proposed warehouse",
+      "category": "Seals & inscriptions",
+      "site": "Lothal",
+      "date": "Mature Harappan urban occupation",
+      "discovery": "ASI excavations under S. R. Rao from the 1950s; individual sealing dates not verified",
+      "location": "Lothal excavation assemblage; individual holdings vary",
+      "material": "Clay sealings and brick platform remains",
+      "dimensions": "Varies by individual sealing and structure",
+      "intro": "A group of clay sealings associated with a raised structure offers a rare chance to connect inscriptions to administrative activities.",
+      "photos": [],
+      "photoSource": {
+        "title": "A walk through Lothal — excavated structures",
+        "url": "https://www.harappa.com/slideshows/walk-through-lothal"
+      },
+      "sections": [
+        {
+          "title": "What is a sealing?",
+          "text": "A seal can be impressed into soft clay attached to an object or package; attachment traces may reveal how it was used.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Administrative archive hypothesis",
+          "text": "The concentration has prompted research on whether it formed a record of transactions or controlled goods. The proposed warehouse function and document lifecycle require contextual analysis.",
+          "status": "Hypothesis"
+        },
+        {
+          "title": "Why it matters",
+          "text": "The physical circumstances of a seal impression can constrain meaning without translating the inscription.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Were the Cretulae from Lothal Part of an Administrative Archive? (2024)",
+          "url": "https://doi.org/10.1080/02666030.2024.2401206"
+        },
+        {
+          "title": "A walk through Lothal — excavated structures",
+          "url": "https://www.harappa.com/slideshows/walk-through-lothal"
+        },
+        {
+          "title": "Archaeological Survey of India — excavation reports",
+          "url": "https://asi.nic.in/pages/Publications/excavationReports"
+        }
+      ],
+      "question": "Can ancient transactions be reconstructed from the impressions left by ordinary objects?",
+      "siteIds": [
+        "site-lothal"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "kalibangan-field",
+      "name": "Kalibangan's ancient ploughed field",
+      "category": "Agriculture",
+      "site": "Kalibangan",
+      "date": "Early Harappan context, broadly before 2600 BCE",
+      "discovery": "ASI excavation campaigns in the 1960s",
+      "location": "Kalibangan archaeological site, Rajasthan",
+      "material": "Furrows preserved in ancient soil",
+      "dimensions": "Field extent and furrow spacing require consultation of the excavation plan",
+      "intro": "Preserved intersecting furrows provide unusually direct evidence of early cultivation practices.",
+      "photos": [],
+      "photoSource": {
+        "title": "Archaeological Survey of India — excavation reports",
+        "url": "https://asi.nic.in/pages/Publications/excavationReports"
+      },
+      "sections": [
+        {
+          "title": "What survives",
+          "text": "The archaeologically recorded field preserves patterned linear marks interpreted as plough furrows.",
+          "status": "Evidence"
+        },
+        {
+          "title": "How it might have been cultivated",
+          "text": "Intersecting furrows have been compared with mixed-crop practices. The exact crops planted in the ancient field are not directly identified by the furrows.",
+          "status": "Interpretation"
+        },
+        {
+          "title": "Research value",
+          "text": "The evidence links urban origins with the agrarian communities that supported them.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Archaeological Survey of India — excavation reports",
+          "url": "https://asi.nic.in/pages/Publications/excavationReports"
+        },
+        {
+          "title": "Petrie et al. (2016) — Feeding ancient cities in South Asia",
+          "url": "https://doi.org/10.15184/aqy.2016.210"
+        }
+      ],
+      "question": "Can evidence as fragile as a line in soil survive for thousands of years?",
+      "siteIds": [
+        "site-kalibangan"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "brick-module",
+      "name": "Modular brick construction",
+      "category": "Residential architecture",
+      "site": "Harappa / Mohenjo-daro and other sites",
+      "date": "Mature Harappan phase, with regional and temporal variation",
+      "discovery": "Recorded throughout archaeological excavation programs",
+      "location": "Excavated buildings, foundations and collections across the civilization",
+      "material": "Mud brick and fired brick",
+      "dimensions": "A common height:width:length proportion is approximately 1:2:4; actual sizes vary",
+      "intro": "Repeated brick proportions helped builders arrange walls and corners using interchangeable elements.",
+      "photos": [],
+      "photoSource": {
+        "title": "Mohenjo-daro archaeological photograph archive",
+        "url": "https://www.harappa.com/slideshows/mohenjo-daro"
+      },
+      "model": "brick",
+      "sections": [
+        {
+          "title": "How the module works",
+          "text": "When two shorter brick widths roughly equal one brick length, alternate orientations can bond together more easily. Construction tolerances and mortar affect fit.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Manufacture",
+          "text": "Mud bricks were shaped and dried; selected bricks were fired for contexts requiring greater resistance to weather or water.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Research significance",
+          "text": "A widespread proportion suggests shared construction conventions, but does not establish a single authority or that every brick followed the ratio.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mohenjo-daro archaeological photograph archive",
+          "url": "https://www.harappa.com/slideshows/mohenjo-daro"
+        },
+        {
+          "title": "Harappan hydro-technologies, Water 13 (2021), 2813",
+          "url": "https://doi.org/10.3390/w13202813"
+        },
+        {
+          "title": "Bronze Age Weights from Mesopotamia, Iran and the Greater Indus Valley (2022)",
+          "url": "https://doi.org/10.23797/9783529099007"
+        }
+      ],
+      "question": "How can common design standards create a recognizable urban culture?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "faience-workshop",
+      "name": "Faience and steatite tablet workshop, Mound E",
+      "category": "Jewellery & craft",
+      "site": "Harappa",
+      "date": "Mature Harappan urban phase",
+      "discovery": "Modern HARP excavations; workshop described by Kenoyer in 2005",
+      "location": "Excavated Mound E production context; specific finds in documented archaeological collections",
+      "material": "Faience, steatite and associated production residues",
+      "dimensions": "Multiple finds and workshop features, not one object",
+      "intro": "A production context links small inscribed objects to specialist craft activity.",
+      "photos": [],
+      "photoSource": {
+        "title": "Harappa archaeological project",
+        "url": "https://www.harappa.com/"
+      },
+      "sections": [
+        {
+          "title": "How objects were made",
+          "text": "Craft specialists prepared small stone or siliceous objects, shaped and sometimes inscribed them, and used heat treatment or glazing processes.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Why workshop contexts matter",
+          "text": "Finished objects are only part of the story. Unfinished pieces, waste and production tools can identify manufacturing stages.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Open question",
+          "text": "The relationship between manufacture, inscription, distribution and administration remains an important line of research.",
+          "status": "Uncertain"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Miller — locations of urban craft production at Harappa",
+          "url": "https://doi.org/10.1525/ap3a.2007.17.1.37"
+        },
+        {
+          "title": "Kenoyer (2005) — Harappa faience and steatite tablet workshop",
+          "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202005%20Faience%20Workshop.pdf"
+        }
+      ],
+      "question": "What can a workshop tell us that a museum's finished objects cannot?",
+      "siteIds": [
+        "site-harappa"
+      ],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    },
+    {
+      "id": "ernestite-drills",
+      "name": "Ernestite bead drills",
+      "category": "Jewellery & craft",
+      "site": "Harappan specialist workshops, including bead-production centers",
+      "date": "Mature Harappan craft tradition",
+      "discovery": "Recovered drill fragments and production evidence; research reported in 2025",
+      "location": "Multiple archaeological research assemblages; individual inventory not specified",
+      "material": "Hard silicate-rich drill material; engineered material interpretation reported for analyzed examples",
+      "dimensions": "Varies by recovered drill",
+      "intro": "Tiny drill fragments provide evidence for an unusually demanding precision craft: producing long perforations in hard stones.",
+      "photos": [],
+      "photoSource": {
+        "title": "Nature India — Harappans engineered their own super-stone",
+        "url": "https://www.nature.com/articles/d44151-025-00231-x"
+      },
+      "sections": [
+        {
+          "title": "Function",
+          "text": "Rotating narrow drill tools could bore channels through hard stone beads, often with careful alignment from opposing ends.",
+          "status": "Evidence"
+        },
+        {
+          "title": "Recent research",
+          "text": "A 2025 report describes evidence consistent with deliberately manufactured high-temperature drill material in analyzed samples. That finding should not automatically be generalized to every drill.",
+          "status": "Scientific study"
+        },
+        {
+          "title": "Why it matters",
+          "text": "This connects everyday ornament production with knowledge of material properties, heat processing and mechanical precision.",
+          "status": "Evidence"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Nature India (2025) — report on engineered drill material",
+          "url": "https://www.nature.com/articles/d44151-025-00231-x"
+        },
+        {
+          "title": "Craft context and long beads",
+          "url": "https://www.harappa.com/blog/carnelian-beads"
+        }
+      ],
+      "question": "What ancient technological knowledge survives only in tiny workshop fragments?",
+      "siteIds": [],
+      "sourceVerification": "record-level references; individual claims not independently audited"
+    }
+  ]
+}

@@ -758,7 +758,7 @@ window.IVC={
       ],
       [
         "Naming and geography",
-        "This project's title uses Sindhu–Saraswati and Bharat as requested. Harappan or Indus Civilization is standard archaeological terminology. Sites span present-day India, Pakistan and adjacent regions. The identification of the Ghaggar-Hakra with the textual Sarasvati and the ancient river's flow history are debated; ancient settlement networks do not map onto modern national borders.",
+        "This portal uses Sindhu–Saraswati Valley Civilization of Bharat as its preferred editorial name. Indus Valley Civilization and Harappan Civilization remain standard archaeological terms and are preserved in original publications and museum records. Sites span present-day India, Pakistan and adjacent regions. The identification of the Ghaggar-Hakra with the textual Sarasvati and the ancient river's flow history are debated; ancient settlement networks do not map onto modern national borders.",
         "GIO,LAND"
       ],
       [

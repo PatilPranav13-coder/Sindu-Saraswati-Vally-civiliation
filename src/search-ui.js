@@ -1,0 +1,2 @@
+'use strict';
+function search(q){const matches=findMatches(SEARCH_INDEX,q);return '<div class="section-head"><h2>Search results</h2><p role="status" aria-live="polite">'+matches.length+' records for “'+esc(q)+'”</p></div><div class="list">'+(matches.map(m=>card(m.title,m.description,m.action?btn('Open record',m.action,m.index):'<a class="button" href="#'+esc(m.route)+'">Open section</a>')).join('')||'<p class="empty">No matching records. Try an artifact, site or research topic.</p>')+'</div>'}
