@@ -34,7 +34,7 @@ function profileMesh(profile,{closed=false,steps=64,color}={}) {
       else faces.push([a[i],a[k],b[k],b[i]]);
     }
   }
-  return {vertices,faces,colors:faces.map(()=>color)};
+  return {vertices,faces,colors:faces.map(()=>color),smooth:true};
 }
 
 function modelMesh(kind) {
@@ -116,7 +116,91 @@ function prepareMesh(mesh) {
   const span=Math.hypot(x,y,z)||1;
   const vertices=mesh.vertices.map((v,index)=>used.has(index)?
     v.map((n,i)=>(n/extent-center[i])/span):[0,0,0]);
-  return {...mesh,vertices,radius:Math.hypot(x,y)/span,vertical:z/span};
+  const normals=mesh.faces.map(face=>meshFaceNormal(face.map(i=>vertices[i])));
+  const ground=(low[2]-center[2])/span;
+  const floor=vertices.map(([vx,vy,vz])=>{
+    const distance=(vz-ground)/studioLight[2];
+    return [vx-distance*studioLight[0],vy-distance*studioLight[1],ground];
+  });
+  let vertexLight=null;
+  if(mesh.smooth) {
+    const sums=vertices.map(()=>[0,0,0]);
+    mesh.faces.forEach((face,index)=>{
+      for(const id of face)for(let axis=0;axis<3;axis++)sums[id][axis]+=normals[index][axis];
+    });
+    vertexLight=sums.map(n=>Math.max(0,dotMesh(unitMesh(n),studioLight)));
+  }
+  return {...mesh,vertices,normals,floor,vertexLight,shadowMap:buildMeshShadow(vertices,mesh.faces),
+    radius:Math.hypot(x,y)/span,vertical:z/span};
+}
+
+function dotMesh([ax,ay,az],[bx,by,bz]) {
+  return ax*bx+ay*by+az*bz;
+}
+
+function unitMesh([x,y,z]) {
+  const length=Math.hypot(x,y,z)||1;
+  return [x/length,y/length,z/length];
+}
+
+function meshFaceNormal(points) {
+  let nx=0, ny=0, nz=0;
+  const [ox,oy,oz]=points[0];
+  for(let i=0;i<points.length;i++) {
+    const [x,y,z]=points[i], [nextX,nextY,nextZ]=points[(i+1)%points.length];
+    nx+=(y-oy)*(nextZ-oz)-(z-oz)*(nextY-oy);
+    ny+=(z-oz)*(nextX-ox)-(x-ox)*(nextZ-oz);
+    nz+=(x-ox)*(nextY-oy)-(y-oy)*(nextX-ox);
+  }
+  return unitMesh([nx,ny,nz]);
+}
+
+const studioLight=unitMesh([-.48,.48,.82]);
+const shadowHorizontal=unitMesh([-studioLight[1],studioLight[0],0]);
+const shadowVertical=[
+  -studioLight[2]*shadowHorizontal[1],
+  studioLight[2]*shadowHorizontal[0],
+  studioLight[0]*shadowHorizontal[1]-studioLight[1]*shadowHorizontal[0]
+];
+const shadowSize=256, shadowScale=244;
+
+function buildMeshShadow(vertices,faces) {
+  const points=vertices.map(v=>[
+    shadowSize/2+dotMesh(v,shadowHorizontal)*shadowScale,
+    shadowSize/2+dotMesh(v,shadowVertical)*shadowScale,
+    dotMesh(v,studioLight)
+  ]);
+  const shadow=new Float32Array(shadowSize*shadowSize).fill(-Infinity);
+  const buffer={width:shadowSize,height:shadowSize};
+  for(const face of faces)drawMeshPolygon(buffer,shadow,face.map(i=>points[i]));
+  return shadow;
+}
+
+function meshShadowSlope(normal,lightFacing) {
+  if(Math.abs(lightFacing)<=.06)return [0,0];
+  const scale=lightFacing*shadowScale;
+  return [-dotMesh(normal,shadowHorizontal)/scale,-dotMesh(normal,shadowVertical)/scale];
+}
+
+function sampleMeshShadow(map,axes,width,height,sx,sy) {
+  const transform=axis=>axes.map(relative=>dotMesh(relative,axis));
+  const u=transform(shadowHorizontal), v=transform(shadowVertical), light=transform(studioLight);
+  return (x,y,z,slopeX,slopeY)=>{
+    const vx=(x+.5-width/2)/sx, vy=(y+.5-height/2)/sy;
+    const px=shadowSize/2-.5+(u[0]*vx+u[1]*vy+u[2]*z)*shadowScale;
+    const py=shadowSize/2-.5+(v[0]*vx+v[1]*vy+v[2]*z)*shadowScale;
+    const ix=Math.floor(px), iy=Math.floor(py);
+    if(ix<0 || iy<0 || ix+1>=shadowSize || iy+1>=shadowSize)return 1;
+    const fx=px-ix, fy=py-iy;
+    // Compare each texel with the receiving face at that texel's center.
+    // This avoids dark speckling on flat faces viewed at a grazing angle.
+    const ref=light[0]*vx+light[1]*vy+light[2]*z+.0025-fx*slopeX-fy*slopeY;
+    const offset=iy*shadowSize+ix;
+    const top=(map[offset]<=ref?1-fx:0)+(map[offset+1]<=ref+slopeX?fx:0);
+    const bottom=(map[offset+shadowSize]<=ref+slopeY?1-fx:0)+
+      (map[offset+shadowSize+1]<=ref+slopeY+slopeX?fx:0);
+    return top*(1-fy)+bottom*fy;
+  };
 }
 
 function meshDraw(canvas,mesh,yaw,pitch,zoom) {
@@ -134,53 +218,70 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom) {
   const fit=mesh.doubleSided?Math.min(w,h):
     Math.min(w/Math.max(mesh.radius,.01),h/Math.max(projectedHeight,.01));
   const scale=.9*zoom*fit;
-  const points=mesh.vertices.map(([x,y,z])=>{
-    const u=x*ca-y*sa, v=x*sa+y*ca;
-    return [u,v*sb-z*cb,v*cb+z*sb];
-  });
-  const polygons=[];
+  const right=[ca,-sa,0], down=[sa*sb,ca*sb,-cb], towardViewer=[sa*cb,ca*cb,sb];
+  const axes=[right,down,towardViewer];
+  const sx=scale*pixelsWide/w, sy=scale*pixelsHigh/h;
+  const project=v=>[pixelsWide/2+dotMesh(v,right)*sx,pixelsHigh/2+dotMesh(v,down)*sy,dotMesh(v,towardViewer)];
+  const points=mesh.vertices.map(project);
+  const sample=sampleMeshShadow(mesh.shadowMap,axes,pixelsWide,pixelsHigh,sx,sy);
+  const image=ctx.createImageData(pixelsWide,pixelsHigh);
+  const depth=new Float32Array(pixelsWide*pixelsHigh).fill(-Infinity);
   mesh.faces.forEach((face,index)=>{
-    let nx=0, ny=0, nz=0;
-    const p=face.map(i=>points[i]), [ox,oy,oz]=p[0];
-    for(let i=0;i<p.length;i++) {
-      const [x,y,z]=p[i], [nextX,nextY,nextZ]=p[(i+1)%p.length];
-      nx+=(y-oy)*(nextZ-oz)-(z-oz)*(nextY-oy);
-      ny+=(z-oz)*(nextX-ox)-(x-ox)*(nextZ-oz);
-      nz+=(x-ox)*(nextY-oy)-(y-oy)*(nextX-ox);
-    }
-    if(Math.abs(nz)<1e-15 || (nz<0 && !mesh.doubleSided))return;
-    const light=Math.sign(nz)*(-.4*nx-.48*ny+.78*nz)/Math.hypot(nx,ny,nz);
-    polygons.push({p,light:Math.max(0,light),color:mesh.colors?.[index]});
+    const normal=mesh.normals[index], facing=dotMesh(normal,towardViewer);
+    if(Math.abs(facing)<1e-12 || (facing<0 && !mesh.doubleSided))return;
+    const lightFacing=dotMesh(normal,studioLight);
+    const key=Math.max(0,Math.sign(facing)*lightFacing);
+    const [slopeX,slopeY]=meshShadowSlope(normal,lightFacing);
+    const ambient=mesh.vertexLight ? .59 : .53+.10*Math.abs(facing);
+    const hex=Number.parseInt((mesh.colors?.[index]||'#d4b793').slice(1),16);
+    const rgb=[hex>>16,(hex>>8)&255,hex&255];
+    const polygon=face.map(i=>mesh.vertexLight?[...points[i],mesh.vertexLight[i]]:points[i]);
+    drawMeshPolygon(image,depth,polygon,rgb,{ambient,key,sample,slopeX,slopeY});
   });
-  drawSolidMesh(ctx,polygons,scale*pixelsWide/w,scale*pixelsHigh/h);
-}
-
-function drawSolidMesh(ctx,polygons,sx,sy) {
-  const {width,height}=ctx.canvas;
-  const image=ctx.createImageData(width,height);
-  const depth=new Float32Array(width*height).fill(-Infinity);
-  for(const {p,light,color} of polygons) {
-    const projected=p.map(([x,y,z])=>[width/2+x*sx,height/2+y*sy,z]);
-    const shade=.36*(1-light), hex=Number.parseInt((color||'#d4b793').slice(1),16);
-    const rgb=[hex>>16,(hex>>8)&255,hex&255].map((channel,i)=>
-      Math.round(channel*(1-shade)+[32,24,18][i]*shade));
-    drawMeshPolygon(image,depth,projected,rgb);
-  }
   ctx.putImageData(image,0,0);
+  if(pitch>0)drawGroundShadow(ctx,mesh.floor.map(project),mesh.faces,ratio,pitch);
 }
 
-function drawMeshPolygon({width,height,data},depth,points,[r,g,b]) {
+function drawGroundShadow(ctx,points,faces,ratio,pitch) {
+  const outline=new Path2D();
+  for(const face of faces) {
+    const [ox,oy]=points[face[0]];
+    const area=face.reduce((total,id,i)=>{
+      const [x,y]=points[id], [nx,ny]=points[face[(i+1)%face.length]];
+      return total+(x-ox)*(ny-oy)-(y-oy)*(nx-ox);
+    },0);
+    if(Math.abs(area)<.01)continue;
+    // Use the same winding so projected faces form a single silhouette.
+    const direction=Math.sign(area);
+    outline.moveTo(ox,oy);
+    for(let i=1;i<face.length;i++) {
+      const [x,y]=points[face[(face.length+i*direction)%face.length]];
+      outline.lineTo(x,y);
+    }
+    outline.closePath();
+  }
+  ctx.save();
+  ctx.globalCompositeOperation='destination-over';
+  ctx.globalAlpha=.20*Math.min(1,pitch/12);
+  ctx.fillStyle='#372b23';
+  ctx.filter='blur('+(5*ratio)+'px)';
+  ctx.fill(outline);
+  ctx.restore();
+}
+
+function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
+  const {ambient=1,key=0,sample,slopeX=0,slopeY=0}=lighting||{};
   const edges=[];
   let bottom=0;
   for(let i=0;i<points.length;i++) {
     const a=points[i], b=points[(i+1)%points.length];
     const winding=a[1]<b[1]?1:-1;
-    const [[x0,y0,z0],[x1,y1,z1]]=winding>0?[a,b]:[b,a];
+    const [[x0,y0,z0,l0=key],[x1,y1,z1,l1=key]]=winding>0?[a,b]:[b,a];
     const start=Math.max(0,Math.ceil(y0-.5));
     const end=Math.min(height,Math.ceil(y1-.5));
     if(start>=end)continue;
     const dx=(x1-x0)/(y1-y0), dz=(z1-z0)/(y1-y0);
-    edges.push({start,end,winding,x0,y0,z0,dx,dz,x:0,z:0});
+    edges.push({start,end,winding,x0,y0,z0,l0,dx,dz,dl:(l1-l0)/(y1-y0),x:0,z:0,light:0});
     bottom=Math.max(bottom,end);
   }
   if(!edges.length)return;
@@ -196,6 +297,7 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]) {
       const dy=y+.5-edge.y0;
       edge.x=edge.x0+dy*edge.dx;
       edge.z=edge.z0+dy*edge.dz;
+      edge.light=edge.l0+dy*edge.dl;
     }
     active.sort((a,b)=>a.x-b.x);
     // A concave polygon can cover several runs on one row. Each run gets
@@ -208,30 +310,42 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]) {
       const start=Math.max(0,Math.ceil(left.x-.5));
       const end=Math.min(width,Math.ceil(edge.x-.5));
       const dz=(edge.z-left.z)/(edge.x-left.x);
+      const dl=(edge.light-left.light)/(edge.x-left.x);
       const row=y*width;
       for(let x=start;x<end;x++) {
         const index=row+x, z=Math.fround(left.z+(x+.5-left.x)*dz);
         if(z<=depth[index])continue;
         depth[index]=z;
+        if(!data)continue;
+        const direct=left.light+(x+.5-left.x)*dl;
+        const lit=direct>0 && sample ? direct*(.14+.86*sample(x,y,z,slopeX,slopeY)) : direct;
+        const amount=ambient+.42*lit;
         const offset=index*4;
-        data[offset]=r;
-        data[offset+1]=g;
-        data[offset+2]=b;
+        data[offset]=r*amount+10*lit;
+        data[offset+1]=g*amount+6*lit;
+        data[offset+2]=b*amount+3*lit;
         data[offset+3]=255;
       }
     }
   }
 }
 
-function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate, or use the controls below.</p><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshOrbit" type="button" aria-pressed="false">Auto-rotate</button><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
+function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate. Pinch or use the Zoom slider to change magnification.</p><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshOrbit" type="button" aria-pressed="false">Auto-rotate</button><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
 
 function museum3dInit() {
   const canvas=$('#meshCanvas'), yaw=$('#meshYaw'), pitch=$('#meshPitch'), zoom=$('#meshZoom');
   const select=$('#meshType'), file=$('#meshFile'), status=$('#meshStatus'), info=$('#meshInfo');
   const orbit=$('#meshOrbit');
   let mesh, preview, label, imported, request=0;
-  let orbitFrame=null, previousTime=null, orbitYaw=0;
+  let orbitFrame=null, pointerFrame=null, previousTime=null, orbitYaw=0, pinchZoom=+zoom.value;
   const draw=()=>meshDraw(canvas,preview,orbitFrame===null?+yaw.value:orbitYaw,+pitch.value,+zoom.value);
+  const drawAfterPointerMove=()=>{
+    if(pointerFrame!==null)return;
+    pointerFrame=requestAnimationFrame(()=>{
+      pointerFrame=null;
+      draw();
+    });
+  };
   const pauseOrbit=()=>{
     if(orbitFrame===null)return;
     cancelAnimationFrame(orbitFrame);
@@ -270,6 +384,7 @@ function museum3dInit() {
     else show(modelMesh(select.value),select.selectedOptions[0].textContent);
   };
   for(const slider of [yaw,pitch,zoom])slider.oninput=()=>{
+    pinchZoom=+zoom.value;
     pauseOrbit();
     draw();
   };
@@ -277,7 +392,8 @@ function museum3dInit() {
     pauseOrbit();
     yaw.value=35;
     pitch.value=32;
-    zoom.value=1;
+    pinchZoom=1;
+    zoom.value=pinchZoom;
     draw();
   };
   file.onchange=async()=>{
@@ -310,6 +426,7 @@ function museum3dInit() {
   };
   $('#meshExport').onclick=()=>download('archaeological-model.obj',encodeOBJ(mesh,label));
   $('#meshPNG').onclick=()=>{
+    draw();
     const link=document.createElement('a');
     link.href=canvas.toDataURL('image/png');
     link.download='schematic-model.png';
@@ -319,12 +436,19 @@ function museum3dInit() {
     pauseOrbit();
     yaw.value=rotationAfterDrag(+yaw.value,dx);
     pitch.value=Math.max(-90,Math.min(90,+pitch.value+dy*.4));
-    draw();
+    drawAfterPointerMove();
+  },factor=>{
+    pauseOrbit();
+    pinchZoom=Math.max(+zoom.min,Math.min(+zoom.max,pinchZoom*factor));
+    const previous=zoom.value;
+    zoom.value=pinchZoom;
+    if(zoom.value!==previous)drawAfterPointerMove();
   });
   const resize=new ResizeObserver(draw);
   resize.observe(canvas);
   cleanup=()=>{
     pauseOrbit();
+    if(pointerFrame!==null)cancelAnimationFrame(pointerFrame);
     request++;
     resize.disconnect();
   };

@@ -55,29 +55,46 @@ function modelFor(type,config){const a=[];switch(type){case 'house':house(a,0,0,
 for(const building of a.slice(1))building.z+=.2;
 }
 return a}
+const architectureMeshes=new WeakMap();
 function renderModel(canvas,boxes,angle) {
-  meshDraw(canvas,prepareMesh(boxMesh(boxes)),angle,28,1);
+  const key=JSON.stringify(boxes);
+  let cached=architectureMeshes.get(canvas);
+  if(cached?.key!==key) {
+    cached={key,mesh:prepareMesh(boxMesh(boxes))};
+    architectureMeshes.set(canvas,cached);
+  }
+  meshDraw(canvas,cached.mesh,angle,28,1);
 }
 let modelIndex=0,modelType='house';
 function modelInfo(i){const a=D.architecture[i];$('#architectureDetail').innerHTML='<div class="tag">Schematic reconstruction</div><h3>'+esc(a[0])+'</h3><p>'+esc(a[2])+'</p><p>'+esc(a[3])+'</p><div class="reflection">'+esc(a[4])+'</div>'+refs(a[5])}
 function rotationAfterDrag(value,delta) {
   return ((value+delta)%360+360)%360;
 }
-function bindModelPointer(canvas,onDrag) {
-  let drag=null;
+function bindModelPointer(canvas,onDrag,onPinch) {
+  const contacts=new Map();
+  const gap=()=>{
+    const [a,b]=contacts.values();
+    return Math.hypot(a.x-b.x,a.y-b.y);
+  };
   canvas.onpointerdown=e=>{
-    if(drag || e.button!==0)return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    if(e.button!==0 || contacts.size===2)return;
+    if(contacts.size===1 && (!onPinch || e.pointerType!=='touch' ||
+      contacts.values().next().value.type!=='touch'))return;
+    contacts.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove=e=>{
-    if(drag?.id!==e.pointerId)return;
-    onDrag(e.clientX-drag.x,e.clientY-drag.y);
-    drag.x=e.clientX;
-    drag.y=e.clientY;
+    const contact=contacts.get(e.pointerId);
+    if(!contact)return;
+    const before=contacts.size===2?gap():null;
+    const dx=e.clientX-contact.x, dy=e.clientY-contact.y;
+    contact.x=e.clientX;
+    contact.y=e.clientY;
+    if(before===null)onDrag(dx,dy);
+    else if(before>0)onPinch(gap()/before);
   };
   canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
-    if(drag?.id===e.pointerId)drag=null;
+    contacts.delete(e.pointerId);
   };
 }
 function bindCanvas(canvas,slider,draw) {
