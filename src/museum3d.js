@@ -137,43 +137,21 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom) {
   });
   const polygons=[];
   mesh.faces.forEach((face,index)=>{
-    let nx=0, ny=0, nz=0, depth=0;
+    let nx=0, ny=0, nz=0;
     const p=face.map(i=>points[i]), [ox,oy,oz]=p[0];
     for(let i=0;i<p.length;i++) {
       const [x,y,z]=p[i], [nextX,nextY,nextZ]=p[(i+1)%p.length];
       nx+=(y-oy)*(nextZ-oz)-(z-oz)*(nextY-oy);
       ny+=(z-oz)*(nextX-ox)-(x-ox)*(nextZ-oz);
       nz+=(x-ox)*(nextY-oy)-(y-oy)*(nextX-ox);
-      depth+=z;
     }
     if(Math.abs(nz)<1e-15 || (nz<0 && !mesh.doubleSided))return;
     const light=Math.sign(nz)*(-.4*nx-.48*ny+.78*nz)/Math.hypot(nx,ny,nz);
-    polygons.push({p,depth:depth/p.length,light:Math.max(0,light),color:mesh.colors?.[index]});
+    polygons.push({p,light:Math.max(0,light),color:mesh.colors?.[index]});
   });
-  if(!mesh.doubleSided) {
-    drawSolidMesh(ctx,polygons,scale*pixelsWide/w,scale*pixelsHigh/h);
-    return;
-  }
-  ctx.setTransform(pixelsWide/w,0,0,pixelsHigh/h,0,0);
-  ctx.clearRect(0,0,w,h);
-  polygons.sort((a,b)=>a.depth-b.depth);
-  for(const {p,light,color} of polygons) {
-    ctx.beginPath();
-    ctx.moveTo(w/2+p[0][0]*scale,h/2+p[0][1]*scale);
-    for(let i=1;i<p.length;i++)ctx.lineTo(w/2+p[i][0]*scale,h/2+p[i][1]*scale);
-    ctx.closePath();
-    ctx.fillStyle=color||'#d4b793';
-    ctx.fill();
-    ctx.fillStyle='rgba(32,24,18,'+(.36*(1-light))+')';
-    ctx.fill();
-    ctx.strokeStyle='#634f3b44';
-    ctx.lineWidth=.5;
-    ctx.stroke();
-  }
+  drawSolidMesh(ctx,polygons,scale*pixelsWide/w,scale*pixelsHigh/h);
 }
 
-// Built-in meshes have convex faces. Depth testing keeps nearby walls and objects
-// visible even when a large ground plane has a closer average depth.
 function drawSolidMesh(ctx,polygons,sx,sy) {
   const {width,height}=ctx.canvas;
   const image=ctx.createImageData(width,height);
@@ -183,36 +161,61 @@ function drawSolidMesh(ctx,polygons,sx,sy) {
     const shade=.36*(1-light), hex=Number.parseInt((color||'#d4b793').slice(1),16);
     const rgb=[hex>>16,(hex>>8)&255,hex&255].map((channel,i)=>
       Math.round(channel*(1-shade)+[32,24,18][i]*shade));
-    for(let i=1;i<projected.length-1;i++) {
-      drawMeshTriangle(image,depth,projected[0],projected[i],projected[i+1],rgb);
-    }
+    drawMeshPolygon(image,depth,projected,rgb);
   }
   ctx.putImageData(image,0,0);
 }
 
-function drawMeshTriangle({width,height,data},depth,[ax,ay,az],[bx,by,bz],[cx,cy,cz],[r,g,b]) {
-  const abx=bx-ax, aby=by-ay, acx=cx-ax, acy=cy-ay;
-  const area=abx*acy-aby*acx;
-  if(area<=0)return;
-  const left=Math.max(0,Math.floor(Math.min(ax,bx,cx)));
-  const right=Math.min(width-1,Math.ceil(Math.max(ax,bx,cx)));
-  const top=Math.max(0,Math.floor(Math.min(ay,by,cy)));
-  const bottom=Math.min(height-1,Math.ceil(Math.max(ay,by,cy)));
-  const abDepth=bz-az, acDepth=cz-az;
-  for(let y=top;y<=bottom;y++) {
-    const dy=y+.5-ay;
-    for(let x=left;x<=right;x++) {
-      const dx=x+.5-ax;
-      const u=(dx*acy-dy*acx)/area, v=(abx*dy-aby*dx)/area;
-      if(u< -1e-8 || v< -1e-8 || u+v>1+1e-8)continue;
-      const index=y*width+x, z=az+u*abDepth+v*acDepth;
-      if(z<=depth[index])continue;
-      depth[index]=z;
-      const offset=index*4;
-      data[offset]=r;
-      data[offset+1]=g;
-      data[offset+2]=b;
-      data[offset+3]=255;
+function drawMeshPolygon({width,height,data},depth,points,[r,g,b]) {
+  const edges=[];
+  let bottom=0;
+  for(let i=0;i<points.length;i++) {
+    const a=points[i], b=points[(i+1)%points.length];
+    const winding=a[1]<b[1]?1:-1;
+    const [[x0,y0,z0],[x1,y1,z1]]=winding>0?[a,b]:[b,a];
+    const start=Math.max(0,Math.ceil(y0-.5));
+    const end=Math.min(height,Math.ceil(y1-.5));
+    if(start>=end)continue;
+    const dx=(x1-x0)/(y1-y0), dz=(z1-z0)/(y1-y0);
+    edges.push({start,end,winding,x0,y0,z0,dx,dz,x:0,z:0});
+    bottom=Math.max(bottom,end);
+  }
+  if(!edges.length)return;
+  edges.sort((a,b)=>a.start-b.start);
+  const active=[];
+  let next=0;
+  for(let y=edges[0].start;y<bottom;y++) {
+    let count=0;
+    for(const edge of active)if(y<edge.end)active[count++]=edge;
+    active.length=count;
+    while(next<edges.length && edges[next].start===y)active.push(edges[next++]);
+    for(const edge of active) {
+      const dy=y+.5-edge.y0;
+      edge.x=edge.x0+dy*edge.dx;
+      edge.z=edge.z0+dy*edge.dz;
+    }
+    active.sort((a,b)=>a.x-b.x);
+    // A concave polygon can cover several runs on one row. Each run gets
+    // its own depth interpolation between the two polygon boundaries.
+    let winding=0, left=null;
+    for(const edge of active) {
+      if(winding===0)left=edge;
+      winding+=edge.winding;
+      if(winding!==0 || edge.x<=left.x)continue;
+      const start=Math.max(0,Math.ceil(left.x-.5));
+      const end=Math.min(width,Math.ceil(edge.x-.5));
+      const dz=(edge.z-left.z)/(edge.x-left.x);
+      const row=y*width;
+      for(let x=start;x<end;x++) {
+        const index=row+x, z=Math.fround(left.z+(x+.5-left.x)*dz);
+        if(z<=depth[index])continue;
+        depth[index]=z;
+        const offset=index*4;
+        data[offset]=r;
+        data[offset+1]=g;
+        data[offset+2]=b;
+        data[offset+3]=255;
+      }
     }
   }
 }

@@ -53,19 +53,31 @@ test('ceramic vessel and bead exports use closed faces with consistent winding',
   }
 });
 
-test('depth testing preserves nearer surfaces regardless of draw order',()=>{
-  const rasterize=run('drawMeshTriangle');
+test('intersecting faces can swap depth within a row in either draw order',()=>{
+  const rasterize=run('drawMeshPolygon');
+  const flat=[[0,0,0],[4,0,0],[4,4,0],[0,4,0]];
+  const slope=[[0,4,-1],[4,4,1],[4,0,1],[0,0,-1]];
   const layers=[
-    {depth:.5,color:[0,100,200]},
-    {depth:0,color:[200,100,0]}
+    {points:flat,color:[200,100,0]},
+    {points:slope,color:[0,100,200]}
   ];
   for(const order of [layers,[...layers].reverse()]) {
     const image={width:4,height:4,data:new Uint8ClampedArray(64)};
     const depth=new Float32Array(16).fill(-Infinity);
-    for(const layer of order) {
-      const z=layer.depth;
-      rasterize(image,depth,[0,0,z],[4,0,z],[0,4,z],layer.color);
-    }
-    assert.deepEqual(Array.from(image.data.slice(0,4)),[0,100,200,255]);
+    for(const {points,color} of order)rasterize(image,depth,points,color);
+    assert.deepEqual(Array.from(image.data.slice(0,4)),[200,100,0,255]);
+    assert.deepEqual(Array.from(image.data.slice(12,16)),[0,100,200,255]);
+  }
+});
+
+test('concave faces leave openings clear in either winding direction',()=>{
+  const rasterize=run('drawMeshPolygon');
+  const outline=[[0,0,0],[8,0,0],[8,8,0],[6,8,0],[6,2,0],[2,2,0],[2,8,0],[0,8,0]];
+  for(const points of [outline,[...outline].reverse()]) {
+    const image={width:8,height:8,data:new Uint8ClampedArray(256)};
+    const depth=new Float32Array(64).fill(-Infinity);
+    rasterize(image,depth,points,[200,100,0]);
+    const alpha=(x,y)=>image.data[(y*8+x)*4+3];
+    assert.deepEqual([alpha(0,4),alpha(4,4),alpha(7,4),alpha(4,0)],[255,0,255,255]);
   }
 });
