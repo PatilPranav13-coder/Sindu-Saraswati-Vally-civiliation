@@ -16,7 +16,7 @@ function boxMesh(boxes) {
   return {vertices,faces,colors};
 }
 
-function profileMesh(profile,{closed=false,steps=40}={}) {
+function profileMesh(profile,{closed=false,steps=64,color}={}) {
   const vertices=[], faces=[];
   const rings=profile.map(([radius,z])=>{
     const count=radius===0?1:steps;
@@ -34,23 +34,26 @@ function profileMesh(profile,{closed=false,steps=40}={}) {
       else faces.push([a[i],a[k],b[k],b[i]]);
     }
   }
-  return {vertices,faces};
+  return {vertices,faces,colors:faces.map(()=>color)};
 }
 
 function modelMesh(kind) {
   switch(kind) {
-    case 'weight': return boxMesh([{x:-.5,y:-.5,z:0,w:1,d:1,h:1}]);
+    case 'weight': return boxMesh([{x:-.5,y:-.5,z:0,w:1,d:1,h:1,c:'#827d73'}]);
     case 'seal': return boxMesh([
-      {x:-.5,y:-.5,z:0,w:1,d:1,h:.22},
-      {x:-.18,y:-.1,z:.22,w:.36,d:.2,h:.22}
+      {x:-.5,y:-.5,z:0,w:1,d:1,h:.22,c:'#caba98'},
+      {x:-.18,y:-.1,z:.22,w:.36,d:.2,h:.22,c:'#caba98'}
     ]);
     case 'jar': return profileMesh([
-      [0,0],[.33,0],[.48,.15],[.58,.55],[.44,.9],[.29,1.05],[.33,1.08],
-      [.28,1.08],[.24,1.04],[.37,.85],[.51,.55],[.4,.16],[.28,.06],[0,.06]
-    ]);
+      [0,0],[.32,0],[.36,.035],[.44,.12],[.5,.23],[.55,.36],[.58,.5],[.57,.62],
+      [.52,.76],[.44,.87],[.34,.97],[.29,1.035],[.30,1.06],[.33,1.075],[.33,1.095],
+      [.28,1.095],[.245,1.06],[.24,1.02],[.29,.93],[.39,.83],[.47,.72],[.52,.59],
+      [.53,.5],[.50,.37],[.45,.24],[.39,.13],[.30,.06],[0,.06]
+    ],{color:'#bc744f'});
     case 'bead': return profileMesh([
-      [.12,0],[.18,.04],[.27,.2],[.28,.65],[.18,.84],[.12,.88],[.1,.88],[.1,0]
-    ],{closed:true});
+      [.12,0],[.16,.025],[.20,.075],[.25,.17],[.28,.32],[.29,.48],[.27,.64],
+      [.23,.75],[.18,.83],[.12,.88],[.1,.88],[.1,0]
+    ],{closed:true,color:'#a44e38'});
     default: return boxMesh(modelFor(kind));
   }
 }
@@ -220,13 +223,38 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]) {
   }
 }
 
-function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model"></canvas><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
+function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate, or use the controls below.</p><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshOrbit" type="button" aria-pressed="false">Auto-rotate</button><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
 
 function museum3dInit() {
   const canvas=$('#meshCanvas'), yaw=$('#meshYaw'), pitch=$('#meshPitch'), zoom=$('#meshZoom');
   const select=$('#meshType'), file=$('#meshFile'), status=$('#meshStatus'), info=$('#meshInfo');
+  const orbit=$('#meshOrbit');
   let mesh, preview, label, imported, request=0;
-  const draw=()=>meshDraw(canvas,preview,+yaw.value,+pitch.value,+zoom.value);
+  let orbitFrame=null, previousTime=null, orbitYaw=0;
+  const draw=()=>meshDraw(canvas,preview,orbitFrame===null?+yaw.value:orbitYaw,+pitch.value,+zoom.value);
+  const pauseOrbit=()=>{
+    if(orbitFrame===null)return;
+    cancelAnimationFrame(orbitFrame);
+    orbitFrame=null;
+    previousTime=null;
+    orbit.setAttribute('aria-pressed','false');
+  };
+  const animate=time=>{
+    if(previousTime!==null)orbitYaw=rotationAfterDrag(orbitYaw,Math.min(time-previousTime,50)*.028);
+    previousTime=time;
+    yaw.value=Math.round(orbitYaw)%360;
+    draw();
+    orbitFrame=requestAnimationFrame(animate);
+  };
+  orbit.onclick=()=>{
+    if(orbitFrame!==null) {
+      pauseOrbit();
+      return;
+    }
+    orbitYaw=+yaw.value;
+    orbit.setAttribute('aria-pressed','true');
+    orbitFrame=requestAnimationFrame(animate);
+  };
   const show=(data,name)=>{
     mesh=data;
     preview=prepareMesh(data);
@@ -235,13 +263,18 @@ function museum3dInit() {
     draw();
   };
   select.onchange=()=>{
+    pauseOrbit();
     request++;
     status.textContent='';
     if(select.value==='imported')show(imported.mesh,imported.label);
     else show(modelMesh(select.value),select.selectedOptions[0].textContent);
   };
-  for(const slider of [yaw,pitch,zoom])slider.oninput=draw;
+  for(const slider of [yaw,pitch,zoom])slider.oninput=()=>{
+    pauseOrbit();
+    draw();
+  };
   $('#meshReset').onclick=()=>{
+    pauseOrbit();
     yaw.value=35;
     pitch.value=32;
     zoom.value=1;
@@ -250,6 +283,7 @@ function museum3dInit() {
   file.onchange=async()=>{
     const selected=file.files[0];
     if(!selected)return;
+    pauseOrbit();
     const token=++request;
     file.value='';
     try {
@@ -282,6 +316,7 @@ function museum3dInit() {
     link.click();
   };
   bindModelPointer(canvas,(dx,dy)=>{
+    pauseOrbit();
     yaw.value=rotationAfterDrag(+yaw.value,dx);
     pitch.value=Math.max(-90,Math.min(90,+pitch.value+dy*.4));
     draw();
@@ -289,6 +324,7 @@ function museum3dInit() {
   const resize=new ResizeObserver(draw);
   resize.observe(canvas);
   cleanup=()=>{
+    pauseOrbit();
     request++;
     resize.disconnect();
   };
