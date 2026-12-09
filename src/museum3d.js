@@ -182,11 +182,11 @@ function meshShadowSlope(normal,lightFacing) {
   return [-dotMesh(normal,shadowHorizontal)/scale,-dotMesh(normal,shadowVertical)/scale];
 }
 
-function sampleMeshShadow(map,axes,width,height,sx,sy) {
+function sampleMeshShadow(map,axes,originX,originY,sx,sy) {
   const transform=axis=>axes.map(relative=>dotMesh(relative,axis));
   const u=transform(shadowHorizontal), v=transform(shadowVertical), light=transform(studioLight);
   return (x,y,z,slopeX,slopeY)=>{
-    const vx=(x+.5-width/2)/sx, vy=(y+.5-height/2)/sy;
+    const vx=(x+.5-originX)/sx, vy=(y+.5-originY)/sy;
     const px=shadowSize/2-.5+(u[0]*vx+u[1]*vy+u[2]*z)*shadowScale;
     const py=shadowSize/2-.5+(v[0]*vx+v[1]*vy+v[2]*z)*shadowScale;
     const ix=Math.floor(px), iy=Math.floor(py);
@@ -203,7 +203,36 @@ function sampleMeshShadow(map,axes,width,height,sx,sy) {
   };
 }
 
-function meshDraw(canvas,mesh,yaw,pitch,zoom) {
+const artifactMotion={
+  weight:{rebound:.32,friction:.9},
+  seal:{rebound:.22,friction:1.05},
+  jar:{rebound:.16,friction:1.2},
+  bead:{rebound:.46,friction:.75}
+};
+
+function sampleArtifactMotion(kind,time,material) {
+  if(kind==='slide') {
+    const push=.9, stop=push/material.friction;
+    const movingTime=Math.min(time,stop);
+    return {x:-.3+push*movingTime-.5*material.friction*movingTime**2,z:0,done:time>=stop};
+  }
+
+  const height=.38, gravity=2.3;
+  const fall=Math.sqrt(2*height/gravity);
+  if(time<fall)return {x:0,z:height-.5*gravity*time**2,done:false};
+  time-=fall;
+  let speed=gravity*fall*material.rebound;
+  // Each collision drops the rebound speed. Very small hops settle on contact.
+  while(speed>.10) {
+    const flight=2*speed/gravity;
+    if(time<flight)return {x:0,z:time*(speed-.5*gravity*time),done:false};
+    time-=flight;
+    speed*=material.rebound;
+  }
+  return {x:0,z:0,done:true};
+}
+
+function meshDraw(canvas,mesh,yaw,pitch,zoom,motion) {
   const {width,height}=canvas.getBoundingClientRect();
   const ratio=Math.min(window.devicePixelRatio||1,2);
   const w=Math.max(1,width), h=Math.max(1,height);
@@ -217,13 +246,20 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom) {
   const projectedHeight=mesh.radius*Math.abs(sb)+mesh.vertical*Math.abs(cb);
   const fit=mesh.doubleSided?Math.min(w,h):
     Math.min(w/Math.max(mesh.radius,.01),h/Math.max(projectedHeight,.01));
-  const scale=.9*zoom*fit;
+  const framing=motion ? .66 : .9;
+  const scale=framing*zoom*fit;
   const right=[ca,-sa,0], down=[sa*sb,ca*sb,-cb], towardViewer=[sa*cb,ca*cb,sb];
   const axes=[right,down,towardViewer];
   const sx=scale*pixelsWide/w, sy=scale*pixelsHigh/h;
-  const project=v=>[pixelsWide/2+dotMesh(v,right)*sx,pixelsHigh/2+dotMesh(v,down)*sy,dotMesh(v,towardViewer)];
+  const position=motion?.position??{x:0,z:0};
+  const frameCenter=motion?.kind==='drop'?.16:0;
+  const offset=[position.x,0,position.z-frameCenter];
+  const originX=pixelsWide/2+dotMesh(offset,right)*sx;
+  const originY=pixelsHigh/2+dotMesh(offset,down)*sy;
+  const project=v=>[originX+dotMesh(v,right)*sx,originY+dotMesh(v,down)*sy,dotMesh(v,towardViewer)];
   const points=mesh.vertices.map(project);
-  const sample=sampleMeshShadow(mesh.shadowMap,axes,pixelsWide,pixelsHigh,sx,sy);
+  // The object only translates, so its self-shadow map stays in model coordinates.
+  const sample=sampleMeshShadow(mesh.shadowMap,axes,originX,originY,sx,sy);
   const image=ctx.createImageData(pixelsWide,pixelsHigh);
   const depth=new Float32Array(pixelsWide*pixelsHigh).fill(-Infinity);
   mesh.faces.forEach((face,index)=>{
@@ -239,10 +275,14 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom) {
     drawMeshPolygon(image,depth,polygon,rgb,{ambient,key,sample,slopeX,slopeY});
   });
   ctx.putImageData(image,0,0);
-  if(pitch>0)drawGroundShadow(ctx,mesh.floor.map(project),mesh.faces,ratio,pitch);
+  if(pitch>0) {
+    const offset=[-position.z*studioLight[0]/studioLight[2],-position.z*studioLight[1]/studioLight[2],-position.z];
+    const shadowPoints=mesh.floor.map(v=>project(v.map((coordinate,i)=>coordinate+offset[i])));
+    drawGroundShadow(ctx,shadowPoints,mesh.faces,ratio,pitch,position.z);
+  }
 }
 
-function drawGroundShadow(ctx,points,faces,ratio,pitch) {
+function drawGroundShadow(ctx,points,faces,ratio,pitch,lift) {
   const outline=new Path2D();
   for(const face of faces) {
     const [ox,oy]=points[face[0]];
@@ -264,7 +304,7 @@ function drawGroundShadow(ctx,points,faces,ratio,pitch) {
   ctx.globalCompositeOperation='destination-over';
   ctx.globalAlpha=.20*Math.min(1,pitch/12);
   ctx.fillStyle='#372b23';
-  ctx.filter='blur('+(5*ratio)+'px)';
+  ctx.filter='blur('+((5+8*lift)*ratio)+'px)';
   ctx.fill(outline);
   ctx.restore();
 }
@@ -330,46 +370,84 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
   }
 }
 
-function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate. Pinch or use the Zoom slider to change magnification.</p><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshOrbit" type="button" aria-pressed="false">Auto-rotate</button><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
+function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate. Pinch or use the Zoom slider to change magnification.</p><section class="mesh-physics" id="meshPhysics" aria-labelledby="meshPhysicsTitle"><h3 id="meshPhysicsTitle">Motion demos</h3><p class="canvas-note">A simplified demonstration of gravity, bounce, and friction.</p><div class="toolbar"><button id="meshDrop" type="button">Drop</button><button id="meshSlide" type="button">Slide</button><button id="meshMotionPause" type="button" hidden>Pause motion</button></div><p class="canvas-note" id="meshMotionStatus" role="status"></p></section><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshOrbit" type="button" aria-pressed="false">Auto-rotate</button><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
 
 function museum3dInit() {
   const canvas=$('#meshCanvas'), yaw=$('#meshYaw'), pitch=$('#meshPitch'), zoom=$('#meshZoom');
   const select=$('#meshType'), file=$('#meshFile'), status=$('#meshStatus'), info=$('#meshInfo');
-  const orbit=$('#meshOrbit');
+  const orbit=$('#meshOrbit'), physics=$('#meshPhysics');
+  const motionPause=$('#meshMotionPause'), motionStatus=$('#meshMotionStatus');
   let mesh, preview, label, imported, request=0;
-  let orbitFrame=null, pointerFrame=null, previousTime=null, orbitYaw=0, pinchZoom=+zoom.value;
-  const draw=()=>meshDraw(canvas,preview,orbitFrame===null?+yaw.value:orbitYaw,+pitch.value,+zoom.value);
-  const drawAfterPointerMove=()=>{
-    if(pointerFrame!==null)return;
-    pointerFrame=requestAnimationFrame(()=>{
-      pointerFrame=null;
-      draw();
-    });
+  let frame=null, previousTime=null, orbitYaw=null, pinchZoom=+zoom.value, motion=null;
+  const draw=()=>meshDraw(canvas,preview,orbitYaw??+yaw.value,+pitch.value,+zoom.value,motion);
+  const schedule=()=>{
+    if(frame===null)frame=requestAnimationFrame(animate);
   };
   const pauseOrbit=()=>{
-    if(orbitFrame===null)return;
-    cancelAnimationFrame(orbitFrame);
-    orbitFrame=null;
-    previousTime=null;
+    orbitYaw=null;
     orbit.setAttribute('aria-pressed','false');
   };
+  const resetMotion=()=>{
+    motion=null;
+    motionPause.hidden=true;
+    motionStatus.textContent='';
+  };
   const animate=time=>{
-    if(previousTime!==null)orbitYaw=rotationAfterDrag(orbitYaw,Math.min(time-previousTime,50)*.028);
-    previousTime=time;
-    yaw.value=Math.round(orbitYaw)%360;
+    frame=null;
+    const elapsed=previousTime===null?0:Math.min(time-previousTime,50);
+    if(orbitYaw!==null) {
+      orbitYaw=rotationAfterDrag(orbitYaw,elapsed*.028);
+      yaw.value=Math.round(orbitYaw)%360;
+    }
+    if(motion?.playing) {
+      motion.time+=elapsed/1000;
+      motion.position=sampleArtifactMotion(motion.kind,motion.time,motion.material);
+      if(motion.position.done) {
+        motion.playing=false;
+        motionPause.textContent='Replay motion';
+        motionStatus.textContent='Model at rest.';
+      }
+    }
     draw();
-    orbitFrame=requestAnimationFrame(animate);
+    const playing=orbitYaw!==null || motion?.playing;
+    previousTime=playing?time:null;
+    if(playing)schedule();
   };
   orbit.onclick=()=>{
-    if(orbitFrame!==null) {
+    if(orbitYaw!==null) {
       pauseOrbit();
       return;
     }
     orbitYaw=+yaw.value;
     orbit.setAttribute('aria-pressed','true');
-    orbitFrame=requestAnimationFrame(animate);
+    schedule();
+  };
+  const startMotion=kind=>{
+    const material=artifactMotion[select.value];
+    if(!material)return;
+    motion={kind,material,time:0,position:sampleArtifactMotion(kind,0,material),playing:true};
+    motionPause.hidden=false;
+    motionPause.textContent='Pause motion';
+    motionStatus.textContent=kind==='drop'?'Dropped under gravity.':'Sliding with friction.';
+    draw();
+    schedule();
+  };
+  $('#meshDrop').onclick=()=>startMotion('drop');
+  $('#meshSlide').onclick=()=>startMotion('slide');
+  motionPause.onclick=()=>{
+    if(!motion)return;
+    if(motion.position.done) {
+      startMotion(motion.kind);
+      return;
+    }
+    motion.playing=!motion.playing;
+    motionPause.textContent=motion.playing?'Pause motion':'Resume motion';
+    motionStatus.textContent=motion.playing?'Motion resumed.':'Motion paused.';
+    if(motion.playing)schedule();
   };
   const show=(data,name)=>{
+    resetMotion();
+    physics.hidden=!Object.hasOwn(artifactMotion,select.value);
     mesh=data;
     preview=prepareMesh(data);
     label=name;
@@ -390,6 +468,7 @@ function museum3dInit() {
   };
   $('#meshReset').onclick=()=>{
     pauseOrbit();
+    resetMotion();
     yaw.value=35;
     pitch.value=32;
     pinchZoom=1;
@@ -436,19 +515,19 @@ function museum3dInit() {
     pauseOrbit();
     yaw.value=rotationAfterDrag(+yaw.value,dx);
     pitch.value=Math.max(-90,Math.min(90,+pitch.value+dy*.4));
-    drawAfterPointerMove();
+    schedule();
   },factor=>{
     pauseOrbit();
     pinchZoom=Math.max(+zoom.min,Math.min(+zoom.max,pinchZoom*factor));
     const previous=zoom.value;
     zoom.value=pinchZoom;
-    if(zoom.value!==previous)drawAfterPointerMove();
+    if(zoom.value!==previous)schedule();
   });
   const resize=new ResizeObserver(draw);
   resize.observe(canvas);
   cleanup=()=>{
     pauseOrbit();
-    if(pointerFrame!==null)cancelAnimationFrame(pointerFrame);
+    if(frame!==null)cancelAnimationFrame(frame);
     request++;
     resize.disconnect();
   };
