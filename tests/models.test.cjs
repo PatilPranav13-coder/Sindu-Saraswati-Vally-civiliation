@@ -7,7 +7,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 
 const scripts=vm.createContext({});
-for(const file of ['review-engine.js','architecture.js','museum3d.js']) {
+for(const file of ['review-engine.js','water3d.js','architecture.js','museum3d.js']) {
   vm.runInContext(readFileSync(join(__dirname,'../src',file),'utf8'),scripts,{filename:file});
 }
 const run=expression=>vm.runInContext(expression,scripts);
@@ -136,4 +136,40 @@ test('friction reduces slide speed and holds the model at its resting position',
   assert.ok(positions[1].x-positions[0].x>positions[3].x-positions[2].x);
   assert.equal(positions[4].x,positions[5].x);
   assert.equal(positions[5].done,true);
+});
+
+test('only Great Bath and reservoir basin tops are interactive water faces',()=>{
+  const bath=run("prepareMesh(modelMesh('bath'))");
+  const reservoir=run("prepareMesh(modelMesh('reservoir'))");
+  assert.equal(bath.pools.length,1);
+  assert.equal(reservoir.pools.length,2);
+  assert.ok(reservoir.pools[0].right<reservoir.pools[1].left);
+  assert.ok(bath.pools[0].left<bath.pools[0].right);
+  assert.equal(run("prepareMesh(modelMesh('dock')).pools.length"),0);
+});
+
+test('nearer geometry covers water and prevents picking that pixel',()=>{
+  const rasterize=run('drawMeshPolygon');
+  const makePoint=run('waterPoint');
+  const width=6,height=6;
+  const depth=new Float32Array(width*height).fill(-Infinity);
+  const owners=new Uint8Array(width*height);
+  const data=new Uint8ClampedArray(width*height*4);
+  const image={width,height,data};
+  const plane=z=>[[0,0,z],[4,0,z],[4,4,z],[0,4,z]];
+  const wall=[[0,0,1],[2,0,1],[2,4,1],[0,4,1]];
+  rasterize(image,depth,wall,[90,70,50],{owners,pool:0});
+  rasterize(image,depth,plane(0),[40,100,130],{owners,pool:2});
+  const surface={width,height,depth,owners,modelX:x=>x,modelY:(x,y)=>y};
+  assert.equal(makePoint(surface,0,2),null);
+  assert.equal(makePoint(surface,5,2),null);
+  assert.equal(makePoint(surface,3,2).pool,2);
+});
+
+test('a wave travels outwards and has lower amplitude after damping',()=>{
+  const sources=run('waterWaveSources'), slope=run('waterWaveSlope');
+  const pool={left:-.5,front:-.5,right:.5,back:.5};
+  assert.equal(slope(sources({x:0,y:0},pool,.1),.2,0),0);
+  assert.ok(Math.abs(slope(sources({x:0,y:0},pool,.5),.285,0))>.05);
+  assert.ok(sources({x:0,y:0},pool,1.5)[0].strength<sources({x:0,y:0},pool,.5)[0].strength);
 });

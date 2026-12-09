@@ -1,8 +1,8 @@
 'use strict';
 
 function boxMesh(boxes) {
-  const vertices=[], faces=[], colors=[];
-  for(const {x,y,z,w,d,h,c} of boxes) {
+  const vertices=[], faces=[], colors=[], waterFaces=[];
+  for(const {x,y,z,w,d,h,c,pool} of boxes) {
     const offset=vertices.length;
     vertices.push(
       [x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],
@@ -12,8 +12,9 @@ function boxMesh(boxes) {
       faces.push(face.map(i=>offset+i));
       colors.push(c);
     }
+    if(pool)waterFaces.push(faces.length-1);
   }
-  return {vertices,faces,colors};
+  return {vertices,faces,colors,waterFaces};
 }
 
 function profileMesh(profile,{closed=false,steps=64,color}={}) {
@@ -130,7 +131,11 @@ function prepareMesh(mesh) {
     });
     vertexLight=sums.map(n=>Math.max(0,dotMesh(unitMesh(n),studioLight)));
   }
-  return {...mesh,vertices,normals,floor,vertexLight,shadowMap:buildMeshShadow(vertices,mesh.faces),
+  const pools=mesh.waterFaces?.map(index=>{
+    const [low,,high]=mesh.faces[index].map(id=>vertices[id]);
+    return {left:low[0],front:low[1],right:high[0],back:high[1]};
+  });
+  return {...mesh,vertices,normals,floor,vertexLight,pools,shadowMap:buildMeshShadow(vertices,mesh.faces),
     radius:Math.hypot(x,y)/span,vertical:z/span};
 }
 
@@ -262,6 +267,7 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom,motion) {
   const sample=sampleMeshShadow(mesh.shadowMap,axes,originX,originY,sx,sy);
   const image=ctx.createImageData(pixelsWide,pixelsHigh);
   const depth=new Float32Array(pixelsWide*pixelsHigh).fill(-Infinity);
+  const owners=beginWaterFrame(canvas,mesh,depth,axes,originX,originY,sx,sy);
   mesh.faces.forEach((face,index)=>{
     const normal=mesh.normals[index], facing=dotMesh(normal,towardViewer);
     if(Math.abs(facing)<1e-12 || (facing<0 && !mesh.doubleSided))return;
@@ -272,8 +278,10 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom,motion) {
     const hex=Number.parseInt((mesh.colors?.[index]||'#d4b793').slice(1),16);
     const rgb=[hex>>16,(hex>>8)&255,hex&255];
     const polygon=face.map(i=>mesh.vertexLight?[...points[i],mesh.vertexLight[i]]:points[i]);
-    drawMeshPolygon(image,depth,polygon,rgb,{ambient,key,sample,slopeX,slopeY});
+    const pool=owners?mesh.waterFaces.indexOf(index)+1:0;
+    drawMeshPolygon(image,depth,polygon,rgb,{ambient,key,sample,slopeX,slopeY,owners,pool});
   });
+  if(owners)paintWaterRipples(canvas,image,performance.now());
   ctx.putImageData(image,0,0);
   if(pitch>0) {
     const offset=[-position.z*studioLight[0]/studioLight[2],-position.z*studioLight[1]/studioLight[2],-position.z];
@@ -310,7 +318,7 @@ function drawGroundShadow(ctx,points,faces,ratio,pitch,lift) {
 }
 
 function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
-  const {ambient=1,key=0,sample,slopeX=0,slopeY=0}=lighting||{};
+  const {ambient=1,key=0,sample,slopeX=0,slopeY=0,owners,pool}=lighting||{};
   const edges=[];
   let bottom=0;
   for(let i=0;i<points.length;i++) {
@@ -356,6 +364,7 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
         const index=row+x, z=Math.fround(left.z+(x+.5-left.x)*dz);
         if(z<=depth[index])continue;
         depth[index]=z;
+        if(owners)owners[index]=pool;
         if(!data)continue;
         const direct=left.light+(x+.5-left.x)*dl;
         const lit=direct>0 && sample ? direct*(.14+.86*sample(x,y,z,slopeX,slopeY)) : direct;
@@ -370,7 +379,7 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
   }
 }
 
-function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate. Pinch or use the Zoom slider to change magnification.</p><section class="mesh-physics" id="meshPhysics" aria-labelledby="meshPhysicsTitle"><h3 id="meshPhysicsTitle">Motion demos</h3><p class="canvas-note">A simplified demonstration of gravity, bounce, and friction.</p><div class="toolbar"><button id="meshDrop" type="button">Drop</button><button id="meshSlide" type="button">Slide</button><button id="meshMotionPause" type="button" hidden>Pause motion</button></div><p class="canvas-note" id="meshMotionStatus" role="status"></p></section><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshOrbit" type="button" aria-pressed="false">Auto-rotate</button><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
+function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate. Pinch or use the Zoom slider to change magnification.</p>'+waterControls('museumWater')+'<section class="mesh-physics" id="meshPhysics" aria-labelledby="meshPhysicsTitle"><h3 id="meshPhysicsTitle">Motion demos</h3><p class="canvas-note">A simplified demonstration of gravity, bounce, and friction.</p><div class="toolbar"><button id="meshDrop" type="button">Drop</button><button id="meshSlide" type="button">Slide</button><button id="meshMotionPause" type="button" hidden>Pause motion</button></div><p class="canvas-note" id="meshMotionStatus" role="status"></p></section><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar"><button id="meshOrbit" type="button" aria-pressed="false">Auto-rotate</button><button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
 
 function museum3dInit() {
   const canvas=$('#meshCanvas'), yaw=$('#meshYaw'), pitch=$('#meshPitch'), zoom=$('#meshZoom');
@@ -383,6 +392,7 @@ function museum3dInit() {
   const schedule=()=>{
     if(frame===null)frame=requestAnimationFrame(animate);
   };
+  const water=bindWaterView(canvas,$('#museumWater'),draw,schedule);
   const pauseOrbit=()=>{
     orbitYaw=null;
     orbit.setAttribute('aria-pressed','false');
@@ -409,7 +419,7 @@ function museum3dInit() {
       }
     }
     draw();
-    const playing=orbitYaw!==null || motion?.playing;
+    const playing=orbitYaw!==null || motion?.playing || waterIsMoving(canvas);
     previousTime=playing?time:null;
     if(playing)schedule();
   };
@@ -469,6 +479,7 @@ function museum3dInit() {
   $('#meshReset').onclick=()=>{
     pauseOrbit();
     resetMotion();
+    clearWaterRipples(canvas);
     yaw.value=35;
     pitch.value=32;
     pinchZoom=1;
@@ -522,13 +533,14 @@ function museum3dInit() {
     const previous=zoom.value;
     zoom.value=pinchZoom;
     if(zoom.value!==previous)schedule();
-  });
+  },water.tap);
   const resize=new ResizeObserver(draw);
   resize.observe(canvas);
   cleanup=()=>{
     pauseOrbit();
     if(frame!==null)cancelAnimationFrame(frame);
     request++;
+    water.cleanup();
     resize.disconnect();
   };
   show(modelMesh(select.value),select.selectedOptions[0].textContent);

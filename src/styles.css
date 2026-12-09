@@ -33,3 +33,5 @@
 .mesh-physics h3 {font-size: 20px; margin-bottom: 6px}
 .mesh-physics .toolbar {margin-bottom: 6px}
 .mesh-physics [hidden] {display: none}
+.water-controls {margin: 10px 0}
+.water-controls .canvas-note {margin: 0 0 6px}
