@@ -1,5 +1,5 @@
 'use strict';
-function architecture(){return head('architecture')+'<p class="toolbar"><a class="button primary" href="#object-great-bath">Explore the Great Bath water system</a><a class="button" href="#encyclopedia">Full monument histories</a></p>'+'<div class="split"><div class="glass card"><canvas id="model" class="canvas" aria-label="Interactive schematic 3D model"></canvas><div class="toolbar"><label for="rotation">Rotate model</label><input id="rotation" type="range" min="0" max="360" value="35"><button id="resetModel">Reset view</button></div>'+waterControls('architectureWater')+'<p class="canvas-note">Drag horizontally or use the slider. Original illustrative geometry; not a measured excavation model.</p></div><div class="glass card" id="architectureDetail"></div></div><div class="grid subhead">'+D.architecture.map((a,i)=>card(a[0],a[3],'<div class="tag">'+esc(a[1])+'</div>'+btn('Inspect in 3D','architecture',i)+refs(a[5]))).join('')+'</div><h2 class="subhead">City layout studies</h2><div class="grid">'+[['Harappa','Mounds, workshops and residential blocks','city-harappa'],['Mohenjo-daro','Great Bath, streets, houses and wells','city-mohenjo'],['Dholavira','Walled enclosures and reservoirs','city-dholavira']].map((x,i)=>card(x[0],x[1],btn('View conceptual city model','city',i))).join('')+'</div>'}
+function architecture(){return head('architecture')+'<p class="toolbar"><a class="button primary" href="#object-great-bath">Explore the Great Bath water system</a><a class="button" href="#encyclopedia">Full monument histories</a></p>'+'<div class="split"><div class="glass card"><canvas id="model" class="canvas" aria-label="Interactive schematic 3D model"></canvas><div class="toolbar"><label for="rotation">Rotate model</label><input id="rotation" type="range" min="0" max="360" value="35"><button id="resetModel">Reset view</button></div>'+waterControls('architectureWater')+basinEngineeringControls('architectureEngineering')+'<p class="canvas-note">Drag horizontally or use the slider. Original illustrative geometry; not a measured excavation model.</p></div><div class="glass card" id="architectureDetail"></div></div><div class="grid subhead">'+D.architecture.map((a,i)=>card(a[0],a[3],'<div class="tag">'+esc(a[1])+'</div>'+btn('Inspect in 3D','architecture',i)+refs(a[5]))).join('')+'</div><h2 class="subhead">City layout studies</h2><div class="grid">'+[['Harappa','Mounds, workshops and residential blocks','city-harappa'],['Mohenjo-daro','Great Bath, streets, houses and wells','city-mohenjo'],['Dholavira','Walled enclosures and reservoirs','city-dholavira']].map((x,i)=>card(x[0],x[1],btn('View conceptual city model','city',i))).join('')+'</div>'}
 const brick='#a97855',stone='#b1a18a',water='#709b9b',sand='#cabb9e',dark='#8f634c';
 function box(arr,x,y,z,w,d,h,c=brick,material) {
   arr.push({x,y,z,w,d,h,c,material});
@@ -44,18 +44,24 @@ function basin(arr,x=0,y=0,w=10,d=6,h=2,{oppositeStairs=false,finish}={}) {
   const wallMaterial=isBath?'brick':finish?'stone':undefined;
   const wallColor=isBath?'#a26b4e':finish?'#a49370':brick;
   const stepColor=isBath?'#bd8865':finish?'#b7a582':stone;
+  const basinId=arr.length;
+  const part=(kind,...dimensions)=>{
+    box(arr,...dimensions);
+    if(finish)Object.assign(arr.at(-1),{basinId,basinPart:kind});
+  };
   box(arr,x,y,0,w,d,floor,sand);
   box(arr,x+rim,y+rim,floor,w-2*rim,d-2*rim,.1,finish?'#5f9293':water);
-  if(finish)arr[arr.length-1].pool=true;
+  if(finish)Object.assign(arr.at(-1),{pool:true,basinId,rimHeight:h});
 
   const perimeter=[
     [x,y,w,rim],[x,y+d-rim,w,rim],
     [x,y+rim,rim,d-2*rim],[x+w-rim,y+rim,rim,d-2*rim]
   ];
   const coping=finish ? .12 : 0;
-  for(const [left,front,width,depth] of perimeter) {
-    box(arr,left,front,floor,width,depth,h-coping,wallColor,wallMaterial);
-    if(coping)box(arr,left,front,floor+h-coping,width,depth,coping,stepColor,'paver');
+  for(const [index,[left,front,width,depth]] of perimeter.entries()) {
+    const wall=index===1?'cutaway':'wall';
+    part(wall,left,front,floor,width,depth,h-coping,wallColor,wallMaterial);
+    if(coping)part(wall,left,front,floor+h-coping,width,depth,coping,stepColor,'paver');
   }
   const count=isBath?7:5;
   const tread=Math.min(isBath ? .43 : .35,(w-2*rim)/(2*count));
@@ -63,8 +69,8 @@ function basin(arr,x=0,y=0,w=10,d=6,h=2,{oppositeStairs=false,finish}={}) {
   const stairWidth=d*(finish ? .46 : .5);
   for(let i=0;i<count;i++) {
     const height=h*(1-i/count);
-    box(arr,x+rim+i*tread,front,floor,tread,stairWidth,height,stepColor,wallMaterial);
-    if(oppositeStairs)box(arr,x+w-rim-(i+1)*tread,front,floor,tread,stairWidth,height,stepColor,wallMaterial);
+    part('step',x+rim+i*tread,front,floor,tread,stairWidth,height,stepColor,wallMaterial);
+    if(oppositeStairs)part('step',x+w-rim-(i+1)*tread,front,floor,tread,stairWidth,height,stepColor,wallMaterial);
   }
 }
 
@@ -87,8 +93,13 @@ function renderModel(canvas,boxes,angle) {
   const key=JSON.stringify(boxes);
   let cached=architectureMeshes.get(canvas);
   if(cached?.key!==key) {
-    cached={key,mesh:prepareMesh(boxMesh(boxes))};
+    cached={key,boxes};
     architectureMeshes.set(canvas,cached);
+  }
+  const displayed=basinStudyBoxes(canvas,cached.boxes,key);
+  if(cached.displayed!==displayed) {
+    cached.displayed=displayed;
+    cached.mesh=prepareMesh(boxMesh(displayed));
   }
   meshDraw(canvas,cached.mesh,angle,28,1);
 }
@@ -130,7 +141,8 @@ function bindModelPointer(canvas,onDrag,onPinch,onTap) {
   };
   canvas.onpointercancel=canvas.onlostpointercapture=e=>contacts.delete(e.pointerId);
 }
-function bindCanvas(canvas,slider,draw,waterControl) {
+function bindCanvas(canvas,slider,draw,waterControl,engineeringControl) {
+  bindBasinEngineering(canvas,engineeringControl,draw);
   const interaction=waterControl?bindWaterView(canvas,waterControl,draw):null;
   bindModelPointer(canvas,dx=>{
     slider.value=rotationAfterDrag(+slider.value,dx*.7);

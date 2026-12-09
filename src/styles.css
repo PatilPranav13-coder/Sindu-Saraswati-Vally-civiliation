@@ -35,3 +35,10 @@
 .mesh-physics [hidden] {display: none}
 .water-controls {margin: 10px 0}
 .water-controls .canvas-note {margin: 0 0 6px}
+.basin-engineering {margin: 12px 0; border-top: 1px solid var(--line); padding-top: 8px}
+.basin-engineering summary {cursor: pointer; font-weight: 700}
+.basin-engineering-controls {display: grid; gap: 8px; padding: 10px 0}
+.basin-engineering-controls output {float: right}
+.basin-engineering dl {margin: 4px 0 12px}
+.basin-engineering dl div + div {margin-top: 8px}
+.basin-engineering dd {margin: 0}
