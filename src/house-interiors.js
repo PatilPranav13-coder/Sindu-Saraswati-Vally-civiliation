@@ -1,0 +1,201 @@
+'use strict';
+
+const interiorObjectKinds={
+  well:{color:'#9b8069',profile:[[.7,0],[.7,.54],[.5,.54],[.5,0]],closed:true},
+  floorjar:{color:'#ac7155',profile:[[0,.008],[.37,.008],[.48,.07],[.45,.12],[.35,.12],[.33,.035],[0,.035]]},
+  pit:{color:'#7b5c4a',profile:[[0,.007],[.51,.007],[.58,.065],[.5,.065],[.43,.021],[0,.021]]},
+  jar:{color:'#ab654a',profile:[[0,0],[.27,0],[.46,.18],[.5,.44],[.38,.65],[.22,.78],[.26,.84],[.17,.84],[.17,.74],[.31,.61],[.41,.38],[.3,.12],[0,.08]]},
+  bowl:{color:'#bb8157',profile:[[0,0],[.24,0],[.36,.11],[.51,.33],[.46,.33],[.32,.15],[.22,.06],[0,.06]]},
+  hearth:{color:'#814f3c',profile:[[0,0],[.56,0],[.56,.22],[.41,.22],[.41,.04],[0,.04]]},
+  mortar:{color:'#908779',profile:[[0,0],[.39,0],[.49,.11],[.5,.31],[.27,.31],[.24,.13],[0,.13]]}
+};
+
+const interiorObjectMeshes=new Map();
+
+function addInteriorObject(mesh,object) {
+  const {kind,x,y,scale=1}=object;
+  if(!interiorObjectMeshes.has(kind)) {
+    const profile=interiorObjectKinds[kind];
+    let model;
+    if(profile)model=profileMesh(profile.profile,{closed:profile.closed,steps:16,color:profile.color});
+    else {
+      const boxes=[];
+      if(kind==='drain') {
+        box(boxes,-.54,-.17,0,1.08,.34,.06,'#665045');
+        for(const y of [-.21,.14])box(boxes,-.54,y,0,1.08,.07,.14,'#aa7859');
+      } else if(kind==='platform') {
+        box(boxes,-.6,-.43,0,1.2,.86,.12,'#9e7456');
+        box(boxes,-.57,-.4,.12,1.14,.8,.04,'#c19873');
+      } else if(kind==='stairs') {
+        for(let i=0;i<5;i++)box(boxes,-.65+i*.26,-.4,0,.26,.8,.12*(i+1),'#ab8062');
+      } else if(kind==='weight') {
+        box(boxes,-.24,-.24,0,.34,.34,.34,'#746f64');
+        box(boxes,.18,-.09,0,.2,.2,.2,'#918878');
+      } else if(kind==='chute') {
+        box(boxes,-.56,-.08,0,1.12,.16,.09,'#58453b');
+        box(boxes,.35,-.26,0,.32,.51,.21,'#92765e');
+      } else if(kind==='stone') {
+        box(boxes,-.29,-.18,0,.58,.36,.16,'#81786a');
+        box(boxes,-.25,-.14,.16,.5,.28,.035,'#998e7d');
+      } else if(kind==='cubby') {
+        box(boxes,-.51,-.31,0,.09,.62,.52,'#a98165');
+        box(boxes,.42,-.31,0,.09,.62,.52,'#a98165');
+        for(const z of [0,.25,.49])box(boxes,-.42,-.31,z,.84,.62,.035,'#b48e71');
+      } else if(kind==='jewellery') {
+        for(const [x,y,c] of [[-.22,.1,'#ad6943'],[0,.18,'#b88e44'],[.22,.1,'#ad6943'],
+          [-.3,-.08,'#b88e44'],[-.13,-.19,'#ad6943'],[.12,-.19,'#b88e44'],[.28,-.08,'#ad6943']]) {
+          box(boxes,x,y,0,.09,.09,.06,c);
+        }
+      } else if(kind==='bin') {
+        box(boxes,-.43,-.37,0,.86,.74,.045,'#8d7057');
+        for(const edge of [-.37,.29])box(boxes,-.43,edge,.045,.86,.08,.33,'#ab8062');
+        for(const edge of [-.43,.35])box(boxes,edge,-.29,.045,.08,.58,.33,'#ab8062');
+      } else if(kind==='curved-bin') {
+        for(let i=0;i<=8;i++) {
+          const angle=Math.PI*i/8;
+          box(boxes,.48*Math.cos(angle)-.07,.48*Math.sin(angle)-.07,0,.14,.14,.25,'#ab8062');
+        }
+      } else {
+        throw new Error('Unknown interior object '+kind);
+      }
+      model=boxMesh(boxes);
+    }
+    interiorObjectMeshes.set(kind,model);
+  }
+  const model=interiorObjectMeshes.get(kind);
+  const offset=mesh.vertices.length;
+  for(const [u,v,z] of model.vertices)mesh.vertices.push([x+u*scale,y+v*scale,.15+z*scale]);
+  model.faces.forEach((face,i)=>{
+    mesh.faces.push(face.map(id=>offset+id));
+    mesh.colors.push(model.colors[i]);
+    mesh.materials.push(undefined);
+  });
+}
+
+function interiorMesh(record,selected,includeIllustrative) {
+  const boxes=[];
+  for(const room of record.rooms) {
+    const [x,y,w,d]=room.bounds;
+    const floor=room.id===selected?'#c78855':room.outside?'#c9ae88':'#e2c9a5';
+    box(boxes,x,y,0,w,d,.15,floor);
+  }
+  for(const [x,y,w,d] of record.walls)box(boxes,x,y,.15,w,d,.7,'#ad8263');
+  const model=boxMesh(boxes);
+  record.walls.forEach(([x,y,w,d,angle],index)=>{
+    if(!angle)return;
+    const rad=angle*Math.PI/180, c=Math.cos(rad), s=Math.sin(rad);
+    const cx=x+w/2, cy=y+d/2, offset=(record.rooms.length+index)*8;
+    for(let i=offset;i<offset+8;i++) {
+      const [vx,vy,z]=model.vertices[i], dx=vx-cx, dy=vy-cy;
+      model.vertices[i]=[cx+dx*c-dy*s,cy+dx*s+dy*c,z];
+    }
+  });
+  for(const room of record.rooms)for(const object of room.objects) {
+    if(includeIllustrative || !object.illustrative)addInteriorObject(model,object);
+  }
+  return model;
+}
+
+function interiorSources(records) {
+  const unique=new Set(records.flatMap(record=>record.sources.map(ref=>ref.id)));
+  return [...unique].map(id=>{
+    const source=HOUSE_SOURCES[id];
+    return '<li><a href="'+esc(source.url)+'" target="_blank" rel="noopener">'+
+      esc(source.author+' ('+source.year+'). '+source.title)+'</a></li>';
+  }).join('');
+}
+
+function housePublicationSection() {
+  return '<section class="glass card subhead" id="house-sources"><h3>Sources for Harappan house interiors</h3><ul>'+
+    interiorSources(HOUSE_INTERIORS)+'</ul><p><a href="#house-interiors">See the modeled houses and room-level citations</a></p></section>';
+}
+
+function houseInteriorsPage() {
+  const sites=new Set(HOUSE_INTERIORS.map(record=>record.site));
+  const groups=[...sites].map(site=>'<optgroup label="'+esc(site)+'">'+
+    options(HOUSE_INTERIORS.filter(r=>r.site===site).map(r=>[r.id,r.title]))+'</optgroup>').join('');
+  return head('house-interiors')+
+    '<p class="muted">'+HOUSE_INTERIORS.length+' houses and domestic contexts across '+sites.size+' sites</p>'+
+    '<div class="split interior-view"><div class="glass card">'+
+    '<label>Excavated house<select id="interiorHouse">'+
+    groups+'</select></label>'+
+    '<canvas class="canvas" id="interiorCanvas" aria-label="Roofless schematic of selected house" aria-describedby="interiorCaption"></canvas>'+
+    '<p class="canvas-note" id="interiorCaption">Drag to rotate. Select a room to highlight it.</p>'+
+    '<div class="model-controls"><label>Rotation<input type="range" min="0" max="360" value="35" id="interiorYaw"></label>'+
+    '<label>Elevation<input type="range" min="20" max="90" value="47" id="interiorPitch"></label>'+
+    '<label>Zoom<input type="range" min=".5" max="2" step=".05" value="1" id="interiorZoom"></label></div>'+
+    '<label class="interior-toggle"><input type="checkbox" id="interiorProps" checked> Show illustrative objects</label></div>'+
+    '<div class="glass card"><h3 id="interiorTitle"></h3><p class="muted" id="interiorPlan"></p>'+
+    '<div id="interiorRooms" class="interior-rooms" aria-label="Rooms and features" role="group"></div>'+
+    '<div id="interiorEvidence"></div></div></div>'+
+    '<section class="glass card subhead"><h3>Research sources</h3><div id="interiorSources"></div></section>';
+}
+
+function initHouseInteriors() {
+  const canvas=$('#interiorCanvas'), select=$('#interiorHouse'), props=$('#interiorProps');
+  const yaw=$('#interiorYaw'), pitch=$('#interiorPitch'), zoom=$('#interiorZoom');
+  const rooms=$('#interiorRooms'), evidence=$('#interiorEvidence');
+  let record, room, mesh;
+  const draw=()=>meshDraw(canvas,mesh,+yaw.value,+pitch.value,+zoom.value);
+  const redraw=()=>{
+    mesh=prepareMesh(interiorMesh(record,room.id,props.checked));
+    draw();
+  };
+  const showRoom=selected=>{
+    room=selected;
+    for(const button of rooms.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed',String(button.dataset.room===room.id));
+    }
+    const objects=room.objects.map(object=>{
+      const label=object.illustrative?'Illustrative placement':'Documented installation';
+      const hidden=object.illustrative && !props.checked?' (hidden in model)':'';
+      return '<li><strong>'+esc(label)+hidden+'</strong> · '+esc(object.label)+'</li>';
+    });
+    const reference=HOUSE_SOURCES[room.source||record.sources[0].id];
+    evidence.innerHTML='<h4>'+esc(room.label)+'</h4>'+
+      '<p><strong>Excavation evidence</strong> · '+esc(room.evidence)+'</p>'+
+      '<p><strong>Possible use</strong> · '+esc(room.use)+'</p>'+
+      (objects.length?'<ul>'+objects.join('')+'</ul>':'')+
+      '<p class="muted"><a href="'+esc(reference.url)+'" target="_blank" rel="noopener">'+
+      esc(room.locator)+'</a></p>';
+    redraw();
+  };
+  const selectHouse=()=>{
+    record=HOUSE_INTERIORS.find(r=>r.id===select.value)||HOUSE_INTERIORS[0];
+    $('#interiorTitle').textContent=record.title;
+    $('#interiorPlan').textContent=record.planNote;
+    rooms.replaceChildren(...record.rooms.map(r=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.room=r.id;
+      button.textContent=r.label;
+      button.onclick=()=>showRoom(r);
+      return button;
+    }));
+    $('#interiorSources').innerHTML='<ul>'+record.sources.map(ref=>{
+      const s=HOUSE_SOURCES[ref.id];
+      return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+
+        esc(s.author+' ('+s.year+'). '+s.title)+'</a><br><span class="muted">'+esc(ref.locator)+'</span></li>';
+    }).join('')+'</ul>';
+    showRoom(record.rooms.find(r=>r.objects.length)||record.rooms[0]);
+  };
+  select.onchange=selectHouse;
+  props.onchange=()=>showRoom(room);
+  for(const slider of [yaw,pitch,zoom])slider.oninput=draw;
+  let pinchZoom=+zoom.value;
+  zoom.oninput=()=>{pinchZoom=+zoom.value;draw();};
+  bindModelPointer(canvas,(dx,dy)=>{
+    yaw.value=rotationAfterDrag(+yaw.value,dx);
+    pitch.value=Math.max(+pitch.min,Math.min(+pitch.max,+pitch.value+dy*.4));
+    draw();
+  },factor=>{
+    pinchZoom=Math.max(+zoom.min,Math.min(+zoom.max,pinchZoom*factor));
+    const previous=zoom.value;
+    zoom.value=pinchZoom;
+    if(zoom.value!==previous)draw();
+  });
+  selectHouse();
+  const resize=new ResizeObserver(draw);
+  resize.observe(canvas);
+  cleanup=()=>resize.disconnect();
+}

@@ -35,3 +35,10 @@
 .mesh-physics [hidden] {display: none}
 .water-controls {margin: 10px 0}
 .water-controls .canvas-note {margin: 0 0 6px}
+.interior-view select {display: block; width: 100%; margin-bottom: 12px}
+.interior-rooms {display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0}
+.interior-rooms button {padding: 6px 10px}
+.interior-rooms button[aria-pressed="true"] {background: var(--ink); color: var(--bg)}
+.interior-toggle {display: block; margin-top: 12px}
+#interiorEvidence h4 {margin: 12px 0 8px; font-size: 18px}
+#interiorEvidence ul, #interiorSources ul {padding-inline-start: 20px}
