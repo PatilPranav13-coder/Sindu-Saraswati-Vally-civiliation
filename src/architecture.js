@@ -1,5 +1,5 @@
 'use strict';
-function architecture(){return head('architecture')+'<p class="toolbar"><a class="button primary" href="#object-great-bath">Explore the Great Bath water system</a><a class="button" href="#encyclopedia">Full monument histories</a></p>'+'<div class="split"><div class="glass card"><canvas id="model" class="canvas" aria-label="Interactive schematic 3D model"></canvas><div class="toolbar"><label for="rotation">Rotate model</label><input id="rotation" type="range" min="0" max="360" value="35"><button id="resetModel">Reset view</button></div><p class="canvas-note">Drag horizontally or use the slider. Original illustrative geometry; not a measured excavation model.</p></div><div class="glass card" id="architectureDetail"></div></div><div class="grid subhead">'+D.architecture.map((a,i)=>card(a[0],a[3],'<div class="tag">'+esc(a[1])+'</div>'+btn('Inspect in 3D','architecture',i)+refs(a[5]))).join('')+'</div><h2 class="subhead">City layout studies</h2><div class="grid">'+[['Harappa','Mounds, workshops and residential blocks','city-harappa'],['Mohenjo-daro','Great Bath, streets, houses and wells','city-mohenjo'],['Dholavira','Walled enclosures and reservoirs','city-dholavira']].map((x,i)=>card(x[0],x[1],btn('View conceptual city model','city',i))).join('')+'</div>'}
+function architecture(){return head('architecture')+'<p class="toolbar"><a class="button primary" href="#object-great-bath">Explore the Great Bath water system</a><a class="button" href="#encyclopedia">Full monument histories</a></p>'+'<div class="split"><div class="glass card"><canvas id="model" class="canvas" aria-label="Interactive schematic 3D model"></canvas><div class="toolbar"><label for="rotation">Rotate model</label><input id="rotation" type="range" min="0" max="360" value="35"><button id="resetModel">Reset view</button></div>'+waterControls('architectureWater')+'<p class="canvas-note">Drag horizontally or use the slider. Original illustrative geometry; not a measured excavation model.</p></div><div class="glass card" id="architectureDetail"></div></div><div class="grid subhead">'+D.architecture.map((a,i)=>card(a[0],a[3],'<div class="tag">'+esc(a[1])+'</div>'+btn('Inspect in 3D','architecture',i)+refs(a[5]))).join('')+'</div><h2 class="subhead">City layout studies</h2><div class="grid">'+[['Harappa','Mounds, workshops and residential blocks','city-harappa'],['Mohenjo-daro','Great Bath, streets, houses and wells','city-mohenjo'],['Dholavira','Walled enclosures and reservoirs','city-dholavira']].map((x,i)=>card(x[0],x[1],btn('View conceptual city model','city',i))).join('')+'</div>'}
 const brick='#a97855',stone='#b1a18a',water='#709b9b',sand='#cabb9e',dark='#8f634c';
 function box(arr,x,y,z,w,d,h,c=brick){arr.push({x,y,z,w,d,h,c})}
 function house(arr,x=0,y=0,w=12,d=10,rooms=4,withWater=false) {
@@ -36,10 +36,11 @@ function houseWaterFeature(w,d) {
   const width=w/9, depth=d*22/210;
   return {x:(w-width)/2,y:d*110/210,w:width,d:depth};
 }
-function basin(arr,x=0,y=0,w=10,d=6,h=2,oppositeStairs=false) {
+function basin(arr,x=0,y=0,w=10,d=6,h=2,{oppositeStairs=false,interactive=false}={}) {
   const rim=.5, floor=.3;
   box(arr,x,y,0,w,d,floor,sand);
   box(arr,x+rim,y+rim,floor,w-2*rim,d-2*rim,.1,water);
+  if(interactive)arr[arr.length-1].pool=true;
   box(arr,x,y,floor,w,rim,h);
   box(arr,x,y+d-rim,floor,w,rim,h);
   box(arr,x,y+rim,floor,rim,d-2*rim,h);
@@ -51,7 +52,7 @@ function basin(arr,x=0,y=0,w=10,d=6,h=2,oppositeStairs=false) {
     if(oppositeStairs)box(arr,x+w-rim-(i+1)*tread,y+d*.25,floor,tread,d*.5,height,stone);
   }
 }
-function modelFor(type,config){const a=[];switch(type){case 'house':house(a,0,0,config?.w??12,config?.d??10,config?.rooms??4,config?.water);break;case 'bath':basin(a,0,0,10,6,2,true);box(a,-2,-2,-.25,14,10,.25,stone);break;case 'drain':box(a,0,0,0,12,8,.3,sand);box(a,0,0,.3,12,2,2.8);box(a,0,6,.3,12,2,2.8);box(a,0,3,.3,12,1,.35,water);for(let i=0;i<10;i++)box(a,i*1.2,3,.75,1,1,.2,stone);break;case 'reservoir':basin(a,0,0,13,7,2.8);basin(a,15,1,7,5,1.8);box(a,12,2,0,4,1,.3,water);break;case 'well':box(a,0,0,0,7,7,.25,sand);for(let i=0;i<20;i++){let t=i*Math.PI/10;box(a,3+Math.cos(t)*2,3+Math.sin(t)*2,.25,.65,.65,2.4)}box(a,2,2,.27,2.4,2.4,.1,water);break;case 'gate':box(a,0,0,0,13,8,.3,sand);box(a,0,0,.3,4,2,3.6,stone);box(a,8,0,.3,5,2,3.6,stone);box(a,3,0,3.2,6,2,1,stone);box(a,0,0,.3,1,8,3,stone);box(a,12,0,.3,1,8,3,stone);break;case 'storage':box(a,0,0,0,12,8,.65,stone);for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,.5+i*4,.5+j*4,.65,3,3,1.1);break;case 'dock':basin(a,0,0,18,8,1.5);break;case 'brick':for(let k=0;k<4;k++)for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,i*2.04+(k%2)*.5,j*1.04,k*.52,2,1,.5,k%2?dark:brick);break;default:box(a,0,0,0,32,26,.2,sand);if(type==='city-dholavira'){box(a,0,0,0,32,1,2,stone);box(a,0,25,0,32,1,2,stone);box(a,0,1,0,1,24,2,stone);box(a,31,1,0,1,24,2,stone);basin(a,20,2,9,7,1.8);basin(a,20,15,9,7,1.8);house(a,3,3,13,10);house(a,3,15,13,8)}else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)house(a,2+i*16,2+j*13,12,10);if(type==='city-mohenjo')basin(a,14.25,9,3.5,6,1,true);else box(a,14.25,7,0,3.5,12,.8,stone)}
+function modelFor(type,config){const a=[];switch(type){case 'house':house(a,0,0,config?.w??12,config?.d??10,config?.rooms??4,config?.water);break;case 'bath':basin(a,0,0,10,6,2,{oppositeStairs:true,interactive:true});box(a,-2,-2,-.25,14,10,.25,stone);break;case 'drain':box(a,0,0,0,12,8,.3,sand);box(a,0,0,.3,12,2,2.8);box(a,0,6,.3,12,2,2.8);box(a,0,3,.3,12,1,.35,water);for(let i=0;i<10;i++)box(a,i*1.2,3,.75,1,1,.2,stone);break;case 'reservoir':basin(a,0,0,13,7,2.8,{interactive:true});basin(a,15,1,7,5,1.8,{interactive:true});box(a,12,2,0,4,1,.3,water);break;case 'well':box(a,0,0,0,7,7,.25,sand);for(let i=0;i<20;i++){let t=i*Math.PI/10;box(a,3+Math.cos(t)*2,3+Math.sin(t)*2,.25,.65,.65,2.4)}box(a,2,2,.27,2.4,2.4,.1,water);break;case 'gate':box(a,0,0,0,13,8,.3,sand);box(a,0,0,.3,4,2,3.6,stone);box(a,8,0,.3,5,2,3.6,stone);box(a,3,0,3.2,6,2,1,stone);box(a,0,0,.3,1,8,3,stone);box(a,12,0,.3,1,8,3,stone);break;case 'storage':box(a,0,0,0,12,8,.65,stone);for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,.5+i*4,.5+j*4,.65,3,3,1.1);break;case 'dock':basin(a,0,0,18,8,1.5);break;case 'brick':for(let k=0;k<4;k++)for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,i*2.04+(k%2)*.5,j*1.04,k*.52,2,1,.5,k%2?dark:brick);break;default:box(a,0,0,0,32,26,.2,sand);if(type==='city-dholavira'){box(a,0,0,0,32,1,2,stone);box(a,0,25,0,32,1,2,stone);box(a,0,1,0,1,24,2,stone);box(a,31,1,0,1,24,2,stone);basin(a,20,2,9,7,1.8);basin(a,20,15,9,7,1.8);house(a,3,3,13,10);house(a,3,15,13,8)}else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)house(a,2+i*16,2+j*13,12,10);if(type==='city-mohenjo')basin(a,14.25,9,3.5,6,1,{oppositeStairs:true});else box(a,14.25,7,0,3.5,12,.8,stone)}
 for(const building of a.slice(1))building.z+=.2;
 }
 return a}
@@ -70,7 +71,7 @@ function modelInfo(i){const a=D.architecture[i];$('#architectureDetail').innerHT
 function rotationAfterDrag(value,delta) {
   return ((value+delta)%360+360)%360;
 }
-function bindModelPointer(canvas,onDrag,onPinch) {
+function bindModelPointer(canvas,onDrag,onPinch,onTap) {
   const contacts=new Map();
   const gap=()=>{
     const [a,b]=contacts.values();
@@ -78,9 +79,10 @@ function bindModelPointer(canvas,onDrag,onPinch) {
   };
   canvas.onpointerdown=e=>{
     if(e.button!==0 || contacts.size===2)return;
+    for(const contact of contacts.values())contact.tap=false;
     if(contacts.size===1 && (!onPinch || e.pointerType!=='touch' ||
       contacts.values().next().value.type!=='touch'))return;
-    contacts.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+    contacts.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType,tap:Boolean(onTap)});
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove=e=>{
@@ -88,24 +90,33 @@ function bindModelPointer(canvas,onDrag,onPinch) {
     if(!contact)return;
     const before=contacts.size===2?gap():null;
     const dx=e.clientX-contact.x, dy=e.clientY-contact.y;
+    if(contact.tap && Math.hypot(dx,dy)<5)return;
+    contact.tap=false;
     contact.x=e.clientX;
     contact.y=e.clientY;
     if(before===null)onDrag(dx,dy);
     else if(before>0)onPinch(gap()/before);
   };
-  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  canvas.onpointerup=e=>{
+    const contact=contacts.get(e.pointerId);
     contacts.delete(e.pointerId);
+    if(contact?.tap && Math.hypot(e.clientX-contact.x,e.clientY-contact.y)<5)onTap(e);
   };
+  canvas.onpointercancel=canvas.onlostpointercapture=e=>contacts.delete(e.pointerId);
 }
-function bindCanvas(canvas,slider,draw) {
+function bindCanvas(canvas,slider,draw,waterControl) {
+  const interaction=waterControl?bindWaterView(canvas,waterControl,draw):null;
   bindModelPointer(canvas,dx=>{
     slider.value=rotationAfterDrag(+slider.value,dx*.7);
     draw();
-  });
+  },null,interaction?.tap);
   slider.oninput=draw;
   const observer=new ResizeObserver(draw);
   observer.observe(canvas);
-  return ()=>observer.disconnect();
+  return ()=>{
+    observer.disconnect();
+    interaction?.cleanup();
+  };
 }
 function studio(){return head('studio')+'<div class="notice">This first version uses an on-device rule-based design engine, not a trained generative AI. Results are modern conceptual sketches, not structural drawings or exact Harappan reconstructions.</div><div class="split"><div class="glass card"><h3>Describe your house</h3><form id="designForm"><div class="formgrid"><label>Plot width (m)<input id="plotW" type="number" min="8" max="40" value="14" required></label><label>Plot depth (m)<input id="plotD" type="number" min="8" max="40" value="18" required></label><label>Household rooms<select id="rooms"><option>4</option><option>5</option><option>6</option></select></label><label>Climate<select id="climate"><option>Hot and dry</option><option>Humid</option><option>Temperate</option></select></label><label>Water feature<select id="water"><option value="yes">Courtyard basin</option><option value="no">No basin</option></select></label><label>Inspiration<select id="inspiration"><option>Mohenjo-daro</option><option>Harappa</option><option>Dholavira</option></select></label></div><label>Design priorities<textarea id="brief" rows="3" placeholder="e.g. privacy, workshop, shade, family gathering"></textarea></label><button class="primary" type="submit">Generate concept</button></form><div id="designNotes" class="subhead"></div></div><div class="glass card"><canvas class="canvas" id="houseModel" aria-label="Custom schematic house model"></canvas><label>Rotate<input id="houseRotation" type="range" min="0" max="360" value="35"></label><div class="toolbar"><button id="exportDesign">Download concept</button></div><div id="floorPlan"></div></div></div>'}
 function planSvg(c){const l=layoutRooms(c.w,c.d,c.rooms),sx=270/c.w,sy=210/c.d,b=houseWaterFeature(c.w,c.d);return '<div class="eyebrow">'+c.rooms+' room concept</div><svg viewBox="0 0 300 240" style="width:100%;max-height:280px" role="img" aria-label="'+c.rooms+' room courtyard concept"><rect x="15" y="15" width="270" height="210" fill="#e5d2b1" stroke="#654b36"/>'+l.rooms.map(r=>'<rect x="'+(15+r.x*sx)+'" y="'+(15+r.y*sy)+'" width="'+r.w*sx+'" height="'+r.d*sy+'" fill="#c9a47f" stroke="#654b36"/><text data-room-label="'+r.id+'" x="'+(15+(r.x+r.w/2)*sx)+'" y="'+(15+(r.y+r.d/2)*sy)+'" text-anchor="middle" font-size="11" fill="#302820">Room '+r.id+'</text>').join('')+'<text x="150" y="113" text-anchor="middle" font-size="12">Courtyard</text>'+(c.water?'<rect x="'+(15+b.x*sx)+'" y="'+(15+b.y*sy)+'" width="'+b.w*sx+'" height="'+b.d*sy+'" fill="#709b9b"/>':'')+'</svg>'}
