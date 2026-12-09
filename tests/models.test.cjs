@@ -81,3 +81,59 @@ test('concave faces leave openings clear in either winding direction',()=>{
     assert.deepEqual([alpha(0,4),alpha(4,4),alpha(7,4),alpha(4,0)],[255,0,255,255]);
   }
 });
+
+test('directional shadow falls on a receiver without darkening unoccluded pixels',()=>{
+  const prepare=run('prepareMesh');
+  const sampleShadow=run('sampleMeshShadow');
+  const vertices=[
+    [-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0],
+    [-.3,-.3,.55],[.3,-.3,.55],[.3,.3,.55],[-.3,.3,.55]
+  ];
+  const mesh=prepare({vertices,faces:[[0,1,2,3],[4,5,6,7]]});
+  const sample=sampleShadow(mesh.shadowMap,[[1,0,0],[0,1,0],[0,0,1]],50,50,100,100);
+  const z=mesh.vertices[0][2];
+  const worldToPixel=(coordinate,axis)=>49.5+(mesh.vertices[0][axis]+
+    (mesh.vertices[2][axis]-mesh.vertices[0][axis])*(coordinate+1)/2)*100;
+  const slope=run("meshShadowSlope([0,0,1],studioLight[2])");
+  const value=(x,y)=>sample(worldToPixel(x,0),worldToPixel(y,1),z,...slope);
+  assert.equal(value(.47,-.48),0);
+  assert.equal(value(.75,.55),1);
+});
+
+test('two touch contacts zoom without rotating and the remaining contact resumes dragging',()=>{
+  const bind=run('bindModelPointer');
+  const canvas={setPointerCapture(){}}, drags=[], pinches=[];
+  bind(canvas,(x,y)=>drags.push([x,y]),factor=>pinches.push(factor));
+  const touch=(pointerId,clientX)=>({pointerId,clientX,clientY:0,button:0,pointerType:'touch'});
+  canvas.onpointerdown(touch(1,0));
+  canvas.onpointerdown(touch(2,10));
+  canvas.onpointermove(touch(2,20));
+  canvas.onpointercancel(touch(2,20));
+  canvas.onpointermove(touch(1,3));
+  assert.deepEqual(pinches,[2]);
+  assert.deepEqual(drags,[[3,0]]);
+});
+
+test('gravity drops the model to the floor and successive bounces lose height',()=>{
+  const sample=run('sampleArtifactMotion');
+  const material=run('artifactMotion.bead');
+  const contact=Math.sqrt(.76/2.3);
+  const rebound=2.3*contact*material.rebound;
+  assert.ok(sample('drop',0,material).z>sample('drop',contact/2,material).z);
+  assert.ok(Math.abs(sample('drop',contact,material).z)<1e-10);
+  const first=sample('drop',contact+rebound/2.3,material).z;
+  const next=sample('drop',contact+(2+material.rebound)*rebound/2.3,material).z;
+  assert.ok(first>next && next>0);
+  assert.equal(sample('drop',4,material).z,0);
+  assert.equal(sample('drop',4,material).done,true);
+});
+
+test('friction reduces slide speed and holds the model at its resting position',()=>{
+  const sample=run('sampleArtifactMotion');
+  const material=run('artifactMotion.weight');
+  const positions=[0,.25,.5,.75,1,2].map(time=>sample('slide',time,material));
+  assert.ok(positions.every(p=>p.z===0));
+  assert.ok(positions[1].x-positions[0].x>positions[3].x-positions[2].x);
+  assert.equal(positions[4].x,positions[5].x);
+  assert.equal(positions[5].done,true);
+});
