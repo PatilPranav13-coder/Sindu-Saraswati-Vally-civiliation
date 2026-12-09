@@ -7,7 +7,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 
 const scripts=vm.createContext({});
-for(const file of ['review-engine.js','water3d.js','architecture.js','museum3d.js']) {
+for(const file of ['review-engine.js','water3d.js','basin-engineering.js','architecture.js','museum3d.js']) {
   vm.runInContext(readFileSync(join(__dirname,'../src',file),'utf8'),scripts,{filename:file});
 }
 const run=expression=>vm.runInContext(expression,scripts);
@@ -193,4 +193,31 @@ test('masonry joints alternate by course and use a fixed color per block',()=>{
   assert.ok(tone(0,.1,brick,.01)>tone(.23,.1,brick,.01));
   assert.ok(tone(.23,.3,brick,.01)>tone(0,.3,brick,.01));
   assert.equal(tone(.16,.1,brick,.01),tone(.17,.11,brick,.01));
+});
+
+test('basin capacity subtracts only the submerged volume of its own stairs',()=>{
+  const basinMetrics=run('basinMetrics');
+  const pool={pool:true,basinId:1,rimHeight:2,w:5,d:4};
+  const steps=[
+    {basinId:1,basinPart:'step',w:2,d:1,h:1.5},
+    {basinId:1,basinPart:'step',w:1,d:1,h:.25},
+    {basinId:2,basinPart:'step',w:7,d:7,h:3}
+  ];
+  const low=basinMetrics(steps,pool,50), full=basinMetrics(steps,pool,100);
+  assert.deepEqual([low.depth,low.volume,low.pressure],[1,17.75,9.81]);
+  assert.deepEqual([full.depth,full.volume,full.pressure],[2,36.75,19.62]);
+  assert.equal(basinMetrics(steps,pool,0).volume,0);
+});
+
+test('the basin study replaces pool heights and removes only designated walls',()=>{
+  const models=run("modelFor('reservoir')");
+  const variant=run('basinStudyGeometry');
+  const cutaway=variant(models,50,true);
+  const pools=cutaway.filter(box=>box.pool);
+  assert.equal(pools.length,2);
+  assert.deepEqual(Array.from(pools,box=>box.h),[1.4,.9]);
+  assert.equal(cutaway.length,models.length-4);
+  assert.equal(cutaway.filter(box=>box.basinPart==='step').length,10);
+  assert.equal(variant(models,0,false).some(box=>box.pool),false);
+  assert.ok(models.filter(box=>box.pool).every(box=>box.h===.1));
 });
