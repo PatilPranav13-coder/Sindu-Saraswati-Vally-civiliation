@@ -18,3 +18,17 @@ The existing conditional permutation test selects lines containing the target si
 ## Archaeological interpretation
 
 A site coordinate is approximate. The atlas is schematic; ancient routes and palaeochannels are uncertain. Models are original teaching geometry, not excavated scans. The house studio is a conceptual procedural design generator, not a building plan. Evidence status labels describe the type of statement and do not establish independent peer review.
+
+
+## Research method for house interiors
+
+The house viewer groups selected rooms and architectural features by site, excavation area, and report identifier. The 3D outlines are roofless interpretations redrawn from published plans or descriptions. Some entries cover the better-preserved part of a house or a proposed household within a larger complex. Coordinates, wall heights, and fixture shapes in the viewer are schematic. Each house lists its plans and each room lists pages or figures for the evidence shown.
+
+A documented installation represents a fixed feature or a vessel found in place. A simplified mesh represents its presence and form. The room label and discussion distinguish the excavator’s proposed use from the surviving evidence. Movable finds whose precise location or form was reconstructed are marked as illustrative. Some illustrative objects explain a possible activity using a type of object documented elsewhere. The object labels identify those cases. The viewer leaves rooms without enough evidence unfurnished and avoids combining installations from conflicting occupation phases.
+
+The first release covers 21 houses or domestic contexts and 76 room, court, or feature records from four sites. The source list includes both report text and plate volumes where applicable. The original reports can be consulted from the house viewer and the Publications page.
+
+- **Farmana.** Shinde, Osada, Uesugi and Kumar, *A Report on Excavations at Farmana 2007–08*, chapter VI. [Excavation report](https://www.academia.edu/695516/A_Report_on_Excavations_at_Farmana_2007_08)
+- **Harappa.** Vats, *Excavations at Harappa* (1940), volume I, pp. 61–65 and 131–132, and volume II, plates XV and XXVI. Meadow and Kenoyer, *Excavations at Harappa 1994–1995* (1997), pp. 148–153, figs. 5–7. [Vats text](https://archive.org/details/in.ernet.dli.2015.210462) · [Vats plates](https://archive.org/details/excavationsatharappamadhosarupvatsvol2_685_n/page/n41/mode/1up) · [Meadow and Kenoyer](https://www.harappa.com/sites/default/files/pdf/Kenoyer1997_Excavations%20at%20Harappa%201994-1995%20New%20Perspective.pdf)
+- **Mohenjo-daro.** Marshall (ed.), *Mohenjo-daro and the Indus Civilization* (1931), volume I, pp. 179–181 and 216–219, and volume III, plates XXXIX and LIII. [Report text](https://archive.org/details/in.ernet.dli.2015.722) · [Plates](https://archive.org/details/in.gov.ignca.48270)
+- **Chanhu-daro.** Mackay, *Chanhu-daro Excavations 1935–36* (1943), pp. 47 and 59–61, plates II, IV, XX and XXII. [Excavation report](https://archive.org/details/in.ernet.dli.2015.105167)
