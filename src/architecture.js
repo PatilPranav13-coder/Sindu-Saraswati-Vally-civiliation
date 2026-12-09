@@ -1,7 +1,9 @@
 'use strict';
 function architecture(){return head('architecture')+'<p class="toolbar"><a class="button primary" href="#object-great-bath">Explore the Great Bath water system</a><a class="button" href="#encyclopedia">Full monument histories</a></p>'+'<div class="split"><div class="glass card"><canvas id="model" class="canvas" aria-label="Interactive schematic 3D model"></canvas><div class="toolbar"><label for="rotation">Rotate model</label><input id="rotation" type="range" min="0" max="360" value="35"><button id="resetModel">Reset view</button></div>'+waterControls('architectureWater')+'<p class="canvas-note">Drag horizontally or use the slider. Original illustrative geometry; not a measured excavation model.</p></div><div class="glass card" id="architectureDetail"></div></div><div class="grid subhead">'+D.architecture.map((a,i)=>card(a[0],a[3],'<div class="tag">'+esc(a[1])+'</div>'+btn('Inspect in 3D','architecture',i)+refs(a[5]))).join('')+'</div><h2 class="subhead">City layout studies</h2><div class="grid">'+[['Harappa','Mounds, workshops and residential blocks','city-harappa'],['Mohenjo-daro','Great Bath, streets, houses and wells','city-mohenjo'],['Dholavira','Walled enclosures and reservoirs','city-dholavira']].map((x,i)=>card(x[0],x[1],btn('View conceptual city model','city',i))).join('')+'</div>'}
 const brick='#a97855',stone='#b1a18a',water='#709b9b',sand='#cabb9e',dark='#8f634c';
-function box(arr,x,y,z,w,d,h,c=brick){arr.push({x,y,z,w,d,h,c})}
+function box(arr,x,y,z,w,d,h,c=brick,material) {
+  arr.push({x,y,z,w,d,h,c,material});
+}
 function house(arr,x=0,y=0,w=12,d=10,rooms=4,withWater=false) {
   const wall=.28, height=2.7, floor=.25;
   const layout=layoutRooms(w,d,rooms);
@@ -36,23 +38,47 @@ function houseWaterFeature(w,d) {
   const width=w/9, depth=d*22/210;
   return {x:(w-width)/2,y:d*110/210,w:width,d:depth};
 }
-function basin(arr,x=0,y=0,w=10,d=6,h=2,{oppositeStairs=false,interactive=false}={}) {
+function basin(arr,x=0,y=0,w=10,d=6,h=2,{oppositeStairs=false,finish}={}) {
   const rim=.5, floor=.3;
+  const isBath=finish==='bath';
+  const wallMaterial=isBath?'brick':finish?'stone':undefined;
+  const wallColor=isBath?'#a26b4e':finish?'#a49370':brick;
+  const stepColor=isBath?'#bd8865':finish?'#b7a582':stone;
   box(arr,x,y,0,w,d,floor,sand);
-  box(arr,x+rim,y+rim,floor,w-2*rim,d-2*rim,.1,water);
-  if(interactive)arr[arr.length-1].pool=true;
-  box(arr,x,y,floor,w,rim,h);
-  box(arr,x,y+d-rim,floor,w,rim,h);
-  box(arr,x,y+rim,floor,rim,d-2*rim,h);
-  box(arr,x+w-rim,y+rim,floor,rim,d-2*rim,h);
-  const tread=Math.min(.35,(w-2*rim)/10);
-  for(let i=0;i<5;i++) {
-    const height=h*(1-i/5);
-    box(arr,x+rim+i*tread,y+d*.25,floor,tread,d*.5,height,stone);
-    if(oppositeStairs)box(arr,x+w-rim-(i+1)*tread,y+d*.25,floor,tread,d*.5,height,stone);
+  box(arr,x+rim,y+rim,floor,w-2*rim,d-2*rim,.1,finish?'#5f9293':water);
+  if(finish)arr[arr.length-1].pool=true;
+
+  const perimeter=[
+    [x,y,w,rim],[x,y+d-rim,w,rim],
+    [x,y+rim,rim,d-2*rim],[x+w-rim,y+rim,rim,d-2*rim]
+  ];
+  const coping=finish ? .12 : 0;
+  for(const [left,front,width,depth] of perimeter) {
+    box(arr,left,front,floor,width,depth,h-coping,wallColor,wallMaterial);
+    if(coping)box(arr,left,front,floor+h-coping,width,depth,coping,stepColor,'paver');
+  }
+  const count=isBath?7:5;
+  const tread=Math.min(isBath ? .43 : .35,(w-2*rim)/(2*count));
+  const front=y+d*(finish ? .27 : .25);
+  const stairWidth=d*(finish ? .46 : .5);
+  for(let i=0;i<count;i++) {
+    const height=h*(1-i/count);
+    box(arr,x+rim+i*tread,front,floor,tread,stairWidth,height,stepColor,wallMaterial);
+    if(oppositeStairs)box(arr,x+w-rim-(i+1)*tread,front,floor,tread,stairWidth,height,stepColor,wallMaterial);
   }
 }
-function modelFor(type,config){const a=[];switch(type){case 'house':house(a,0,0,config?.w??12,config?.d??10,config?.rooms??4,config?.water);break;case 'bath':basin(a,0,0,10,6,2,{oppositeStairs:true,interactive:true});box(a,-2,-2,-.25,14,10,.25,stone);break;case 'drain':box(a,0,0,0,12,8,.3,sand);box(a,0,0,.3,12,2,2.8);box(a,0,6,.3,12,2,2.8);box(a,0,3,.3,12,1,.35,water);for(let i=0;i<10;i++)box(a,i*1.2,3,.75,1,1,.2,stone);break;case 'reservoir':basin(a,0,0,13,7,2.8,{interactive:true});basin(a,15,1,7,5,1.8,{interactive:true});box(a,12,2,0,4,1,.3,water);break;case 'well':box(a,0,0,0,7,7,.25,sand);for(let i=0;i<20;i++){let t=i*Math.PI/10;box(a,3+Math.cos(t)*2,3+Math.sin(t)*2,.25,.65,.65,2.4)}box(a,2,2,.27,2.4,2.4,.1,water);break;case 'gate':box(a,0,0,0,13,8,.3,sand);box(a,0,0,.3,4,2,3.6,stone);box(a,8,0,.3,5,2,3.6,stone);box(a,3,0,3.2,6,2,1,stone);box(a,0,0,.3,1,8,3,stone);box(a,12,0,.3,1,8,3,stone);break;case 'storage':box(a,0,0,0,12,8,.65,stone);for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,.5+i*4,.5+j*4,.65,3,3,1.1);break;case 'dock':basin(a,0,0,18,8,1.5);break;case 'brick':for(let k=0;k<4;k++)for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,i*2.04+(k%2)*.5,j*1.04,k*.52,2,1,.5,k%2?dark:brick);break;default:box(a,0,0,0,32,26,.2,sand);if(type==='city-dholavira'){box(a,0,0,0,32,1,2,stone);box(a,0,25,0,32,1,2,stone);box(a,0,1,0,1,24,2,stone);box(a,31,1,0,1,24,2,stone);basin(a,20,2,9,7,1.8);basin(a,20,15,9,7,1.8);house(a,3,3,13,10);house(a,3,15,13,8)}else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)house(a,2+i*16,2+j*13,12,10);if(type==='city-mohenjo')basin(a,14.25,9,3.5,6,1,{oppositeStairs:true});else box(a,14.25,7,0,3.5,12,.8,stone)}
+
+function greatBathModel(boxes) {
+  // Approximate 12 by 7 metre tank interior, with a stairway at each short end.
+  basin(boxes,0,0,13,8,2.4,{oppositeStairs:true,finish:'bath'});
+  box(boxes,-1.7,-1.7,-.3,16.4,11.4,.3,'#a08065','stone');
+  const terrace='#c39d7a';
+  box(boxes,-1.7,-1.7,0,16.4,1.7,.24,terrace,'paver');
+  box(boxes,-1.7,8,0,16.4,1.7,.24,terrace,'paver');
+  box(boxes,-1.7,0,0,1.7,8,.24,terrace,'paver');
+  box(boxes,13,0,0,1.7,8,.24,terrace,'paver');
+}
+function modelFor(type,config){const a=[];switch(type){case 'house':house(a,0,0,config?.w??12,config?.d??10,config?.rooms??4,config?.water);break;case 'bath':greatBathModel(a);break;case 'drain':box(a,0,0,0,12,8,.3,sand);box(a,0,0,.3,12,2,2.8);box(a,0,6,.3,12,2,2.8);box(a,0,3,.3,12,1,.35,water);for(let i=0;i<10;i++)box(a,i*1.2,3,.75,1,1,.2,stone);break;case 'reservoir':basin(a,0,0,13,7,2.8,{finish:'reservoir'});basin(a,15,1,7,5,1.8,{finish:'reservoir'});box(a,12,2,0,4,1,.3,water);break;case 'well':box(a,0,0,0,7,7,.25,sand);for(let i=0;i<20;i++){let t=i*Math.PI/10;box(a,3+Math.cos(t)*2,3+Math.sin(t)*2,.25,.65,.65,2.4)}box(a,2,2,.27,2.4,2.4,.1,water);break;case 'gate':box(a,0,0,0,13,8,.3,sand);box(a,0,0,.3,4,2,3.6,stone);box(a,8,0,.3,5,2,3.6,stone);box(a,3,0,3.2,6,2,1,stone);box(a,0,0,.3,1,8,3,stone);box(a,12,0,.3,1,8,3,stone);break;case 'storage':box(a,0,0,0,12,8,.65,stone);for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,.5+i*4,.5+j*4,.65,3,3,1.1);break;case 'dock':basin(a,0,0,18,8,1.5);break;case 'brick':for(let k=0;k<4;k++)for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(a,i*2.04+(k%2)*.5,j*1.04,k*.52,2,1,.5,k%2?dark:brick);break;default:box(a,0,0,0,32,26,.2,sand);if(type==='city-dholavira'){box(a,0,0,0,32,1,2,stone);box(a,0,25,0,32,1,2,stone);box(a,0,1,0,1,24,2,stone);box(a,31,1,0,1,24,2,stone);basin(a,20,2,9,7,1.8);basin(a,20,15,9,7,1.8);house(a,3,3,13,10);house(a,3,15,13,8)}else{for(let i=0;i<2;i++)for(let j=0;j<2;j++)house(a,2+i*16,2+j*13,12,10);if(type==='city-mohenjo')basin(a,14.25,9,3.5,6,1,{oppositeStairs:true});else box(a,14.25,7,0,3.5,12,.8,stone)}
 for(const building of a.slice(1))building.z+=.2;
 }
 return a}

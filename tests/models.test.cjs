@@ -173,3 +173,24 @@ test('a wave travels outwards and has lower amplitude after damping',()=>{
   assert.ok(Math.abs(slope(sources({x:0,y:0},pool,.5),.285,0))>.05);
   assert.ok(sources({x:0,y:0},pool,1.5)[0].strength<sources({x:0,y:0},pool,.5)[0].strength);
 });
+
+test('Great Bath has a 12 by 7 metre schematic interior and mirrored staircase geometry',()=>{
+  const boxes=run("modelFor('bath')");
+  const pool=boxes.find(box=>box.pool);
+  const stairs=boxes.filter(box=>box.material==='brick' && box.w===.43);
+  assert.deepEqual([pool.w,pool.d],[12,7]);
+  assert.equal(stairs.length,14);
+  for(let i=0;i<stairs.length;i+=2) {
+    const [left,right]=stairs.slice(i,i+2);
+    assert.ok(Math.abs(left.x+right.x+left.w-13)<1e-10);
+    assert.equal(left.h,right.h);
+  }
+  assert.ok(stairs[0].h>stairs.at(-1).h);
+});
+
+test('masonry joints alternate by course and use a fixed color per block',()=>{
+  const tone=run('masonryTone'), brick=run('masonryFinishes.brick');
+  assert.ok(tone(0,.1,brick,.01)>tone(.23,.1,brick,.01));
+  assert.ok(tone(.23,.3,brick,.01)>tone(0,.3,brick,.01));
+  assert.equal(tone(.16,.1,brick,.01),tone(.17,.11,brick,.01));
+});

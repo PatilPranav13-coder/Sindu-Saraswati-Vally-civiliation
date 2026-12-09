@@ -1,8 +1,8 @@
 'use strict';
 
 function boxMesh(boxes) {
-  const vertices=[], faces=[], colors=[], waterFaces=[];
-  for(const {x,y,z,w,d,h,c,pool} of boxes) {
+  const vertices=[], faces=[], colors=[], materials=[], waterFaces=[];
+  for(const {x,y,z,w,d,h,c,pool,material} of boxes) {
     const offset=vertices.length;
     vertices.push(
       [x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],
@@ -11,10 +11,11 @@ function boxMesh(boxes) {
     for(const face of [[0,3,2,1],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]]) {
       faces.push(face.map(i=>offset+i));
       colors.push(c);
+      materials.push(material);
     }
     if(pool)waterFaces.push(faces.length-1);
   }
-  return {vertices,faces,colors,waterFaces};
+  return {vertices,faces,colors,materials,waterFaces};
 }
 
 function profileMesh(profile,{closed=false,steps=64,color}={}) {
@@ -135,7 +136,8 @@ function prepareMesh(mesh) {
     const [low,,high]=mesh.faces[index].map(id=>vertices[id]);
     return {left:low[0],front:low[1],right:high[0],back:high[1]};
   });
-  return {...mesh,vertices,normals,floor,vertexLight,pools,shadowMap:buildMeshShadow(vertices,mesh.faces),
+  const materialSpace=mesh.materials?.some(Boolean)?{scale:span*extent,origin:center.map(value=>value*extent)}:null;
+  return {...mesh,vertices,normals,floor,vertexLight,pools,materialSpace,shadowMap:buildMeshShadow(vertices,mesh.faces),
     radius:Math.hypot(x,y)/span,vertical:z/span};
 }
 
@@ -237,6 +239,44 @@ function sampleArtifactMotion(kind,time,material) {
   return {x:0,z:0,done:true};
 }
 
+const masonryFinishes={
+  brick:{width:.46,course:.20,mortar:.018},
+  stone:{width:.68,course:.28,mortar:.025},
+  paver:{width:.72,course:.47,mortar:.024}
+};
+
+function masonryTone(u,v,finish,footprint) {
+  const row=Math.floor(v/finish.course);
+  const staggered=u+(row%2)*finish.width*.5;
+  const column=Math.floor(staggered/finish.width);
+  const along=staggered-column*finish.width, up=v-row*finish.course;
+  const seam=Math.min(along,finish.width-along,up,finish.course-up);
+  const joint=Math.max(0,Math.min(1,.5+(finish.mortar-seam)/footprint));
+  // Integer hashing keeps the color of each block fixed as the camera moves.
+  const hash=Math.imul(column,73856093)^Math.imul(row,19349663);
+  const variation=((hash^(hash>>>13))&15)/15-.5;
+  return 1+variation*.17+joint*.19;
+}
+
+function makeMasonryShader(material,normal,mesh,axes,originX,originY,sx,sy) {
+  const finish=masonryFinishes[material];
+  const {scale,origin}=mesh.materialSpace;
+  const footprint=scale/Math.min(sx,sy);
+  if(footprint>=finish.course/2)return null;
+  const fading=Math.min(1,(finish.course/2-footprint)/(finish.course/4));
+  const [right,down,towardViewer]=axes;
+  const coordinate=i=>{
+    const x=right[i]*scale/sx, y=down[i]*scale/sy, z=towardViewer[i]*scale;
+    const bias=origin[i]+(.5-originX)*x+(.5-originY)*y;
+    return (px,py,depth)=>bias+px*x+py*y+depth*z;
+  };
+  const u=coordinate(Math.abs(normal[0])>.5?1:0);
+  const v=coordinate(Math.abs(normal[2])>.5?1:2);
+  // Fade detail on very oblique faces to avoid shimmering in the turntable.
+  const visibility=fading*Math.min(1,Math.abs(dotMesh(normal,towardViewer))*3);
+  return (x,y,z)=>1+visibility*(masonryTone(u(x,y,z),v(x,y,z),finish,footprint)-1);
+}
+
 function meshDraw(canvas,mesh,yaw,pitch,zoom,motion) {
   const {width,height}=canvas.getBoundingClientRect();
   const ratio=Math.min(window.devicePixelRatio||1,2);
@@ -279,7 +319,9 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom,motion) {
     const rgb=[hex>>16,(hex>>8)&255,hex&255];
     const polygon=face.map(i=>mesh.vertexLight?[...points[i],mesh.vertexLight[i]]:points[i]);
     const pool=owners?mesh.waterFaces.indexOf(index)+1:0;
-    drawMeshPolygon(image,depth,polygon,rgb,{ambient,key,sample,slopeX,slopeY,owners,pool});
+    const material=mesh.materials?.[index];
+    const texture=material?makeMasonryShader(material,normal,mesh,axes,originX,originY,sx,sy):null;
+    drawMeshPolygon(image,depth,polygon,rgb,{ambient,key,sample,slopeX,slopeY,owners,pool,texture});
   });
   if(owners)paintWaterRipples(canvas,image,performance.now());
   ctx.putImageData(image,0,0);
@@ -318,7 +360,7 @@ function drawGroundShadow(ctx,points,faces,ratio,pitch,lift) {
 }
 
 function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
-  const {ambient=1,key=0,sample,slopeX=0,slopeY=0,owners,pool}=lighting||{};
+  const {ambient=1,key=0,sample,slopeX=0,slopeY=0,owners,pool,texture}=lighting||{};
   const edges=[];
   let bottom=0;
   for(let i=0;i<points.length;i++) {
@@ -368,7 +410,7 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
         if(!data)continue;
         const direct=left.light+(x+.5-left.x)*dl;
         const lit=direct>0 && sample ? direct*(.14+.86*sample(x,y,z,slopeX,slopeY)) : direct;
-        const amount=ambient+.42*lit;
+        const amount=(ambient+.42*lit)*(texture?texture(x,y,z):1);
         const offset=index*4;
         data[offset]=r*amount+10*lit;
         data[offset+1]=g*amount+6*lit;
