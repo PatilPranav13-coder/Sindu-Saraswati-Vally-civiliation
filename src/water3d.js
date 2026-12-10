@@ -27,6 +27,7 @@ function bindWaterView(canvas,controls,draw,requestDraw) {
     schedule();
   };
   button?.addEventListener('click',()=>{
+    modelCameras.get(canvas)?.touch();
     // Aim at the middle of the visible water, even when walls occlude the basin center.
     const {surface}=view;
     if(!surface)return;

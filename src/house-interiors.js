@@ -1,31 +1,39 @@
 'use strict';
 
 const interiorObjectKinds={
-  well:{color:'#9b8069',profile:[[.7,0],[.7,.54],[.5,.54],[.5,0]],closed:true},
-  floorjar:{color:'#ac7155',profile:[[0,.008],[.37,.008],[.48,.07],[.45,.12],[.35,.12],[.33,.035],[0,.035]]},
+  floorjar:{color:'#ac7155',profile:[[0,.008],[.43,.008],[.45,.07],[.40,.13],[.33,.17],[.34,.21],[.27,.21],[.26,.16],[.32,.095],[.30,.03],[0,.022]]},
   pit:{color:'#7b5c4a',profile:[[0,.007],[.51,.007],[.58,.065],[.5,.065],[.43,.021],[0,.021]]},
   jar:{color:'#ab654a',profile:[[0,0],[.27,0],[.46,.18],[.5,.44],[.38,.65],[.22,.78],[.26,.84],[.17,.84],[.17,.74],[.31,.61],[.41,.38],[.3,.12],[0,.08]]},
   bowl:{color:'#bb8157',profile:[[0,0],[.24,0],[.36,.11],[.51,.33],[.46,.33],[.32,.15],[.22,.06],[0,.06]]},
   hearth:{color:'#814f3c',profile:[[0,0],[.56,0],[.56,.22],[.41,.22],[.41,.04],[0,.04]]},
+  'column-hearth':{color:'#875a43',profile:[[0,0],[.56,0],[.56,.19],[.43,.19],[.42,.035],[.13,.035],[.11,.18],[0,.18]]},
   mortar:{color:'#908779',profile:[[0,0],[.39,0],[.49,.11],[.5,.31],[.27,.31],[.24,.13],[0,.13]]}
 };
 
 const interiorObjectMeshes=new Map();
 
 function addInteriorObject(mesh,object) {
-  const {kind,x,y,scale=1}=object;
+  const {kind,x,y,scale=1,depth=1}=object;
   if(!interiorObjectMeshes.has(kind)) {
     const profile=interiorObjectKinds[kind];
     let model;
-    if(profile)model=profileMesh(profile.profile,{closed:profile.closed,steps:16,color:profile.color});
+    if(profile)model=profileMesh(profile.profile,{steps:28,color:profile.color});
     else {
       const boxes=[];
-      if(kind==='drain') {
+      if(kind==='well') {
+        boxes.push({well:[0,0,0,.50,.70,.54,true]});
+      } else if(kind==='brick-hearth' || kind==='rectangular-hearth') {
+        box(boxes,-.48,-.40,0,.96,.80,.045,'#61483a');
+        box(boxes,-.48,-.4,.045,.96,.15,.18,'#a46f50','small-brick');
+        for(const x of [-.48,.33])box(boxes,x,-.25,.045,.15,.65,.18,'#a46f50','small-brick');
+        if(kind==='rectangular-hearth')box(boxes,-.33,.26,.045,.66,.14,.12,'#a46f50','small-brick');
+      } else if(kind==='drain') {
         box(boxes,-.54,-.17,0,1.08,.34,.06,'#665045');
-        for(const y of [-.21,.14])box(boxes,-.54,y,0,1.08,.07,.14,'#aa7859');
-      } else if(kind==='platform') {
-        box(boxes,-.6,-.43,0,1.2,.86,.12,'#9e7456');
-        box(boxes,-.57,-.4,.12,1.14,.8,.04,'#c19873');
+        for(const y of [-.21,.14])box(boxes,-.54,y,0,1.08,.07,.14,'#aa7859','small-brick');
+      } else if(kind==='platform' || kind==='paved-platform') {
+        const paved=kind==='paved-platform';
+        box(boxes,-.6,-.43,0,1.2,.86,.12,'#9e7456',paved?'small-brick':undefined);
+        box(boxes,-.57,-.4,.12,1.14,.8,.04,'#c19873',paved?'small-brick':undefined);
       } else if(kind==='stairs') {
         for(let i=0;i<5;i++)box(boxes,-.65+i*.26,-.4,0,.26,.8,.12*(i+1),'#ab8062');
       } else if(kind==='weight') {
@@ -48,8 +56,8 @@ function addInteriorObject(mesh,object) {
         }
       } else if(kind==='bin') {
         box(boxes,-.43,-.37,0,.86,.74,.045,'#8d7057');
-        for(const edge of [-.37,.29])box(boxes,-.43,edge,.045,.86,.08,.33,'#ab8062');
-        for(const edge of [-.43,.35])box(boxes,edge,-.29,.045,.08,.58,.33,'#ab8062');
+        for(const edge of [-.37,.29])box(boxes,-.43,edge,.045,.86,.08,.33,'#ab8062','small-brick');
+        for(const edge of [-.43,.35])box(boxes,edge,-.29,.045,.08,.58,.33,'#ab8062','small-brick');
       } else if(kind==='curved-bin') {
         for(let i=0;i<=8;i++) {
           const angle=Math.PI*i/8;
@@ -64,11 +72,11 @@ function addInteriorObject(mesh,object) {
   }
   const model=interiorObjectMeshes.get(kind);
   const offset=mesh.vertices.length;
-  for(const [u,v,z] of model.vertices)mesh.vertices.push([x+u*scale,y+v*scale,.15+z*scale]);
+  for(const [u,v,z] of model.vertices)mesh.vertices.push([x+u*scale,y+v*scale*depth,.15+z*scale]);
   model.faces.forEach((face,i)=>{
     mesh.faces.push(face.map(id=>offset+id));
     mesh.colors.push(model.colors[i]);
-    mesh.materials.push(undefined);
+    mesh.materials.push(model.materials?.[i]);
   });
 }
 
@@ -79,7 +87,7 @@ function interiorMesh(record,selected,includeIllustrative) {
     const floor=room.id===selected?'#c78855':room.outside?'#c9ae88':'#e2c9a5';
     box(boxes,x,y,0,w,d,.15,floor);
   }
-  for(const [x,y,w,d] of record.walls)box(boxes,x,y,.15,w,d,.7,'#ad8263');
+  for(const [x,y,w,d] of record.walls)box(boxes,x,y,.15,w,d,.7,'#ad8263','mud-brick');
   const model=boxMesh(boxes);
   record.walls.forEach(([x,y,w,d,angle],index)=>{
     if(!angle)return;
@@ -121,9 +129,9 @@ function houseInteriorsPage() {
     groups+'</select></label>'+
     '<canvas class="canvas" id="interiorCanvas" aria-label="Roofless schematic of selected house" aria-describedby="interiorCaption"></canvas>'+
     '<p class="canvas-note" id="interiorCaption">Drag to rotate. Select a room to highlight it.</p>'+
-    '<div class="model-controls"><label>Rotation<input type="range" min="0" max="360" value="35" id="interiorYaw"></label>'+
+    '<div class="model-controls"><label>Rotation<input type="range" min="0" max="360" step=".1" value="35" id="interiorYaw"></label>'+
     '<label>Elevation<input type="range" min="20" max="90" value="47" id="interiorPitch"></label>'+
-    '<label>Zoom<input type="range" min=".5" max="2" step=".05" value="1" id="interiorZoom"></label></div>'+
+    '<label>Zoom<input type="range" min=".5" max="2" step=".05" value="1" id="interiorZoom"></label></div>'+modelOrbitButton('interiorOrbit')+
     '<label class="interior-toggle"><input type="checkbox" id="interiorProps" checked> Show illustrative objects</label></div>'+
     '<div class="glass card"><h3 id="interiorTitle"></h3><p class="muted" id="interiorPlan"></p>'+
     '<div id="interiorRooms" class="interior-rooms" aria-label="Rooms and features" role="group"></div>'+
@@ -137,7 +145,9 @@ function initHouseInteriors() {
   const rooms=$('#interiorRooms'), evidence=$('#interiorEvidence');
   let record, room, mesh;
   const draw=()=>meshDraw(canvas,mesh,+yaw.value,+pitch.value,+zoom.value);
+  const camera=bindIdleCamera(canvas,{yaw,pitch,zoom,orbit:$('#interiorOrbit'),draw});
   const redraw=()=>{
+    camera.touch();
     mesh=prepareMesh(interiorMesh(record,room.id,props.checked));
     draw();
   };
@@ -176,26 +186,20 @@ function initHouseInteriors() {
       const s=HOUSE_SOURCES[ref.id];
       return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+
         esc(s.author+' ('+s.year+'). '+s.title)+'</a><br><span class="muted">'+esc(ref.locator)+'</span></li>';
-    }).join('')+'</ul>';
+    }).join('')+'</ul>'+(record.visualReferences?.length?'<h4>Plans and photographs</h4><ul>'+
+      record.visualReferences.map(reference=>'<li><a href="'+esc(reference.url)+'" target="_blank" rel="noopener">'+
+        esc(reference.title)+'</a> · '+esc(reference.note)+'</li>').join('')+'</ul>':'');
     showRoom(record.rooms.find(r=>r.objects.length)||record.rooms[0]);
   };
   select.onchange=selectHouse;
   props.onchange=()=>showRoom(room);
-  for(const slider of [yaw,pitch,zoom])slider.oninput=draw;
-  let pinchZoom=+zoom.value;
-  zoom.oninput=()=>{pinchZoom=+zoom.value;draw();};
   bindModelPointer(canvas,(dx,dy)=>{
     yaw.value=rotationAfterDrag(+yaw.value,dx);
     pitch.value=Math.max(+pitch.min,Math.min(+pitch.max,+pitch.value+dy*.4));
     draw();
-  },factor=>{
-    pinchZoom=Math.max(+zoom.min,Math.min(+zoom.max,pinchZoom*factor));
-    const previous=zoom.value;
-    zoom.value=pinchZoom;
-    if(zoom.value!==previous)draw();
-  });
+  },camera.pinch);
   selectHouse();
   const resize=new ResizeObserver(draw);
   resize.observe(canvas);
-  cleanup=()=>resize.disconnect();
+  cleanup=()=>{resize.disconnect();camera.cleanup();};
 }

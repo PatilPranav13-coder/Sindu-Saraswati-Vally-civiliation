@@ -12,6 +12,7 @@ const HARAPPA_MODERN_HOUSES=[
     id:'harappa-trench-10w',title:'Harappa Trench 10W: house on Street 95',site:'Harappa',
     planNote:'Rooms 92 and 93 are shown as a simplified local plan from Fig. 6, regularizing the stepped and irregular excavated outlines. Room 93 continues south to the limit of exposure. Occupation is assigned to Period 3B.',
     sources:[{id:'harappa-1997',locator:'pp. 151–153, Fig. 6'}],
+    visualReferences:[{url:HARAPPA_MODERN_SOURCE.url,title:'Excavation plan and section, Fig. 6',note:'The plan shows the grouping and outlines of the hearths along Street 95.'}],
     walls:[[1,1,3.24,.28],[.76,1.28,.24,3.34],[4.24,1.28,.28,3.34],[1,4.62,3.24,.28],
       [1.26,4.9,.25,6.46],[4.24,4.9,.28,6.46]],
     rooms:[
@@ -20,7 +21,7 @@ const HARAPPA_MODERN_HOUSES=[
         use:'Repeated heating or food-related work and storage or discard are plausible. The findings give no basis for assigning the room a single specialized function.',
         locator:'pp. 151 and 153, Fig. 6',
         objects:[{kind:'hearth',x:1.66,y:2.04,scale:.48,label:'Western hearth in the northern group'},
-          {kind:'hearth',x:2.50,y:1.95,scale:.61,label:'Central hearth in the northern group'},
+          {kind:'hearth',x:2.50,y:1.95,scale:.61,depth:.67,label:'Oval central hearth in the northern group'},
           {kind:'hearth',x:3.27,y:1.80,scale:.51,label:'Eastern hearth in the northern group'},
           {kind:'bin',x:3.93,y:2.21,scale:.40,label:'Bin on the Street 95 side'}]},
       {id:'93',label:'Room 93 · Hearths and containers',bounds:[1.51,4.90,2.73,6.46],
@@ -28,7 +29,7 @@ const HARAPPA_MODERN_HOUSES=[
         use:'Repeated heating and container-based storage or discard are indicated. The sample vessel represents a reported object class at a schematic position.',
         locator:'pp. 151 and 153, Fig. 6',
         objects:[{kind:'hearth',x:2.18,y:5.83,scale:.54,label:'Northern hearth'},
-          {kind:'hearth',x:3.08,y:6.82,scale:.70,label:'Hearth farther south'},
+          {kind:'hearth',x:3.08,y:6.82,scale:.70,depth:1.31,label:'Elongated hearth farther south'},
           {kind:'hearth',x:2.02,y:7.42,scale:.48,label:'Third reported hearth'},
           {kind:'jar',x:3.50,y:9.12,scale:.59,label:'Example room vessel',illustrative:true}]}
     ]
@@ -45,7 +46,7 @@ const HARAPPA_MODERN_HOUSES=[
         evidence:'One of the rooms north of the courtyard contained a small hearth with a central column and a rectangular mud-brick corner bin containing a broken grindstone. A unicorn seal was also recorded in the room.',
         use:'Heating and possible food preparation fit the installations. The position of this room within the northern range and the placement of the small objects are schematic.',
         locator:'p. 150, Fig. 7.4 for the seal',
-        objects:[{kind:'hearth',x:2.05,y:2.75,scale:.58,label:'Central-column hearth'},
+        objects:[{kind:'column-hearth',x:2.05,y:2.75,scale:.58,label:'Central-column hearth'},
           {kind:'bin',x:3.63,y:1.88,scale:.55,label:'Mud-brick corner bin'},
           {kind:'mortar',x:3.45,y:2.17,scale:.45,label:'Grinding stone represented from a fragment',illustrative:true}]},
       {id:'north-east',label:'Northern room · Use unresolved',bounds:[4.7,1.27,4,3.06],
@@ -68,6 +69,10 @@ const HARAPPA_MODERN_HOUSES=[
     id:'harappa-mound-et-court',title:'Harappa Mound ET: courtyard and work rooms',site:'Harappa',
     planNote:'Simplified excerpt of the building in Trench 27 in the Fig. 5 plan of Trenches 27, 28 and 32. The north–south and east–west courtyard dimensions and the southern room follow the text; the neighbouring walls and western room are schematized. Full house boundaries were not established.',
     sources:[{id:'harappa-1997',locator:'pp. 148–149, Fig. 5'}],
+    visualReferences:[
+      {url:'https://www.harappa.com/slide/harappa-domestic-structures-hearths-and-large-jar',title:'Domestic hearths and large jars at Harappa',note:'Excavation photograph of Trench 41 NE, a separate domestic context used to study partly buried vessels.'},
+      {url:'https://www.harappa.com/slide/detail-harappa-domestic-structures',title:'Close view of hearth brickwork and a floor jar',note:'The exposed jar rim in this comparison guided the schematic rim above the floor.'}
+    ],
     walls:[[.8,2.4,4.72,.28],[.52,2.68,.28,3.18],[.8,5.86,4.72,.27],
       [5.52,1.14,6.5,.28],[5.52,1.42,.28,6.0],[11.74,1.42,.28,6.25],
       [5.52,7.42,5.12,.27],[11.49,7.42,.53,.27],[10.8,2.34,.22,2.04],
