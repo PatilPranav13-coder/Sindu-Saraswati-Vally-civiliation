@@ -21,7 +21,7 @@
   --mesh-backdrop-center: #565a4d;
   --mesh-backdrop-edge: #292e28;
 }
-#meshOrbit[aria-pressed="true"] {
+.model-orbit[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
 }
@@ -42,3 +42,5 @@
 .interior-toggle {display: block; margin-top: 12px}
 #interiorEvidence h4 {margin: 12px 0 8px; font-size: 18px}
 #interiorEvidence ul, #interiorSources ul {padding-inline-start: 20px}
+
+#interiorOrbit {margin-top: 10px}

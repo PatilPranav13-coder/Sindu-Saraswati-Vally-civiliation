@@ -117,7 +117,7 @@ const EARLY_EXCAVATION_HOUSES=[
         evidence:'A brick-skirted pavement against the street wall drained through an opening into a short channel and the street drain.',
         use:'Mackay interpreted the pavement as an ablution place or privy. The outlet is direct evidence of wastewater disposal.',
         locator:'Mackay 1943, p. 47; Plate XX f',
-        objects:[{kind:'platform',x:3.55,y:1.48,scale:1.08,label:'Brick-paved washing or sanitation surface'},
+        objects:[{kind:'paved-platform',x:3.55,y:1.48,scale:1.08,label:'Brick-paved washing or sanitation surface'},
           {kind:'chute',x:4.28,y:1.44,scale:.68,label:'Outfall through the street wall'}]},
       {id:'82',label:'82 · Court or blind alley',bounds:[.35,3.9,3.95,2.3],outside:true,
         evidence:'Mackay notes an incompletely enclosed brick bin and a seal from this space. A doorway connects it with Room 95.',
