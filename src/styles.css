@@ -44,3 +44,6 @@
 #interiorEvidence ul, #interiorSources ul {padding-inline-start: 20px}
 
 #interiorOrbit {margin-top: 10px}
+
+#researchQuestion {display:block;width:100%;margin:8px 0 12px}
+.research-citation {padding:2px 7px;border-radius:7px;font-size:.88em}
