@@ -1,6 +1,17 @@
 'use strict';
 function claimCard(c){return '<article class="glass card"><div class="tag">'+esc(c.kind)+'</div><h3>'+esc(c.statement)+'</h3><p>'+esc(c.author||'Author not recorded')+' · '+esc(c.publicationYear||'Date not recorded')+' · '+esc(citationLocator(c))+'</p><p><strong>Verification:</strong> '+esc(c.verification)+'</p><p><strong>Limit:</strong> '+esc(c.qualification||'Not recorded')+'</p>'+linkTo(c.sourceUrl,'Supporting publication')+'</article>'}
 function claimSection(id){const rows=EVIDENCE.claims.filter(c=>c.recordId===id);return '<h3 class="subhead">Claim-level evidence</h3>'+(rows.length?'<div class="grid">'+rows.map(claimCard).join('')+'</div>':'<p>Record-level sources are available; claim-level audit is not yet complete.</p>')}
+function researchAssessmentPanel() {
+  const claims=new Map(EVIDENCE.claims.map(claim=>[claim.id,claim]));
+  return '<section class="subhead" aria-labelledby="researchAssessments"><h3 id="researchAssessments">Research assessments</h3><div class="list">'+
+    EVIDENCE.researchAssessments.map(review=>'<article class="glass card" id="'+esc(review.id)+'">'+
+      '<h3>'+esc(review.title)+'</h3><p>'+esc(review.conclusion)+'</p>'+
+      '<p><strong>What evidence would help?</strong> '+esc(review.openQuestion)+'</p>'+
+      '<details><summary>Read the supporting claims and sources</summary><div class="grid subhead">'+
+      review.claimIds.map(id=>claimCard(claims.get(id))).join('')+'</div></details>'+
+      '<p class="subhead"><a href="#'+esc(review.relatedRoute)+'">'+esc(review.relatedLabel)+'</a></p></article>').join('')+
+    '</div><p class="subhead"><a href="#ledger">Search and export the claim ledger</a></p></section>';
+}
 function ledgerPage(){return head('ledger')+'<div class="toolbar"><input id="ledgerQuery" placeholder="Search claims and sources" aria-label="Search claims"><select id="ledgerKind"><option value="">All claim types</option>'+options([...new Set(EVIDENCE.claims.map(c=>c.kind))].map(x=>[x,x]))+'</select><button id="ledgerExport">Export evidence</button></div><p id="ledgerCount" role="status"></p><div id="ledgerResults" class="grid"></div>'}
 function ledgerInit(){const rows=()=>EVIDENCE.claims.filter(c=>(!$('#ledgerKind').value||c.kind===$('#ledgerKind').value)&&searchText(JSON.stringify(c)).includes(searchText($('#ledgerQuery').value)));const draw=()=>{$('#ledgerCount').textContent=rows().length+' claims';$('#ledgerResults').innerHTML=rows().map(claimCard).join('')};$('#ledgerQuery').oninput=draw;$('#ledgerKind').onchange=draw;$('#ledgerExport').onclick=()=>download('claims.json',JSON.stringify(rows(),null,2),'application/json');draw()}
 function siteMetadata(id){const m=EVIDENCE.siteMetadata[id];return m?'<h3>Geographic context</h3>'+dataTable(['Field','Recorded information'],[['Country',m.country],['Region',m.administrativeRegion],['Type',m.settlementType],['Phases',m.phaseTags.join(', ')],['Environment',m.waterAndEnvironment],['Reported site area m²',m.reportedSiteAreaM2],['Excavated area m²',m.excavatedAreaM2],['Coordinate qualification',m.coordinateQualification]])+refs(m.coordinateSourceId):''}
