@@ -7,6 +7,23 @@ for(const f of ['data.js','encyclopedia-data.js'])vm.runInContext(read(f),ctx,{f
 const d=JSON.parse(JSON.stringify(ctx.window.IVC)),e=JSON.parse(JSON.stringify(ctx.window.IVC_ENC));
 test('archive references, coordinates, records and photo metadata validate',()=>{const r=model.validateArchive(d,e);assert.deepEqual(r.errors,[]);assert.ok(e.length>=29);assert.ok(d.sites.length>=29)});
 test('structured export has not drifted from canonical data',()=>assert.deepEqual(model.normalizeArchive(d,e),JSON.parse(read('data/archive.json'))));
+test('research assessments resolve to checked claims in the canonical ledger and its browser export',()=>{
+  const ledger=JSON.parse(read('data/evidence-ledger.json'));
+  const context=vm.createContext({window:{}});
+  vm.runInContext(read('src/review-data.js'),context);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.window.SS_EVIDENCE)),ledger);
+  const claims=new Map(ledger.claims.map(claim=>[claim.id,claim]));
+  const sources=new Set(d.refs.map(ref=>ref[0]));
+  assert.equal(claims.size,ledger.claims.length);
+  for(const review of ledger.researchAssessments) {
+    assert.ok(review.conclusion && review.openQuestion && review.claimIds.length>1,review.id);
+    for(const id of review.claimIds) {
+      const claim=claims.get(id);
+      assert.ok(claim && sources.has(claim.sourceId) && model.safeHttps(claim.sourceUrl),id);
+      assert.ok(claim.verification && claim.qualification && (claim.page || claim.section),id);
+    }
+  }
+});
 test('unknown references, invalid coordinates and unsafe URLs fail validation',()=>{const bad=structuredClone(d);bad.sites[0][9]='UNKNOWN';bad.sites[0][2]=200;bad.refs[0][3]='javascript:alert(1)';assert.ok(model.validateArchive(bad,e).errors.length>=3)});
 test('preferred terminology, original academic terminology and artifact lookup work',()=>{const ix=model.buildSearchIndex(d,e,{home:'Home',about:'Sindhu–Saraswati Civilization'});for(const q of ['Sindhu Saraswati Valley','Indus Valley'])assert.ok(model.findMatches(ix,q).some(r=>r.route==='about'));assert.ok(model.findMatches(ix,'Priest-King').some(r=>r.route==='object-priest-king'));assert.ok(model.findMatches(ix,'Great Bath').some(r=>r.route==='object-great-bath'));assert.deepEqual(model.findMatches(ix,''),[])});
 test('route resolution rejects inherited keys and preserves object routes',()=>{assert.equal(model.resolveRoute('#constructor',{home:'Home'},e).id,'home');assert.equal(model.resolveRoute('#object-dancing-girl',{},e).objectRecord.id,'dancing-girl')});

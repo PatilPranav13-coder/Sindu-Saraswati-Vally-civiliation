@@ -19,6 +19,12 @@ The existing conditional permutation test selects lines containing the target si
 
 A site coordinate is approximate. The atlas is schematic; ancient routes and palaeochannels are uncertain. Models are original teaching geometry, not excavated scans. The house studio is a conceptual procedural design generator, not a building plan. Evidence status labels describe the type of statement and do not establish independent peer review.
 
+## Research assessments and citations
+
+The Evidence Lab links each assessment to specific records in the claim ledger. Each claim records what was checked, where it appears in the source, and what limits its application. An abstract check supports a statement about what the authors reported. Assessing the analysis itself requires the relevant methods, data, and context. Archaeological observations, statistical results, and interpretations retain separate labels.
+
+The original manuscript is available alongside these assessments. Consult the ledger for the updated source checks. Edit the canonical claim records in `data/evidence-ledger.json` and run `npm run export:data` to update the browser copy.
+
 
 ## Research method for house interiors
 

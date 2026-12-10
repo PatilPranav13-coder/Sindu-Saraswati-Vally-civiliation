@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updated": "2026-12-06",
+  "updated": "2026-12-10",
   "siteMetadata": {
     "site-mehrgarh": {
       "id": "site-mehrgarh",
@@ -1138,6 +1138,166 @@
       "verification": "Source page and text inspected",
       "qualification": "Published assignment to Hemmy category J; possible reuse as hammerstone/pestle; numerical fit is poor and assignment should be tested",
       "kind": "Reported measurement"
+    },
+    {
+      "id": "bath-tank-discharge",
+      "recordId": "great-bath",
+      "statement": "The excavation documented a low outlet in the western wall of the tank.",
+      "sourceId": "M1931",
+      "author": "Ernest J. H. Mackay, in John Marshall (ed.)",
+      "publicationYear": 1931,
+      "page": "131–132",
+      "figure": null,
+      "table": null,
+      "section": "SD Area, Great Bath",
+      "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.722",
+      "verification": "Excavation report text checked",
+      "qualification": "The opening demonstrates a discharge route. The report’s suggested wooden plug is a reconstruction.",
+      "kind": "Reported observation"
+    },
+    {
+      "id": "bath-chamber-15",
+      "recordId": "great-bath",
+      "statement": "Chamber 15 had a partition and an eastern wall chute that was filled and converted into a recess or bench in a late phase.",
+      "sourceId": "M1931",
+      "author": "Ernest J. H. Mackay, in John Marshall (ed.)",
+      "publicationYear": 1931,
+      "page": "138–139",
+      "figure": null,
+      "table": null,
+      "section": "SD Area, chambers surrounding bath",
+      "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.722",
+      "verification": "Excavation report text checked",
+      "qualification": "The alteration documents reuse of the space. No excavated fixture establishes changing or preparation as its function.",
+      "kind": "Reported observation"
+    },
+    {
+      "id": "bath-chamber-16-supply",
+      "recordId": "great-bath",
+      "statement": "The excavator described a wedge-brick well in Chamber 16 and found no outlet leading from its two wall openings into the tank.",
+      "sourceId": "M1931",
+      "author": "Ernest J. H. Mackay, in John Marshall (ed.)",
+      "publicationYear": 1931,
+      "page": "142",
+      "figure": null,
+      "table": null,
+      "section": "SD Area, The Use of the Bath",
+      "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.722",
+      "verification": "Excavation report text checked",
+      "qualification": "The well could be discussed as a possible water source only with a separate hypothesis about how water was conveyed.",
+      "kind": "Excavator interpretation"
+    },
+    {
+      "id": "ghaggar-former-sutlej",
+      "recordId": "site-kalibangan",
+      "statement": "Sediment provenance and optically stimulated luminescence dates led Singh and colleagues to identify the sampled Ghaggar–Hakra palaeochannel as a former course of the Sutlej. Their chronology places the completion of diversion shortly after about 8,000 years ago.",
+      "sourceId": "SINGH17",
+      "author": "Ajit Singh et al.",
+      "publicationYear": 2017,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Abstract; Results",
+      "sourceUrl": "https://doi.org/10.1038/s41467-017-01643-9",
+      "verification": "Published abstract and results checked",
+      "qualification": "The dates constrain this former Sutlej course. Later local streams or seasonal flow in the abandoned valley remain possible. The methods do not identify a river named in a text.",
+      "kind": "Published model result"
+    },
+    {
+      "id": "ghaggar-holocene-flow",
+      "recordId": "site-kalibangan",
+      "statement": "Giosan and colleagues interpreted sediment, landform and dating evidence as supporting monsoon-fed Holocene rivers in the Indus–Ganges interfluve.",
+      "sourceId": "GIO",
+      "author": "Liviu Giosan et al.",
+      "publicationYear": 2012,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Abstract",
+      "sourceUrl": "https://doi.org/10.1073/pnas.1112743109",
+      "verification": "Published abstract checked",
+      "qualification": "This is a regional reconstruction. It leaves the Bronze Age flow history at an individual settlement to be tested with dated local deposits.",
+      "kind": "Published interpretation"
+    },
+    {
+      "id": "indus-sign-positions",
+      "recordId": "script",
+      "statement": "In the study corpus, sign distributions differed between the beginnings and ends of inscriptions. Some sign pairs also occurred more often than their marginal frequencies would suggest.",
+      "sourceId": "YAD",
+      "author": "Nisha Yadav et al.",
+      "publicationYear": 2010,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Abstract",
+      "sourceUrl": "https://doi.org/10.1371/journal.pone.0009506",
+      "verification": "Published abstract checked",
+      "qualification": "The result measures regularity in the selected catalogue and its codings. It supplies no sign meanings or phonetic values.",
+      "kind": "Published statistical result"
+    },
+    {
+      "id": "indus-entropy-rao",
+      "recordId": "script",
+      "statement": "Rao and colleagues reported that the conditional entropy of the Indus sequences was closer to the natural languages selected for their comparison than to the selected nonlinguistic systems.",
+      "sourceId": "RAO",
+      "author": "Rajesh P. N. Rao et al.",
+      "publicationYear": 2009,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Abstract",
+      "sourceUrl": "https://doi.org/10.1126/science.1170391",
+      "verification": "Published abstract checked",
+      "qualification": "The comparison depends on the reference systems, corpus and statistic. It does not identify a language.",
+      "kind": "Published statistical result"
+    },
+    {
+      "id": "indus-entropy-sproat",
+      "recordId": "script",
+      "statement": "Using a wider set of comparison corpora, Sproat reported that the earlier published procedures did not reliably separate linguistic and nonlinguistic systems in his comparison.",
+      "sourceId": "SPROAT",
+      "author": "Richard Sproat",
+      "publicationYear": 2014,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Abstract",
+      "sourceUrl": "https://doi.org/10.1353/lan.2014.0031",
+      "verification": "Published abstract checked",
+      "qualification": "This critiques the diagnostic method. Classification by alternative statistical measures also depends on the comparison dataset and does not establish the historical function of the inscriptions.",
+      "kind": "Published statistical result"
+    },
+    {
+      "id": "rakhigarhi-i6113",
+      "recordId": "site-rakhigarhi",
+      "statement": "The 2019 paper reports a genome from one individual recovered at Rakhigarhi. The 11 comparative individuals were excavated at sites in Iran and Turkmenistan.",
+      "sourceId": "DNA",
+      "author": "Vasant Shinde et al.",
+      "publicationYear": 2019,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Summary",
+      "sourceUrl": "https://doi.org/10.1016/j.cell.2019.08.048",
+      "verification": "Published summary checked",
+      "qualification": "The comparison broadens the ancestry analysis but leaves the number of directly sampled Harappan individuals in this study at one.",
+      "kind": "Reported observation"
+    },
+    {
+      "id": "rakhigarhi-steppe-sample",
+      "recordId": "site-rakhigarhi",
+      "statement": "The study inferred little or no Steppe pastoralist-related ancestry in the Rakhigarhi individual and the reported comparative group.",
+      "sourceId": "DNA",
+      "author": "Vasant Shinde et al.",
+      "publicationYear": 2019,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Summary",
+      "sourceUrl": "https://doi.org/10.1016/j.cell.2019.08.048",
+      "verification": "Published abstract checked",
+      "qualification": "An ancestry estimate from these individuals does not determine the ancestry, languages or identities of all populations across the civilization.",
+      "kind": "Published model result"
     }
   ],
   "recordKinds": {
@@ -2098,5 +2258,58 @@
       "sources": 69,
       "claims": 33
     }
-  }
+  },
+  "researchAssessments": [
+    {
+      "id": "great-bath-evidence",
+      "title": "Great Bath waterworks and changing room",
+      "conclusion": "The tank’s discharge route and the nearby well are documented separately. Chamber 15 preserves a late alteration. Its suggested use as a changing room remains an interpretation.",
+      "openQuestion": "A dated physical connection or other direct evidence of water transfer would help distinguish possible filling methods. Evidence for a changing room would need to come from the room’s own activity deposits or fittings.",
+      "claimIds": [
+        "bath-tank-discharge",
+        "bath-chamber-15",
+        "bath-chamber-16-supply"
+      ],
+      "relatedRoute": "object-great-bath",
+      "relatedLabel": "Great Bath catalogue and model"
+    },
+    {
+      "id": "ghaggar-hakra-flow",
+      "title": "Ghaggar–Hakra water and settlement",
+      "conclusion": "An abandoned Himalayan river course and later monsoon-fed channels describe different processes. Together the studies narrow the case for an active Sutlej along this sampled course during urban occupation.",
+      "openQuestion": "Dating channel deposits beside individual settlements can help establish what water was available during their periods of occupation.",
+      "claimIds": [
+        "ghaggar-former-sutlej",
+        "ghaggar-holocene-flow"
+      ],
+      "relatedRoute": "chronology",
+      "relatedLabel": "Compare archaeological chronologies"
+    },
+    {
+      "id": "indus-sign-statistics",
+      "title": "What Indus sign statistics can establish",
+      "conclusion": "Sign order differs by position in the tested corpus. Whether an entropy statistic distinguishes writing from other ordered sign systems depends on the comparison set.",
+      "openQuestion": "Test the same models on held-out artefacts grouped by repeated sequences, with site, object class and corpus version recorded.",
+      "claimIds": [
+        "indus-sign-positions",
+        "indus-entropy-rao",
+        "indus-entropy-sproat"
+      ],
+      "relatedRoute": "corpus",
+      "relatedLabel": "Open the inscription corpus and tests"
+    },
+    {
+      "id": "rakhigarhi-ancestry",
+      "title": "Rakhigarhi genome and sample coverage",
+      "conclusion": "The sample provides individual-level evidence for ancestry at one excavated site. The 2025–26 burial announcement reports additional excavations and transfer for study.",
+      "openQuestion": "Population-level estimates require more published individuals from distinct sites and periods with well-dated contexts.",
+      "claimIds": [
+        "rakhigarhi-i6113",
+        "rakhigarhi-steppe-sample",
+        "rakhigarhi-burials"
+      ],
+      "relatedRoute": "updates",
+      "relatedLabel": "See the burial study update"
+    }
+  ]
 }
