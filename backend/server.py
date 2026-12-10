@@ -19,6 +19,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from intelligence import DraftFailure, draft_answer, public_passages
+
 ROOT = Path(__file__).resolve().parent.parent
 MAX_BODY = 64 * 1024
 SESSION_AGE = 7 * 24 * 3600
@@ -111,19 +113,21 @@ class ResearchServer(ThreadingHTTPServer):
         self.secure = self.origin.startswith('https://')
         self.root = Path(root).resolve()
         self.registration = registration
+        self.language_model = os.environ.get('SS_OLLAMA_MODEL', '').strip()
+        self.draft_slots = threading.BoundedSemaphore(1)
         self.attempts = {}
         self.attempt_lock = threading.Lock()
         self.auth_slots = threading.BoundedSemaphore(4)
         init_db(self.db)
         super().__init__(address, Handler)
 
-    def rate_limit(self, ip):
+    def rate_limit(self, key, limit=20):
         now = time.monotonic()
         with self.attempt_lock:
             self.attempts = {k: [t for t in v if now-t < 300] for k,v in self.attempts.items() if any(now-t < 300 for t in v)}
-            hits = self.attempts.setdefault(ip, [])
-            if len(hits) >= 20 or len(self.attempts) > 10000:
-                raise ApiError(429, 'Too many authentication attempts. Try later.')
+            hits = self.attempts.setdefault(key, [])
+            if len(hits) >= limit or len(self.attempts) > 10000:
+                raise ApiError(429, 'Too many requests. Try later.')
             hits.append(now)
 
 
@@ -133,11 +137,16 @@ class Handler(BaseHTTPRequestHandler):
         super().setup()
         self.connection.settimeout(20)
 
-    def headers_common(self):
+    def headers_common(self, model_worker=False):
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
         self.send_header('X-Frame-Options', 'DENY')
-        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' https: data: blob:; connect-src 'self' https://raw.githubusercontent.com https://collectionapi.metmuseum.org; font-src 'self' https://fonts.gstatic.com; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'")
+        if model_worker:
+            self.send_header('Content-Security-Policy',
+                "default-src 'none'; script-src https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
+                "connect-src https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'none'")
+        else:
+            self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' https: data: blob:; connect-src 'self' https://raw.githubusercontent.com https://collectionapi.metmuseum.org; font-src 'self' https://fonts.gstatic.com; worker-src 'self' https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'")
         if self.server.secure:
             self.send_header('Strict-Transport-Security', 'max-age=31536000')
 
@@ -316,7 +325,7 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(404,'Not found.')
         if file.suffix.lower() not in {'.html','.js','.css','.json','.geojson','.csv','.pdf','.md','.png','.jpg','.jpeg','.webp','.svg','.obj','.glb','.gltf','.woff2'}:
             raise ApiError(404,'Not found.')
-        self.send_response(200);self.headers_common()
+        self.send_response(200);self.headers_common(model_worker=p=='src/intelligence-worker.js')
         mime=mimetypes.guess_type(str(file))[0] or 'application/octet-stream'
         if file.suffix=='.geojson':mime='application/geo+json'
         self.send_header('Content-Type',mime)
@@ -327,12 +336,45 @@ class Handler(BaseHTTPRequestHandler):
             with file.open('rb') as f:
                 while chunk:=f.read(65536):self.wfile.write(chunk)
 
+    def dispatch_intelligence(self):
+        if self.command not in ('GET','POST'):
+            raise ApiError(405,'Method not allowed.')
+        body = self.body() if self.command == 'POST' else None
+        with db_connect(self.server.db) as con:
+            user=self.user(con)
+        if body is None:
+            return {'available':bool(self.server.language_model),'signedIn':bool(user)}
+        if not self.server.language_model:
+            raise ApiError(503,'The local language model is disabled.')
+        if user is None:
+            raise ApiError(401,'Sign in to draft an answer.')
+        question=field(body,'question',500)
+        ids=body.get('passageIds')
+        if (not isinstance(ids,list) or not 1<=len(ids)<=5
+                or any(not isinstance(id,str) or not 1<=len(id)<=120 for id in ids)
+                or len(set(ids))!=len(ids)):
+            raise ApiError(400,'Select one to five distinct archive passages.')
+        if not self.server.draft_slots.acquire(blocking=False):
+            raise ApiError(429,'The model is busy. Try again shortly.')
+        try:
+            self.server.rate_limit(('draft',user['id']),limit=8)
+            evidence=public_passages(self.server.root)
+            if any(id not in evidence for id in ids):
+                raise ApiError(400,'Unknown archive passage.')
+            return {'paragraphs':draft_answer(self.server.language_model,question,[evidence[id] for id in ids])}
+        except DraftFailure as error:
+            raise ApiError(502,str(error)) from error
+        finally:
+            self.server.draft_slots.release()
+
     def handle_request(self):
         try:
             path=unquote(urlsplit(self.path).path)
             if path.startswith('/api/collab/'):
                 status,data,cookie=self.dispatch_api(path[len('/api/collab/'):])
                 self.json_response(status,data,cookie)
+            elif path=='/api/intelligence':
+                self.json_response(200,self.dispatch_intelligence())
             else:self.static(path)
         except ApiError as e:self.json_response(e.status,{'error':e.message})
         except (BrokenPipeError, ConnectionResetError, TimeoutError):pass

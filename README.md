@@ -50,3 +50,16 @@ See [methodology](docs/methodology.md), [data policy](docs/data-policy.md), [con
 ## Licensing
 
 No blanket license is asserted for third-party text, photographs, museum data or corpora. Follow the individual source and image licenses. The pinned external corpus is attributed in the research module. Project-wide code licensing remains to be selected by the repository owner.
+
+## Research intelligence
+
+Open `#intelligence` for evidence search. Keyword search runs on GitHub Pages and with the optional Python server. Select **Enable neural search** to download and run a pretrained MiniLM Transformer locally in the browser.
+
+Cited drafts require the optional server and a running Ollama instance at `127.0.0.1:11434`. For example, start Ollama on the same machine and run:
+
+```sh
+ollama pull qwen2.5:3b
+SS_OLLAMA_MODEL=qwen2.5:3b python3 backend/server.py
+```
+
+Open the server URL, sign in through the Research workspace, and select **Draft a cited answer** after a search. Only the current question and public archive excerpts go to the configured local model. The portal does not store drafts or send notebook contents. GitHub Pages supports search and has no Python or Ollama service. [Research methodology](docs/methodology.md)
