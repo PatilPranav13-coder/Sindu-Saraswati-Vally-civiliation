@@ -722,12 +722,21 @@ window.IVC_ENC=[
         "title": "Possible purpose",
         "text": "They are conventionally called toys or models. They reveal familiarity with wheeled vehicles, but their exact users and purpose cannot be established.",
         "status": "Interpretation"
+      },
+      {
+        "title": "Could carts carry goods between cities?",
+        "text": "Animal tooth enamel gives a separate test of travel. Few cattle in a regional study showed evidence of crossing distant geological zones while their teeth formed. Goods may have changed hands or moved by boat along part of a route. The clay models cannot tell us how transport was organised.",
+        "status": "Interpretation"
       }
     ],
     "sources": [
       {
         "title": "Sahni (1921) — archival report and object numbers",
         "url": "https://www.harappa.com/slide/two-terracotta-toy-carts"
+      },
+      {
+        "title": "Petrie et al. (2024) — Animal movement on the hoof and on the cart and its implications for understanding exchange within the Indus Civilisation",
+        "url": "https://www.nature.com/articles/s41598-023-50249-3"
       }
     ],
     "question": "What might small objects reveal about children's lives and everyday transportation?"
@@ -804,12 +813,25 @@ window.IVC_ENC=[
         "title": "Evidence limitations",
         "text": "A vessel's shape alone cannot identify its contents. Associated containers, use-wear and chemical residue analysis are needed.",
         "status": "Uncertain"
+      },
+      {
+        "title": "What did residue tests find?",
+        "text": "Of 23 fragments of perforated pots from northwest India, 15 held concentrations of fats comparable to other vessel rims. The study found little support for a mainly dairy use. At Kotada Bhadli in Gujarat, a separate study found dairy fats in a selection of pottery of different shapes. A dairy signal at one settlement cannot identify the use of this particular jar.",
+        "status": "Comparative evidence"
       }
     ],
     "sources": [
       {
         "title": "Kenoyer — archaeological and residue-based interpretations",
         "url": "https://www.harappa.com/slide/perforated-jar"
+      },
+      {
+        "title": "Suryanarayan et al. (2021) — Lipid residues in pottery from the Indus Civilisation in northwest India",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829615/"
+      },
+      {
+        "title": "Chakraborty et al. (2020) — Compound specific isotope analysis of lipid residues provides the earliest direct evidence of dairy product processing in South Asia",
+        "url": "https://www.nature.com/articles/s41598-020-72963-y"
       }
     ],
     "question": "Could chemical traces tell us what ancient people cooked and drank?"

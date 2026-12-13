@@ -43,6 +43,8 @@ Regenerate `data/archive.json` whenever canonical records change. The normalized
 
 ## Research integrity
 
+Open `#updates` for research findings by topic, including charts for Khirsara crops and the 2013–16 Rakhigarhi cemetery. The [review of twelve Indus studies](docs/indus-research-findings.md) compares earlier coverage with the evidence added to the archive. Each study links to the cited publication and its supporting claims.
+
 The script is undeciphered; pattern statistics are not translations. The paper is a research manuscript, not peer-reviewed. Dates, site coordinates, photograph rights and interpretations require source review. 3D scenes and the house design tool are schematic and rule-based, not measured reconstructions or a trained AI.
 
 See [methodology](docs/methodology.md), [data policy](docs/data-policy.md), [contributing](CONTRIBUTING.md), and [Phase 1 audit](docs/phase-1-audit.md).

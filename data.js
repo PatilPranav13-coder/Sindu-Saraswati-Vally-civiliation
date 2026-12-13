@@ -510,6 +510,90 @@ window.IVC={
       "Architecture",
       "https://www.harappa.com/slideshows/ancient-harappa-3d",
       ""
+    ],
+    [
+      "BHANDO",
+      "Jiménez-Arteaga et al. — New evidence reveals dispersal of pearl millet from West Africa to South Asia by 2500 BCE",
+      "Food and farming",
+      "https://doi.org/10.1038/s41598-025-20110-w",
+      "2025"
+    ],
+    [
+      "DAIRY",
+      "Chakraborty et al. — Compound specific isotope analysis of lipid residues provides the earliest direct evidence of dairy product processing in South Asia",
+      "Food and farming",
+      "https://doi.org/10.1038/s41598-020-72963-y",
+      "2020"
+    ],
+    [
+      "LIPIDS",
+      "Suryanarayan et al. — Lipid residues in pottery from the Indus Civilisation in northwest India",
+      "Food and farming",
+      "https://doi.org/10.1016/j.jas.2020.105291",
+      "2021"
+    ],
+    [
+      "RICE",
+      "Bates, Petrie & Singh — Approaching rice domestication in South Asia: New evidence from Indus settlements in northern India",
+      "Food and farming",
+      "https://doi.org/10.1016/j.jas.2016.04.018",
+      "2017"
+    ],
+    [
+      "KHIRSARA",
+      "Pokharia et al. — Altered cropping pattern and cultural continuation with declined prosperity following abrupt and extreme arid event at ~4,200 yrs BP: Evidence from an Indus archaeological site Khirsara, Gujarat, western India",
+      "Food and farming",
+      "https://doi.org/10.1371/journal.pone.0185684",
+      "2017"
+    ],
+    [
+      "FUELS",
+      "Lancelotti — 'Not all that burns is wood'. A social perspective on fuel exploitation and use during the Indus urban period (2600-1900 BC)",
+      "Craft and fuel",
+      "https://doi.org/10.1371/journal.pone.0192364",
+      "2018"
+    ],
+    [
+      "POTTERS",
+      "Parikh & Petrie — ‘We are inheritors of a rural civilisation’: rural complexity and the ceramic economy in the Indus Civilisation in northwest India",
+      "Craft and fuel",
+      "https://doi.org/10.1080/00438243.2019.1601463",
+      "2019"
+    ],
+    [
+      "KUNAL",
+      "Kanth, Singh & Mani — Archaeometallurgical characterisation of ancient copper slags from pre‐Harappan site, Kunal, India",
+      "Craft and fuel",
+      "https://doi.org/10.1002/ansa.202100050",
+      "2022"
+    ],
+    [
+      "ANIMALS",
+      "Petrie et al. — Animal movement on the hoof and on the cart and its implications for understanding exchange within the Indus Civilisation",
+      "Settlements and exchange",
+      "https://doi.org/10.1038/s41598-023-50249-3",
+      "2024"
+    ],
+    [
+      "CHOLO",
+      "Orengo et al. — Automated detection of archaeological mounds using machine-learning classification of multisensor and multitemporal satellite data",
+      "Settlements and exchange",
+      "https://doi.org/10.1073/pnas.2005583117",
+      "2020"
+    ],
+    [
+      "SYNCH",
+      "Petrie & Lynam — Revisiting Settlement Contemporaneity and Exploring Stability and Instability: Case Studies from the Indus Civilization",
+      "Settlements and exchange",
+      "https://doi.org/10.1080/00934690.2019.1664848",
+      "2020"
+    ],
+    [
+      "RGR7",
+      "Shinde et al. — Archaeological and anthropological studies on the Harappan cemetery of Rakhigarhi, India",
+      "Burial practices",
+      "https://doi.org/10.1371/journal.pone.0192299",
+      "2018"
     ]
   ],
   "sites": [
@@ -523,7 +607,7 @@ window.IVC={
       "Multiple walled mounds, streets, houses, workshops, cemetery areas.",
       "Seals, inscribed tablets, weights, faience and steatite production debris.",
       "How did different crafts share one urban system?",
-      "V1940,MILL,TABLET,ISO",
+      "V1940,MILL,TABLET,ISO,FUELS,ANIMALS",
       "Archaeological site of Harappa.jpg"
     ],
     [
@@ -562,7 +646,7 @@ window.IVC={
       "Large multi-mound settlement with residential, craft and burial contexts.",
       "Pottery, beads, seals, burial remains; one published ancient genome in 2019.",
       "Can a single skeleton speak for a whole civilization?",
-      "ASI,DNA,PIB",
+      "ASI,DNA,PIB,SYNCH,RGR7",
       ""
     ],
     [
@@ -705,7 +789,7 @@ window.IVC={
       "Main mound with residential complexes, a main street and cemetery; published stepped sequence of index trenches.",
       "Pottery, copper bangles, structures and burial evidence.",
       "How can a precisely recorded context constrain interpretation?",
-      "FAR08,ISO",
+      "FAR08,ISO,LIPIDS,ANIMALS",
       ""
     ],
     [
@@ -1493,6 +1577,21 @@ window.IVC={
         "Early weight systems",
         "Two weight-like stone objects described by Kenoyer come from separate sectors of Early Harappan Harappa. A comparative table gives published mean masses for weight classes; the relationship between observed masses and ancient standards must be tested rather than assumed.",
         "KEN10"
+      ],
+      [
+        "Rice before irrigated paddies?",
+        "At Masudpur I, Masudpur VII and Bahola, the points where rice grains detached from the plant helped researchers assess domestication. Weeds from those deposits tell a different story about field moisture.",
+        "RICE"
+      ],
+      [
+        "How village potters built a vessel",
+        "Coiling and the potter’s wheel could be part of the same job. Surface marks show where potters attached rims and finished them on the wheel. At Masudpur VII five pottery fragments also preserved textile impressions.",
+        "POTTERS"
+      ],
+      [
+        "Copper working at Kunal",
+        "Tiny droplets of copper survived in glassy waste from early metalworking at Kunal in Haryana. Mineral analysis lets archaeologists study a production process even when a finished object is missing.",
+        "KUNAL"
       ]
     ],
     "trade": [
@@ -1520,6 +1619,16 @@ window.IVC={
         "Measurement and exchange",
         "Weights and scale equipment can be examined as instruments of exchange or administrative control. Their distribution alone cannot determine whether merchants, civic bodies or other institutions operated them.",
         "KEN10,WGT"
+      ],
+      [
+        "Pearl millet in the lower Indus Valley",
+        "At Bhando Qubo in Sindh, two charred grains place pearl millet in the region by the middle of the third millennium BCE. The crop has West African origins, but the grains cannot tell us how many exchanges brought it to Sindh.",
+        "BHANDO"
+      ],
+      [
+        "How far did cattle carry goods?",
+        "Strontium in animal teeth suggests that few sampled cattle moved between distant geological regions early in life. Goods could still travel far if people transferred loads between local teams or used boats.",
+        "ANIMALS"
       ]
     ],
     "culture": [
@@ -1552,6 +1661,26 @@ window.IVC={
         "Craft and manufacturing sequences",
         "Evidence for chert and agate manufacturing debris can connect bead workshops with weight production. Raw materials, rough blanks, shaping, abrasion and finishing are distinct stages; incomplete sequences should remain open hypotheses.",
         "KEN10,ERN,TABLET"
+      ],
+      [
+        "Dairy foods at Kotada Bhadli",
+        "Pottery from Kotada Bhadli in Gujarat preserved traces of milk fat. The chemical evidence places dairy processing in this settlement, though the particular food and the frequency of its use remain open questions.",
+        "DAIRY"
+      ],
+      [
+        "Perforated pots and cooking residues",
+        "A pot with holes looks like a strainer. Fatty residues on perforated pottery from northwest India point to more than one possible use. A dairy interpretation needs independent evidence from each context.",
+        "LIPIDS"
+      ],
+      [
+        "Cooking fires beyond firewood",
+        "Tiny mineral spheres left by animal dung survive in some hearth deposits at Harappa and Kanmer. Other traces include charcoal and microscopic remains of plants. Households could draw on several fuels.",
+        "FUELS"
+      ],
+      [
+        "What was in the graves at Rakhigarhi?",
+        "The 2013–16 cemetery study distinguished 41 primary burials, five secondary deposits, six graves interpreted as symbolic and one unused pit. The contents explain why a count of grave features differs from a count of people.",
+        "RGR7"
       ]
     ],
     "religion": [
@@ -1596,6 +1725,16 @@ window.IVC={
         "Preservation as a research problem",
         "Site erosion, water and salt damage can alter the surviving sample; heritage documentation should be consulted when comparing the preserved dimensions of structures.",
         "U138,U1645"
+      ],
+      [
+        "Changing crops at Khirsara",
+        "Small-grained millets became much more common among charred crops at Khirsara, Gujarat. The sequence records a change in farming during a dry interval, with continued occupation through the transition.",
+        "KHIRSARA"
+      ],
+      [
+        "A settlement map spans centuries",
+        "Around Rakhigarhi, surveyors assigned 17 settlements to the Mature Harappan period and 33 to the Late period. A model of overlapping occupation suggests that the larger total need not mean more villages existed at once.",
+        "SYNCH"
       ]
     ],
     "excavations": [
@@ -1618,6 +1757,11 @@ window.IVC={
         "Farmana: a stepped stratigraphic sequence",
         "The 2007–08 report correlates the main deposits across index trenches 1–3. Study the main sequence alongside the excavation drawings; the local sublayers and cuts are not represented in the simplified graph.",
         "FAR08"
+      ],
+      [
+        "Looking for mounds in Cholistan",
+        "Radar and optical satellite images can reveal possible settlement mounds among dunes. A study of the Cholistan Desert flagged 337 clusters. Fieldwork is needed to determine which ones are archaeological and when they were occupied.",
+        "CHOLO"
       ]
     ],
     "news": [

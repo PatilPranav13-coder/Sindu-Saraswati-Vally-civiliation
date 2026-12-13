@@ -512,6 +512,90 @@
       "category": "Architecture",
       "url": "https://www.harappa.com/slideshows/ancient-harappa-3d",
       "publicationDate": null
+    },
+    {
+      "id": "BHANDO",
+      "title": "Jiménez-Arteaga et al. — New evidence reveals dispersal of pearl millet from West Africa to South Asia by 2500 BCE",
+      "category": "Food and farming",
+      "url": "https://doi.org/10.1038/s41598-025-20110-w",
+      "publicationDate": "2025"
+    },
+    {
+      "id": "DAIRY",
+      "title": "Chakraborty et al. — Compound specific isotope analysis of lipid residues provides the earliest direct evidence of dairy product processing in South Asia",
+      "category": "Food and farming",
+      "url": "https://doi.org/10.1038/s41598-020-72963-y",
+      "publicationDate": "2020"
+    },
+    {
+      "id": "LIPIDS",
+      "title": "Suryanarayan et al. — Lipid residues in pottery from the Indus Civilisation in northwest India",
+      "category": "Food and farming",
+      "url": "https://doi.org/10.1016/j.jas.2020.105291",
+      "publicationDate": "2021"
+    },
+    {
+      "id": "RICE",
+      "title": "Bates, Petrie & Singh — Approaching rice domestication in South Asia: New evidence from Indus settlements in northern India",
+      "category": "Food and farming",
+      "url": "https://doi.org/10.1016/j.jas.2016.04.018",
+      "publicationDate": "2017"
+    },
+    {
+      "id": "KHIRSARA",
+      "title": "Pokharia et al. — Altered cropping pattern and cultural continuation with declined prosperity following abrupt and extreme arid event at ~4,200 yrs BP: Evidence from an Indus archaeological site Khirsara, Gujarat, western India",
+      "category": "Food and farming",
+      "url": "https://doi.org/10.1371/journal.pone.0185684",
+      "publicationDate": "2017"
+    },
+    {
+      "id": "FUELS",
+      "title": "Lancelotti — 'Not all that burns is wood'. A social perspective on fuel exploitation and use during the Indus urban period (2600-1900 BC)",
+      "category": "Craft and fuel",
+      "url": "https://doi.org/10.1371/journal.pone.0192364",
+      "publicationDate": "2018"
+    },
+    {
+      "id": "POTTERS",
+      "title": "Parikh & Petrie — ‘We are inheritors of a rural civilisation’: rural complexity and the ceramic economy in the Indus Civilisation in northwest India",
+      "category": "Craft and fuel",
+      "url": "https://doi.org/10.1080/00438243.2019.1601463",
+      "publicationDate": "2019"
+    },
+    {
+      "id": "KUNAL",
+      "title": "Kanth, Singh & Mani — Archaeometallurgical characterisation of ancient copper slags from pre‐Harappan site, Kunal, India",
+      "category": "Craft and fuel",
+      "url": "https://doi.org/10.1002/ansa.202100050",
+      "publicationDate": "2022"
+    },
+    {
+      "id": "ANIMALS",
+      "title": "Petrie et al. — Animal movement on the hoof and on the cart and its implications for understanding exchange within the Indus Civilisation",
+      "category": "Settlements and exchange",
+      "url": "https://doi.org/10.1038/s41598-023-50249-3",
+      "publicationDate": "2024"
+    },
+    {
+      "id": "CHOLO",
+      "title": "Orengo et al. — Automated detection of archaeological mounds using machine-learning classification of multisensor and multitemporal satellite data",
+      "category": "Settlements and exchange",
+      "url": "https://doi.org/10.1073/pnas.2005583117",
+      "publicationDate": "2020"
+    },
+    {
+      "id": "SYNCH",
+      "title": "Petrie & Lynam — Revisiting Settlement Contemporaneity and Exploring Stability and Instability: Case Studies from the Indus Civilization",
+      "category": "Settlements and exchange",
+      "url": "https://doi.org/10.1080/00934690.2019.1664848",
+      "publicationDate": "2020"
+    },
+    {
+      "id": "RGR7",
+      "title": "Shinde et al. — Archaeological and anthropological studies on the Harappan cemetery of Rakhigarhi, India",
+      "category": "Burial practices",
+      "url": "https://doi.org/10.1371/journal.pone.0192299",
+      "publicationDate": "2018"
     }
   ],
   "sites": [
@@ -533,7 +617,9 @@
         "V1940",
         "MILL",
         "TABLET",
-        "ISO"
+        "ISO",
+        "FUELS",
+        "ANIMALS"
       ],
       "imageFile": "Archaeological site of Harappa.jpg"
     },
@@ -598,7 +684,9 @@
       "sourceIds": [
         "ASI",
         "DNA",
-        "PIB"
+        "PIB",
+        "SYNCH",
+        "RGR7"
       ],
       "imageFile": null
     },
@@ -818,7 +906,9 @@
       "researchQuestion": "How can a precisely recorded context constrain interpretation?",
       "sourceIds": [
         "FAR08",
-        "ISO"
+        "ISO",
+        "LIPIDS",
+        "ANIMALS"
       ],
       "imageFile": null
     },
@@ -1915,6 +2005,33 @@
       ]
     },
     {
+      "id": "topic-science-rice-before-irrigated-paddies",
+      "section": "science",
+      "title": "Rice before irrigated paddies?",
+      "description": "At Masudpur I, Masudpur VII and Bahola, the points where rice grains detached from the plant helped researchers assess domestication. Weeds from those deposits tell a different story about field moisture.",
+      "sourceIds": [
+        "RICE"
+      ]
+    },
+    {
+      "id": "topic-science-how-village-potters-built-a-vessel",
+      "section": "science",
+      "title": "How village potters built a vessel",
+      "description": "Coiling and the potter’s wheel could be part of the same job. Surface marks show where potters attached rims and finished them on the wheel. At Masudpur VII five pottery fragments also preserved textile impressions.",
+      "sourceIds": [
+        "POTTERS"
+      ]
+    },
+    {
+      "id": "topic-science-copper-working-at-kunal",
+      "section": "science",
+      "title": "Copper working at Kunal",
+      "description": "Tiny droplets of copper survived in glassy waste from early metalworking at Kunal in Haryana. Mineral analysis lets archaeologists study a production process even when a finished object is missing.",
+      "sourceIds": [
+        "KUNAL"
+      ]
+    },
+    {
       "id": "topic-trade-a-connected-world",
       "section": "trade",
       "title": "A connected world",
@@ -1963,6 +2080,24 @@
       "sourceIds": [
         "KEN10",
         "WGT"
+      ]
+    },
+    {
+      "id": "topic-trade-pearl-millet-in-the-lower-indus-valley",
+      "section": "trade",
+      "title": "Pearl millet in the lower Indus Valley",
+      "description": "At Bhando Qubo in Sindh, two charred grains place pearl millet in the region by the middle of the third millennium BCE. The crop has West African origins, but the grains cannot tell us how many exchanges brought it to Sindh.",
+      "sourceIds": [
+        "BHANDO"
+      ]
+    },
+    {
+      "id": "topic-trade-how-far-did-cattle-carry-goods",
+      "section": "trade",
+      "title": "How far did cattle carry goods?",
+      "description": "Strontium in animal teeth suggests that few sampled cattle moved between distant geological regions early in life. Goods could still travel far if people transferred loads between local teams or used boats.",
+      "sourceIds": [
+        "ANIMALS"
       ]
     },
     {
@@ -2026,6 +2161,42 @@
         "KEN10",
         "ERN",
         "TABLET"
+      ]
+    },
+    {
+      "id": "topic-culture-dairy-foods-at-kotada-bhadli",
+      "section": "culture",
+      "title": "Dairy foods at Kotada Bhadli",
+      "description": "Pottery from Kotada Bhadli in Gujarat preserved traces of milk fat. The chemical evidence places dairy processing in this settlement, though the particular food and the frequency of its use remain open questions.",
+      "sourceIds": [
+        "DAIRY"
+      ]
+    },
+    {
+      "id": "topic-culture-perforated-pots-and-cooking-residues",
+      "section": "culture",
+      "title": "Perforated pots and cooking residues",
+      "description": "A pot with holes looks like a strainer. Fatty residues on perforated pottery from northwest India point to more than one possible use. A dairy interpretation needs independent evidence from each context.",
+      "sourceIds": [
+        "LIPIDS"
+      ]
+    },
+    {
+      "id": "topic-culture-cooking-fires-beyond-firewood",
+      "section": "culture",
+      "title": "Cooking fires beyond firewood",
+      "description": "Tiny mineral spheres left by animal dung survive in some hearth deposits at Harappa and Kanmer. Other traces include charcoal and microscopic remains of plants. Households could draw on several fuels.",
+      "sourceIds": [
+        "FUELS"
+      ]
+    },
+    {
+      "id": "topic-culture-what-was-in-the-graves-at-rakhigarhi",
+      "section": "culture",
+      "title": "What was in the graves at Rakhigarhi?",
+      "description": "The 2013–16 cemetery study distinguished 41 primary burials, five secondary deposits, six graves interpreted as symbolic and one unused pit. The contents explain why a count of grave features differs from a count of people.",
+      "sourceIds": [
+        "RGR7"
       ]
     },
     {
@@ -2109,6 +2280,24 @@
       ]
     },
     {
+      "id": "topic-decline-changing-crops-at-khirsara",
+      "section": "decline",
+      "title": "Changing crops at Khirsara",
+      "description": "Small-grained millets became much more common among charred crops at Khirsara, Gujarat. The sequence records a change in farming during a dry interval, with continued occupation through the transition.",
+      "sourceIds": [
+        "KHIRSARA"
+      ]
+    },
+    {
+      "id": "topic-decline-a-settlement-map-spans-centuries",
+      "section": "decline",
+      "title": "A settlement map spans centuries",
+      "description": "Around Rakhigarhi, surveyors assigned 17 settlements to the Mature Harappan period and 33 to the Late period. A model of overlapping occupation suggests that the larger total need not mean more villages existed at once.",
+      "sourceIds": [
+        "SYNCH"
+      ]
+    },
+    {
       "id": "topic-excavations-the-archive-is-a-time-machine",
       "section": "excavations",
       "title": "The archive is a time machine",
@@ -2149,6 +2338,15 @@
       "description": "The 2007–08 report correlates the main deposits across index trenches 1–3. Study the main sequence alongside the excavation drawings; the local sublayers and cuts are not represented in the simplified graph.",
       "sourceIds": [
         "FAR08"
+      ]
+    },
+    {
+      "id": "topic-excavations-looking-for-mounds-in-cholistan",
+      "section": "excavations",
+      "title": "Looking for mounds in Cholistan",
+      "description": "Radar and optical satellite images can reveal possible settlement mounds among dunes. A study of the Cholistan Desert flagged 337 clusters. Fieldwork is needed to determine which ones are archaeological and when they were occupied.",
+      "sourceIds": [
+        "CHOLO"
       ]
     },
     {
@@ -3122,12 +3320,21 @@
           "title": "Possible purpose",
           "text": "They are conventionally called toys or models. They reveal familiarity with wheeled vehicles, but their exact users and purpose cannot be established.",
           "status": "Interpretation"
+        },
+        {
+          "title": "Could carts carry goods between cities?",
+          "text": "Animal tooth enamel gives a separate test of travel. Few cattle in a regional study showed evidence of crossing distant geological zones while their teeth formed. Goods may have changed hands or moved by boat along part of a route. The clay models cannot tell us how transport was organised.",
+          "status": "Interpretation"
         }
       ],
       "sources": [
         {
           "title": "Sahni (1921) — archival report and object numbers",
           "url": "https://www.harappa.com/slide/two-terracotta-toy-carts"
+        },
+        {
+          "title": "Petrie et al. (2024) — Animal movement on the hoof and on the cart and its implications for understanding exchange within the Indus Civilisation",
+          "url": "https://www.nature.com/articles/s41598-023-50249-3"
         }
       ],
       "question": "What might small objects reveal about children's lives and everyday transportation?",
@@ -3212,12 +3419,25 @@
           "title": "Evidence limitations",
           "text": "A vessel's shape alone cannot identify its contents. Associated containers, use-wear and chemical residue analysis are needed.",
           "status": "Uncertain"
+        },
+        {
+          "title": "What did residue tests find?",
+          "text": "Of 23 fragments of perforated pots from northwest India, 15 held concentrations of fats comparable to other vessel rims. The study found little support for a mainly dairy use. At Kotada Bhadli in Gujarat, a separate study found dairy fats in a selection of pottery of different shapes. A dairy signal at one settlement cannot identify the use of this particular jar.",
+          "status": "Comparative evidence"
         }
       ],
       "sources": [
         {
           "title": "Kenoyer — archaeological and residue-based interpretations",
           "url": "https://www.harappa.com/slide/perforated-jar"
+        },
+        {
+          "title": "Suryanarayan et al. (2021) — Lipid residues in pottery from the Indus Civilisation in northwest India",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829615/"
+        },
+        {
+          "title": "Chakraborty et al. (2020) — Compound specific isotope analysis of lipid residues provides the earliest direct evidence of dairy product processing in South Asia",
+          "url": "https://www.nature.com/articles/s41598-020-72963-y"
         }
       ],
       "question": "Could chemical traces tell us what ancient people cooked and drank?",

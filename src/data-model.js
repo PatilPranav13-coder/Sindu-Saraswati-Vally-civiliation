@@ -12,9 +12,19 @@ function normalizeArchive(d,e){const valid=validateArchive(d,e);if(valid.errors.
 
 function searchText(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 
-function buildSearchIndex(d,e,titles){const all=[];const add=(title,description,route,action,index,extra='')=>all.push({title,description,route,action,index,text:searchText([title,description,extra].join(' '))});Object.entries(titles).forEach(([id,t])=>add(t,'Section',id,null,null,id==='about'?'Sindhu Saraswati Valley Civilization of Bharat Indus Valley Civilization Harappan Civilization':''));d.sites.forEach((s,i)=>add(s[0],s[1],'sites','site',i,s.join(' ')));d.artifacts.forEach((a,i)=>add(a[0],a[2],'artifacts','artifact',i,a.join(' ')));e.forEach(r=>add(r.name,r.intro,'object-'+r.id,null,null,JSON.stringify(r)));d.refs.forEach(r=>add(r[1],r[2],'research',null,null,r.join(' ')));Object.entries(d.topics).forEach(([id,ts])=>ts.forEach(t=>add(t[0],t[1],id,null,null,t.join(' '))));d.architecture.forEach(a=>add(a[0],a[2],'architecture',null,null,a.join(' ')));d.media.forEach((m,i)=>add(m[0],m[6],'gallery','media',i,m.join(' ')));d.timeline.forEach(t=>add(t[1],t[0],'timeline',null,null,t.join(' ')));d.types.forEach(t=>add(t[0],t[3],'artifacts',null,null,t.join(' ')));d.hypotheses.forEach(h=>add(h[0],h[1],'tools',null,null,h.join(' ')));return all}
+function buildSearchIndex(d,e,titles,ledger){const all=[];const add=(title,description,route,action,index,extra='')=>all.push({title,description,route,action,index,text:searchText([title,description,extra].join(' '))});Object.entries(titles).forEach(([id,t])=>add(t,'Section',id,null,null,id==='about'?'Sindhu Saraswati Valley Civilization of Bharat Indus Valley Civilization Harappan Civilization':''));d.sites.forEach((s,i)=>add(s[0],s[1],'sites','site',i,s.join(' ')));d.artifacts.forEach((a,i)=>add(a[0],a[2],'artifacts','artifact',i,a.join(' ')));e.forEach(r=>add(r.name,r.intro,'object-'+r.id,null,null,JSON.stringify(r)));
+  const studies=new Map((ledger?.studyUpdates||[]).map(s=>[s.sourceId,s]));
+  d.refs.forEach(r=>{
+    const study=studies.get(r[0]);
+    if(study) add(study.title,study.finding,'updates?paper='+study.sourceId,null,null,
+      [r.join(' '),study.method,study.limits].join(' '));
+    else add(r[1],r[2],'research',null,null,r.join(' '));
+  });
+  Object.entries(d.topics).forEach(([id,ts])=>ts.forEach(t=>add(t[0],t[1],id,null,null,t.join(' '))));d.architecture.forEach(a=>add(a[0],a[2],'architecture',null,null,a.join(' ')));d.media.forEach((m,i)=>add(m[0],m[6],'gallery','media',i,m.join(' ')));d.timeline.forEach(t=>add(t[1],t[0],'timeline',null,null,t.join(' ')));d.types.forEach(t=>add(t[0],t[3],'artifacts',null,null,t.join(' ')));d.hypotheses.forEach(h=>add(h[0],h[1],'tools',null,null,h.join(' ')));return all}
 
 function findMatches(index,query){const q=searchText(query);if(!q)return [];const words=q.split(' ');return index.filter(r=>words.every(w=>r.text.includes(w))).sort((a,b)=>Number(searchText(b.title).includes(q))-Number(searchText(a.title).includes(q)))}
 
-function resolveRoute(hash,titles,records){const id=String(hash||'').replace(/^#/,'')||'home';const objectRecord=id.startsWith('object-')?records.find(r=>'object-'+r.id===id):null;return {id:Object.prototype.hasOwnProperty.call(titles,id)||id==='search'||objectRecord?id:'home',objectRecord:objectRecord||null}}
+function resolveRoute(hash,titles,records){const path=String(hash||'').replace(/^#/,'')||'home';
+  const id=path.startsWith('updates?')?'updates':path;
+  const objectRecord=id.startsWith('object-')?records.find(r=>'object-'+r.id===id):null;return {id:Object.prototype.hasOwnProperty.call(titles,id)||id==='search'||objectRecord?id:'home',objectRecord:objectRecord||null}}
 if(typeof module!=='undefined')module.exports={safeHttps,slug,sourceIds,validateArchive,normalizeArchive,searchText,buildSearchIndex,findMatches,resolveRoute};
