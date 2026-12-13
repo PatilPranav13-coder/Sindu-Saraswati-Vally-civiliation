@@ -14,6 +14,21 @@ test('research retrieval returns cited archive evidence and handles an empty or 
   assert.deepEqual(rankResearch(index,'Quaternion manifolds'),[]);
 });
 
+for(const question of [
+  'Do excavations establish that Great Bath Chamber 15 was a changing room?',
+  'What evidence did excavators record about the partition and converted water chute in Chamber 15?'
+]) {
+  test('Chamber 15 retrieves the qualified excavation evidence first: '+question,()=>{
+    const [result]=rankResearch(index,question);
+    assert.equal(result?.id,'claim:bath-chamber-15');
+    assert.equal(result.route,'object-great-bath');
+    assert.match(result.text,/partition.*chute/i);
+    assert.match(result.limit,/no excavated fixture establishes changing/i);
+    assert.match(result.locator,/138–139/);
+    assert.equal(result.sources[0].url,'https://archive.org/details/in.ernet.dli.2015.722');
+  });
+}
+
 test('semantic relevance can retrieve a passage without keyword overlap',()=>{
   const [a,b]=passages;
   const small=researchIndex([a,b]);

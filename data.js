@@ -183,6 +183,13 @@ window.IVC={
       "2012"
     ],
     [
+      "SINGH17",
+      "Singh et al. — Himalayan river morphodynamics and Indus settlements",
+      "Environment",
+      "https://doi.org/10.1038/s41467-017-01643-9",
+      "2017"
+    ],
+    [
       "PET",
       "Petrie et al. — Feeding ancient cities in South Asia",
       "Environment",
