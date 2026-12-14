@@ -66,7 +66,7 @@ function bindDirectory() {
 function home() {
   const exhibits=[
     ['sites','arch','Ancient cities','Walk the streets of Harappa, Mohenjo-daro and Dholavira.'],
-    ['encyclopedia','pot','Objects & seals','Follow a bead, a seal or a stone weight back to its findspot.'],
+    ['artifacts','pot','Artifacts & seals','See photographs of painted pots, wheeled toys and carved figures.'],
     ['house-interiors','cube','Inside the houses','Compare excavated floor plans and step into each room in 3D.'],
     ['culture','sun','Daily life','Read the traces of cooking, craft and play left in household objects.']
   ];

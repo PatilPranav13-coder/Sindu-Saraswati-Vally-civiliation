@@ -7,7 +7,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from intelligence import DraftFailure, validate_draft
+from intelligence import DraftFailure, validate_draft, public_passages
 from server import ResearchServer
 
 
@@ -56,6 +56,15 @@ class IntelligenceTests(unittest.TestCase):
             self.assertEqual(question,payload['question'])
             self.assertIn('southwest corner',passages[0]['text'])
             self.assertEqual(passages[0]['kind'],'Evidence')
+
+    def test_find_passages_use_canonical_catalogue(self):
+        root=Path(__file__).resolve().parents[1]
+        passages=public_passages(root)
+        for r in json.loads((root/'data'/'archive.json').read_text())['artifacts']:
+            passage=passages['artifact:'+r['id']]
+            self.assertEqual(passage['title'],r['title'])
+            self.assertIn(r['observation'],passage['text'])
+            self.assertIn(r['findspot'],passage['text'])
 
     def test_model_citations_are_validated(self):
         self.assertEqual(validate_draft('{"paragraphs":[]}',1),[])

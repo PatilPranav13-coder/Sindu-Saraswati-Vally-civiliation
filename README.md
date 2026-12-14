@@ -71,3 +71,9 @@ Open the server URL, sign in through the Research workspace, and select **Draft 
 Open the home page for the illustrated introduction, or use **Explore → Field guides** for two guided investigations of water engineering and objects in use. The 3D museum includes 17 teaching models. Try `#museum3d?model=drain` to expose a covered channel, `#museum3d?model=bath` to compare the paved court with its buried foundations, or `#museum3d?model=perforated` to inspect a pierced vessel. The model selector and sliders work with a keyboard. Reduced motion disables automatic rotation and skips the moving cover sequence.
 
 The [model notes](docs/methodology.md#learning-from-a-model) describe which details are illustrative. The [asset register](docs/assets.md) credits the photographs and fonts and identifies generated artwork.
+
+## Photographed artifacts
+
+Choose **Explore → Artifact archive** or open `#artifacts`. Search by object, material, place or accession number. Try `57.99.7`, `toy` or `Priest-King`. Each catalogue page links to its evidence. The [photograph register](docs/finds.md) explains what is included and credits the images.
+
+When adding a find, keep its twelve catalogue fields in `data.js` and supply an `artifactNotes` entry keyed by the Met object ID or the unique object name. Include a description of visible details, the source, and any verified image with its author and licence. Run `npm run export:data` and `npm test` after changing the catalogue.

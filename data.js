@@ -1371,6 +1371,664 @@ window.IVC={
       "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
       null,
       null
+    ],
+    [
+      "Arches and a sloping band",
+      "Pottery",
+      "Ceramic",
+      "Damb Sadaat, Indus region",
+      "Early to mid-3rd millennium BCE",
+      "Acquired in 1957. Excavation year unreported.",
+      "9.5 × 6.4 cm",
+      "A fragment of a ceramic vessel. Its original contents are unknown.",
+      "The Met • 57.99.5",
+      "https://www.metmuseum.org/art/collection/search/324707",
+      324707,
+      null
+    ],
+    [
+      "Fine stripes on red clay",
+      "Pottery",
+      "Ceramic",
+      "Damb Sadaat, Indus region",
+      "Early to mid-3rd millennium BCE",
+      "Acquired in 1957. Excavation year unreported.",
+      "4.5 × 4.5 cm",
+      "A fragment of a ceramic vessel. Its original contents are unknown.",
+      "The Met • 57.99.6",
+      "https://www.metmuseum.org/art/collection/search/324708",
+      324708,
+      null
+    ],
+    [
+      "Curves above horizontal bands",
+      "Pottery",
+      "Ceramic",
+      "Damb Sadaat, Indus region",
+      "Early to mid-3rd millennium BCE",
+      "Acquired in 1957. Excavation year unreported.",
+      "6.4 × 4.5 cm",
+      "A fragment of a ceramic vessel. Its original contents are unknown.",
+      "The Met • 57.99.7",
+      "https://www.metmuseum.org/art/collection/search/324709",
+      324709,
+      null
+    ],
+    [
+      "Curved band with hatching",
+      "Pottery",
+      "Ceramic",
+      "Damb Sadaat, Indus region",
+      "Early to mid-3rd millennium BCE",
+      "Acquired in 1957. Excavation year unreported.",
+      "8.61 × 5.69 cm",
+      "A fragment of a ceramic vessel. Its original contents are unknown.",
+      "The Met • 57.99.10",
+      "https://www.metmuseum.org/art/collection/search/324712",
+      324712,
+      null
+    ],
+    [
+      "Striped triangular panel",
+      "Pottery",
+      "Ceramic",
+      "Damb Sadaat, Indus region",
+      "Early to mid-3rd millennium BCE",
+      "Acquired in 1957. Excavation year unreported.",
+      "6.4 × 4.8 cm",
+      "A fragment of a ceramic vessel. Its original contents are unknown.",
+      "The Met • 57.99.13",
+      "https://www.metmuseum.org/art/collection/search/324715",
+      324715,
+      null
+    ],
+    [
+      "Hatched chevron",
+      "Pottery",
+      "Ceramic",
+      "Damb Sadaat, Indus region",
+      "Early to mid-3rd millennium BCE",
+      "Acquired in 1957. Excavation year unreported.",
+      "8.89 × 6.4 cm",
+      "A fragment of a ceramic vessel. Its original contents are unknown.",
+      "The Met • 57.99.15",
+      "https://www.metmuseum.org/art/collection/search/324717",
+      324717,
+      null
+    ],
+    [
+      "Painted storage jar",
+      "Pottery",
+      "Ceramic",
+      "Chanhudaro",
+      "c. 2700–2000 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A deep, broad jar with a narrower opening. Vessels of this form can hold provisions, though the contents of this one are unknown.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Storage_Jar_from_the_Mature_Harappan_Period.jpg",
+      null,
+      null
+    ],
+    [
+      "Animals on wheels",
+      "Toys & games",
+      "Material unconfirmed",
+      "Ropar (Rupnagar), Punjab",
+      "Late Harappan",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "Two miniature animal vehicles with pairs of disc wheels. The moving parts help explain why these objects are often called toys.",
+      "Collection unconfirmed",
+      "https://commons.wikimedia.org/wiki/File:Animal_Figurines_with_wheels,_Late_Harappan_Period,_Ropar,_Punjab.jpg",
+      null,
+      null
+    ],
+    [
+      "Two bulls at different scales",
+      "Sculpture",
+      "Material unconfirmed",
+      "Mohenjo-daro",
+      "c. 2500–2000 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A pair of bull figures shows how sculptors represented cattle in the round.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Bull_figurines,_Mohenjodaro,_Indus_Valley_Civilisation,_circa_2500-2000_BCE,_National_Museum,_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Cubical die",
+      "Toys & games",
+      "Terracotta",
+      "Mohenjo-daro",
+      "c. 2600–1900 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A small fired-clay cube with groups of recessed dots on its faces. The pattern is consistent with a die for play.",
+      "Ashmolean Museum, Oxford",
+      "https://collections.ashmolean.org/object/356338",
+      null,
+      null
+    ],
+    [
+      "Toy monkeys",
+      "Toys & games",
+      "Terracotta",
+      "Site unrecorded in the source",
+      "c. 2500–2000 BCE",
+      "Excavation context unreported.",
+      "Not reported",
+      "Two clay monkeys shown in different poses. The museum photograph calls them toys. Their exact use is unknown.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Terracotta_Toy_Monkeys,_circa_2500-2000_BCE,_Indus_Valley_Civilisation,_National_Museum,_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Red stone torso",
+      "Sculpture",
+      "Red stone",
+      "Harappa",
+      "Bronze Age attribution, dating debated",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A small male torso survives without head, arms or lower legs. Its smooth, rounded surfaces contrast with the sharply cut recesses at the joints.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Harappa_red_jasper_male_torso.jpg",
+      null,
+      null
+    ],
+    [
+      "Elephant seal and impression",
+      "Seals",
+      "Steatite",
+      "Mohenjo-daro",
+      "Harappan, finer date unconfirmed",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "An elephant and a short line of signs share the face of this stamp seal. A modern impression is displayed beside the original.",
+      "Musée Guimet, Paris • MA 4919",
+      "https://commons.wikimedia.org/wiki/File:Sceau_Indus_%C3%A9l%C3%A9phant_Guimet.jpg",
+      null,
+      null
+    ],
+    [
+      "Carnelian and clay beads",
+      "Adornment",
+      "Carnelian and terracotta",
+      "Mohenjo-daro",
+      "2500–2000 BCE",
+      "The British Museum records Mohenjo-daro for both catalogued examples. Their arrangement in the case is modern.",
+      "Individual catalogue lengths of 1.8 inches (.345) and 2.8 inches (.305)",
+      "The display brings two red stone beads together with four tubular clay beads. Both materials could be made into long, narrow ornaments.",
+      "British Museum, London • 1939,0619.345–346 and .305–308",
+      "https://www.britishmuseum.org/collection/object/A_1939-0619-345",
+      null,
+      null
+    ],
+    [
+      "Spinning tops",
+      "Toys & games",
+      "Material unconfirmed",
+      "Ropar (Rupnagar), Punjab",
+      "Late Harappan",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "Small objects with a flared body and a short central knob are identified as spinning toys in the photograph caption.",
+      "ASI Museum, Ropar",
+      "https://commons.wikimedia.org/wiki/File:Spinning_toys,_Late_Harappan_Period,_Ropar,_Punjab.jpg",
+      null,
+      null
+    ],
+    [
+      "Wide-rimmed pitcher",
+      "Pottery",
+      "Ceramic",
+      "Ropar (Rupnagar), Punjab",
+      "c. 2000–1400 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A short neck connects a broad rim to the rounded body of this painted vessel. Its original contents are unknown.",
+      "ASI Museum, Ropar",
+      "https://commons.wikimedia.org/wiki/File:Painted_pitcher,_circa_2000-1400_BCE,_Harappan_Period,_Ropar,_Punjab.jpg",
+      null,
+      null
+    ],
+    [
+      "Twisting stone torso",
+      "Sculpture",
+      "Limestone, as captioned",
+      "Harappa",
+      "c. 2400–1900 BCE in the photograph caption",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "9.9 cm high",
+      "A small male figure often described as a dancer. The body turns to one side, but the head and limbs that would establish the gesture are missing.",
+      "National Museum, New Delhi • Harappa 13",
+      "https://commons.wikimedia.org/wiki/File:Harappa_13_grey_stone_male_dancer_statuette.jpg",
+      null,
+      null
+    ],
+    [
+      "Ram-headed bird on wheels",
+      "Toys & games",
+      "Terracotta",
+      "Pakistan, precise site unreported",
+      "c. 2600–1900 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A miniature combines a bird-like body, a head identified as a ram and two disc wheels.",
+      "Musée Guimet, Paris • MA 5476",
+      "https://commons.wikimedia.org/wiki/File:Oiseau_a_tete_de_belier_monte_sur_roues_Indus_Guimet.jpg",
+      null,
+      null
+    ],
+    [
+      "Dish on a stand",
+      "Pottery",
+      "Ceramic",
+      "Harappa",
+      "c. 2500–1500 BCE in the photograph caption",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A shallow open dish sits above a hollow-looking pedestal with a wide foot. Such vessels raise their contents above the surface on which they stand.",
+      "Islamabad Museum",
+      "https://commons.wikimedia.org/wiki/File:Dish_on_a_Stand,_Harappa,_2500-1500_BCE,_Indus_Valley_Civilisation,_Islamabad_Museum.jpg",
+      null,
+      null
+    ],
+    [
+      "Dog with a collar",
+      "Sculpture",
+      "Terracotta",
+      "Harappa",
+      "Harappan, finer date unconfirmed",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A small clay dog has a projecting muzzle, short legs and bands around its neck.",
+      "Musée Guimet, Paris • AO 21133, on deposit from New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Figurine_chien_Harappa_Guimet.jpg",
+      null,
+      null
+    ],
+    [
+      "Faience bangle",
+      "Adornment",
+      "Faience",
+      "Ropar (Rupnagar), Punjab",
+      "c. 2000–1400 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A pale blue-green ornament from Ropar mound. Faience is a silica-rich material with a glassy surface.",
+      "ASI Museum, Ropar",
+      "https://commons.wikimedia.org/wiki/File:Faience_Bangle_(Typical_Harappa_Bangle_Style)_circa_2000-1400_BCE,_Ropar_Mound,_housed_in_the_ASI_Museum,_Ropar,_Punjab.jpg",
+      null,
+      null
+    ],
+    [
+      "Triangular clay cakes",
+      "Tools & weights",
+      "Terracotta",
+      "Mohenjo-daro / Harappa",
+      "c. 2600–1900 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "These solid pieces of fired clay are called cakes because of their shape. The caption reports parallels in hearths and kilns.",
+      "British Museum, London",
+      "https://commons.wikimedia.org/wiki/File:Harappan_terracotta_triangular_cakes_-_BM.jpg",
+      null,
+      null
+    ],
+    [
+      "Miniature cart and animals",
+      "Toys & games",
+      "Painted terracotta",
+      "Harappa",
+      "c. 2500 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "Hand-modelled miniatures include a wheeled vehicle and several animals. The Brooklyn display allows for use in play or as offerings.",
+      "Brooklyn Museum • 37.38, 37.93–94, 37.97, 37.64",
+      "https://commons.wikimedia.org/wiki/File:Harappan_small_figures.jpg",
+      null,
+      null
+    ],
+    [
+      "Quetta zigzag jar",
+      "Pottery",
+      "Ceramic",
+      "Quetta, Balochistan",
+      "c. 2500–1900 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A painted jar has a broad mouth and a rounded lower body. The photograph identifies it with the Quetta region.",
+      "Royal Ontario Museum, Toronto",
+      "https://commons.wikimedia.org/wiki/File:Jar,_Indus_Valley_Tradition,_Harappan_Phase,_Quetta,_Southern_Baluchistan,_Pakistan,_c._2500-1900_BC_-_Royal_Ontario_Museum_-_DSC09717.JPG",
+      null,
+      null
+    ],
+    [
+      "Three chert weights",
+      "Tools & weights",
+      "Chert",
+      "Mohenjo-daro",
+      "c. 2600–1900 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "Three stone blocks decrease in size from left to right. Weights of this kind could be placed on a balance to compare quantities.",
+      "Ashmolean Museum, Oxford",
+      "https://collections.ashmolean.org/object/354846",
+      null,
+      null
+    ],
+    [
+      "Carved ivory long die",
+      "Toys & games",
+      "Ivory",
+      "Mohenjo-daro",
+      "2500–2000 BCE",
+      "The British Museum records Mohenjo-daro and an exchange with the Archaeological Survey of India. The registration year is 1939.",
+      "4 cm long",
+      "The British Museum classifies this fragment of carved ivory as a long die. Other uses for marked rods have also been proposed.",
+      "British Museum, London • 1939,0619.336",
+      "https://www.britishmuseum.org/collection/object/A_1939-0619-336",
+      null,
+      null
+    ],
+    [
+      "Shell bracelets and cut pieces",
+      "Adornment",
+      "Shell",
+      "Site unrecorded in the source",
+      "Harappan, finer date unconfirmed",
+      "Excavation context unreported.",
+      "Not reported",
+      "A group of broad rings, cut shell and small shaped ornaments brings finished objects and raw material into the same case.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Harappan_(Indus_Valley)_Shell_Bracelets_and_Shell_Artifacts.jpg",
+      null,
+      null
+    ],
+    [
+      "Painted round pot",
+      "Pottery",
+      "Ceramic",
+      "Site unrecorded in the source",
+      "c. 2700–2000 BCE",
+      "Excavation context unreported.",
+      "Not reported",
+      "A short upright neck opens above a swelling body. The darkest painted zone follows the vessel’s widest curve.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Mature_Harappan_painted_pot_(2700-2000_BCE),_National_Museum,_New_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Figures with fan-shaped headdresses",
+      "Sculpture",
+      "Terracotta",
+      "Mohenjo-daro",
+      "c. 2600–1900 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "Three fragments of hand-modelled figures preserve parts of their elaborate headdresses. Separate pieces of clay were applied to make ornaments.",
+      "British Museum, London",
+      "https://commons.wikimedia.org/wiki/File:Female_terracotta_figurines_-_Mohenjo-daro_-_BM.jpg",
+      null,
+      null
+    ],
+    [
+      "One-horned animal seal",
+      "Seals",
+      "Material unconfirmed",
+      "Mohenjo-daro",
+      "c. 2500–2000 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A single long horn projects above the animal’s muzzle. Archaeologists use “unicorn” as a convenient name for this recurring image.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:%22Unicorn%22_Seal_from_Mohenjodaro,_circa_2500-2000_BCE,_National_Museum,_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Cylindrical beads",
+      "Adornment",
+      "Material unconfirmed",
+      "Ropar (Rupnagar), Punjab",
+      "Late Harappan",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "The display groups long, narrow beads alongside much smaller pieces of contrasting colours.",
+      "ASI Museum, Ropar",
+      "https://commons.wikimedia.org/wiki/File:Cylindrical_Beads_from_Ropar,_Punjab,_Late_Harappan_Period,_ASI_Museum,_Ropar.jpg",
+      null,
+      null
+    ],
+    [
+      "Perforated model cart body",
+      "Toys & games",
+      "Material unconfirmed",
+      "Chandigarh",
+      "Date unconfirmed in the photograph record",
+      "Chandigarh town planning excavation, 1954, according to the photograph caption.",
+      "Not reported",
+      "The photograph identifies this flat piece as part of a toy cart recovered during town planning work. Its attribution to a particular archaeological period needs confirmation.",
+      "Le Corbusier Centre, Chandigarh",
+      "https://commons.wikimedia.org/wiki/File:Piece_of_a_toy_cart_retreived_from_Chandigarh_Town_Planning_Excavation_1954,_Le_Corbusier_Centre_Sector_19_Chandigarh.jpg",
+      null,
+      null
+    ],
+    [
+      "Reassembled urn",
+      "Pottery",
+      "Ceramic",
+      "Chandigarh",
+      "c. 2300–2100 BCE",
+      "Chandigarh town planning excavations in the 1950s, according to the photograph caption.",
+      "Not reported",
+      "Fragments joined together preserve the shoulder and tapering lower body of an urn. The term describes a shape and does not establish a burial use.",
+      "Panjab University, Chandigarh",
+      "https://commons.wikimedia.org/wiki/File:Urn_retrieved_from_Chandigarh_Townplanning_excavations_in_the_1950s,_Mature_Harappan_Period_(2300-2100_BCE),_Indus_Valley_Civilisation,_Panjab_University.jpg",
+      null,
+      null
+    ],
+    [
+      "Miniature elephant on a base",
+      "Toys & games",
+      "Material unconfirmed",
+      "Site unrecorded in the source",
+      "Harappan, finer date unconfirmed",
+      "Excavation context unreported.",
+      "Not reported",
+      "A miniature elephant stands on a rectangular platform with openings below it.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Miniature_Elephant_Figurine,_Indus_Valley_Civilisation,_National_Museum,_New_Delhi,.jpg",
+      null,
+      null
+    ],
+    [
+      "Horned clay mask",
+      "Sculpture",
+      "Terracotta",
+      "Site unrecorded in the source",
+      "3rd–2nd millennium BCE in the photograph caption",
+      "Excavation context unreported.",
+      "Not reported",
+      "A small modelled face has two projections above the brow. The older title interprets the figure as a deity.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Harappan_Earthenware_Mask_of_Horned_and_Bearded_God_in_National_Museum,_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Flared pedestal dish",
+      "Pottery",
+      "Ceramic",
+      "Mahorana, Punjab",
+      "c. 2300–2100 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A broad open dish rests on a short stem that flares at the foot. The rim survives in several joined pieces.",
+      "Panjab University, Chandigarh",
+      "https://commons.wikimedia.org/wiki/File:Dish_with_a_stand,_Mature_Harappan_Period_2300-2100_BCE,_Mahorana,_Indus_Valley_Civilisation,_Panjab_University_Chandigarh.jpg",
+      null,
+      null
+    ],
+    [
+      "Mahorana painted sherd",
+      "Pottery",
+      "Ceramic",
+      "Mahorana, Punjab",
+      "c. 2300–2100 BCE",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A small section of a decorated vessel wall survives from Mahorana.",
+      "Collection unconfirmed",
+      "https://commons.wikimedia.org/wiki/File:A_fragment_of_painted_pottery_sherd,_with_geometric_designs,_circa_2300-2100_BCE,_Mahorana,_Punjab.jpg",
+      null,
+      null
+    ],
+    [
+      "Spotted animal figurine",
+      "Sculpture",
+      "Terracotta",
+      "Harappa",
+      "Harappan, finer date unconfirmed",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "A squat clay animal is sometimes identified as a rhinoceros. Damage around the head makes a precise identification difficult.",
+      "Musée Guimet, Paris • AO 21136, on deposit from New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Figurine_animal_Harappa_Guimet.jpg",
+      null,
+      null
+    ],
+    [
+      "Ovoid vase and carnelian beads",
+      "Pottery",
+      "Ceramic and carnelian",
+      "Site unrecorded in the source",
+      "3rd–2nd millennium BCE in the photograph caption",
+      "Excavation context unreported.",
+      "Not reported",
+      "A burnished, egg-shaped vessel is displayed with long strands of round red beads.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Harappan_Burnished_and_Painted_Clay_Ovoid_Vase_with_Round_Carnelian_Beads_in_National_Museum,_Delhi_(3rd_Millennium-2nd_Millennium_BC).jpg",
+      null,
+      null
+    ],
+    [
+      "Three seated figures",
+      "Sculpture",
+      "Terracotta",
+      "Site unrecorded in the source",
+      "Harappan, finer date unconfirmed",
+      "Excavation context unreported.",
+      "Not reported",
+      "Three clay figures bring their hands or arms close to their bodies. The gesture has sometimes been interpreted as prayer.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Harappan_Earthenware_Figurines_of_Seated_and_Praying_People_in_National_Museum,_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Standing male figurine",
+      "Sculpture",
+      "Terracotta",
+      "Site unrecorded in the source",
+      "Mature Harappan",
+      "Excavation context unreported.",
+      "Not reported",
+      "A slender clay figure has a high, tapering headdress. Both arms end near the shoulders.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Terracotta_Male_Figurine,_Indus_Valley_Civilisation,_Mature_Harappan_Phase,_National_Museum,_New_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Tall painted dish stand",
+      "Pottery",
+      "Ceramic",
+      "Site unrecorded in the source",
+      "Mature Harappan",
+      "Excavation context unreported.",
+      "Not reported",
+      "A shallow painted dish rises above a tall stem and a spreading circular foot.",
+      "National Museum, New Delhi",
+      "https://commons.wikimedia.org/wiki/File:Dish_with_a_stand,_painted,_Mature_Harappan_Phase,_National_Museum,_New_Delhi.jpg",
+      null,
+      null
+    ],
+    [
+      "Round pot with leaf motifs",
+      "Pottery",
+      "Ceramic",
+      "Site unrecorded in the source",
+      "c. 2500–1700 BCE",
+      "Excavation context unreported.",
+      "12 cm high, 19.5 cm across, opening 10.05 cm",
+      "A decorated Indus Valley vessel in the Auckland collection. The museum image record gives the region of production but no excavation site.",
+      "Auckland Museum • 2004.29.1",
+      "https://www.aucklandmuseum.com/collection/object/am_humanhistory-object-602241",
+      null,
+      null
+    ],
+    [
+      "Bowl with scalloped bands",
+      "Pottery",
+      "Ceramic",
+      "Site unrecorded in the source",
+      "c. 2600–1500 BCE",
+      "Excavation context unreported.",
+      "Not reported",
+      "A decorated Indus Valley vessel in the Auckland collection. The museum image record gives the region of production but no excavation site.",
+      "Auckland Museum • 2004.29.12",
+      "https://www.aucklandmuseum.com/collection/object/am_humanhistory-object-602257",
+      null,
+      null
+    ],
+    [
+      "Small pot with striped panels",
+      "Pottery",
+      "Ceramic",
+      "Site unrecorded in the source",
+      "c. 2600–1500 BCE",
+      "Excavation context unreported.",
+      "Not reported",
+      "A decorated Indus Valley vessel in the Auckland collection. The museum image record gives the region of production but no excavation site.",
+      "Auckland Museum • 2004.29.9",
+      "https://www.aucklandmuseum.com/collection/object/am_humanhistory-object-602254",
+      null,
+      null
+    ],
+    [
+      "Indus-type weight from Susa",
+      "Tools & weights",
+      "Material unconfirmed",
+      "Susa, Iran",
+      "Date unconfirmed in the photograph record",
+      "The photograph caption identifies the site. A specific trench or room is unconfirmed.",
+      "Not reported",
+      "The caption identifies this small block as an Indus weight excavated at Susa, far to the west of the Indus cities.",
+      "Musée du Louvre, Paris • Sb 17774",
+      "https://commons.wikimedia.org/wiki/File:Indus_Valley_Civilization_weight_excavated_in_Susa._Louvre_Museum_Sb_17774.jpg",
+      null,
+      null
+    ],
+    [
+      "Elephant from Dabar Kot",
+      "Regional comparison",
+      "Terracotta",
+      "Dabar Kot, Balochistan",
+      "c. 3000–2001 BCE, Zhob culture",
+      "The British Museum records the mound at Dabar Kot in Loralai district as the findspot.",
+      "5 inches long (12.7 cm)",
+      "The British Museum attributes this hand-modelled elephant to the Zhob culture of Balochistan. It is included for comparison with animals from Indus sites.",
+      "British Museum, London • 1939,1115.1",
+      "https://www.britishmuseum.org/collection/object/A_1939-1115-1",
+      null,
+      null
     ]
   ],
   "types": [
@@ -1878,5 +2536,828 @@ window.IVC={
       "Use directly dated crops at the same site across Mature and Late phases.",
       "PET,LAND"
     ]
-  ]
+  ],
+  "artifactNotes": {
+    "Dancing Girl": {
+      "title": "Dancing Girl",
+      "observation": "One hand rests on the hip. A stack of bangles covers much of the other arm. These details survive even though the whole figure is only about as tall as a hand.",
+      "story": "dancing-girl"
+    },
+    "Early Harappan yellow limestone weight (Mound AB)": {
+      "title": "The 1.7 gram weight",
+      "observation": "The block is smaller than a centimetre across. Its find layer at Harappa was associated with dated hearths. That association gives the object an archaeological date without dating the stone itself."
+    },
+    "Early Harappan white quartzite weight (Mound E)": {
+      "title": "The worn quartzite weight",
+      "observation": "At 102.95 g this piece is a poor fit for its proposed weight class. Wear may reflect later pounding or grinding. Its current mass could differ from the mass it had when first shaped."
+    },
+    "324064": {
+      "title": "Broken unicorn seal",
+      "observation": "Follow the diagonal break. It interrupts the row of signs, but part of the animal and the object in front of its head survive. The missing area limits any reconstruction of the full design.",
+      "photo": {
+        "path": "assets/finds/met-324064.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324064"
+      }
+    },
+    "324065": {
+      "title": "Bar-shaped seal",
+      "observation": "Several tall signs fit side by side in a low rectangle. Compare this narrow field with the square animal seals. Here the signs occupy almost all of the available space.",
+      "photo": {
+        "path": "assets/finds/met-324065.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324065"
+      }
+    },
+    "38287": {
+      "title": "Ox seal",
+      "observation": "A short line of signs sits above an animal on a face only about two centimetres across. The compact design concentrates attention on the outline of the horns.",
+      "photo": {
+        "path": "assets/finds/met-38287.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/38287"
+      }
+    },
+    "324713": {
+      "title": "Triangles in a dark band",
+      "observation": "Small light triangles stand out within a broad dark area. Along the lower edge finer stripes run across the sherd, marking the boundary of the design.",
+      "photo": {
+        "path": "assets/finds/met-324713.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324713"
+      }
+    },
+    "324711": {
+      "title": "A panel of zigzags",
+      "observation": "A straight border separates a darker panel from a pair of fine zigzags. A trace of another border survives at the opposite edge. The design appears to have been divided into panels.",
+      "photo": {
+        "path": "assets/finds/met-324711.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324711"
+      }
+    },
+    "324721": {
+      "title": "A block-like pattern",
+      "observation": "Light triangular spaces interrupt a heavy dark design. Only a narrow vertical strip remains. Turning the pattern into a complete picture would require more of the vessel.",
+      "photo": {
+        "path": "assets/finds/met-324721.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324721"
+      }
+    },
+    "324706": {
+      "title": "Plain, pale sherd",
+      "observation": "The light surface has little visible decoration. Its curvature and the shape of the broken edges still offer clues to the thickness and profile of the original pot.",
+      "photo": {
+        "path": "assets/finds/met-324706.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324706"
+      }
+    },
+    "324062": {
+      "title": "Unicorn seal and impression",
+      "observation": "Compare the animal on the small square with the larger clay impression beside it. The horn points the other way. Pressing a carved seal into soft clay reverses the design. The impression shown here is modern.",
+      "photo": {
+        "path": "assets/finds/met-324062.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324062"
+      }
+    },
+    "324063": {
+      "title": "Buffalo stamp seal",
+      "observation": "A pair of long horns sweeps up from the head. In front of the muzzle stands a small object sometimes described as an incense burner. The carving preserves its shape without telling us what it held.",
+      "photo": {
+        "path": "assets/finds/met-324063.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324063"
+      }
+    },
+    "326374": {
+      "title": "Reclining wild sheep",
+      "observation": "The line of the back runs almost horizontally from the raised neck to the rump. The sculptor folded the legs under the body, leaving a broad base. Compare its 28 cm length with the smaller marble sheep.",
+      "photo": {
+        "path": "assets/finds/met-326374.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/326374"
+      }
+    },
+    "327546": {
+      "title": "Small marble mouflon",
+      "observation": "Follow the curl of the horn beside the cheek. The head rises from a compact, resting body. The museum identifies the animal as a mouflon, a wild sheep.",
+      "photo": {
+        "path": "assets/finds/met-327546.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/327546"
+      }
+    },
+    "327234": {
+      "title": "Bull carved in serpentine",
+      "observation": "Deep folds descend from the neck and the head turns away from the line of the back. These carved details give a sense of movement to a figure just over eleven centimetres high.",
+      "photo": {
+        "path": "assets/finds/met-327234.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/327234"
+      }
+    },
+    "324703": {
+      "title": "Banded alabaster cup",
+      "observation": "Look at the alternating dark and light bands across the curved wall. The museum identifies the material as alabaster. Compare this stone surface with the painted stripes on the ceramic bowl from the same region.",
+      "photo": {
+        "path": "assets/finds/met-324703.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324703"
+      }
+    },
+    "324704": {
+      "title": "Bowl with a zigzag frieze",
+      "observation": "Parallel lines turn together around the fullest part of the bowl. Finer horizontal bands frame them above and below. The surviving profile shows where these patterns sat on a complete vessel.",
+      "photo": {
+        "path": "assets/finds/met-324704.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324704"
+      }
+    },
+    "324710": {
+      "title": "Dark stepped bands",
+      "observation": "Two dark, stair-like lines flank a diagonal strip in the museum image. The photograph is monochrome, so it records the contrast much better than the original colours.",
+      "photo": {
+        "path": "assets/finds/met-324710.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324710"
+      }
+    },
+    "324722": {
+      "title": "Painted fragment with angular lines",
+      "observation": "The monochrome image shows dark angles alternating with pale areas. The museum records both ceramic and paint. The original colours are difficult to judge from this view.",
+      "photo": {
+        "path": "assets/finds/met-324722.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324722"
+      }
+    },
+    "324718": {
+      "title": "Nested angles",
+      "observation": "Several close lines change direction together at a sharp corner. This technique gives the impression of a wide band while leaving narrow strips of clay visible between the strokes.",
+      "photo": {
+        "path": "assets/finds/met-324718.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324718"
+      }
+    },
+    "324719": {
+      "title": "A wave between borders",
+      "observation": "A fine wavy line tracks above three smoother curves. At over 13 cm across, this piece preserves a long stretch of the border and shows small changes in the spacing of each wave.",
+      "photo": {
+        "path": "assets/finds/met-324719.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324719"
+      }
+    },
+    "324716": {
+      "title": "Stepped chevrons",
+      "observation": "A row of broad angles sits below several narrow horizontal lines. Notice how strips of exposed clay separate one painted angle from the next.",
+      "photo": {
+        "path": "assets/finds/met-324716.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324716"
+      }
+    },
+    "324714": {
+      "title": "Dotted band between stripes",
+      "observation": "Several parallel lines frame a narrow row of dark marks. Compare the scale of these marks with the heavier pattern on 57.99.14.",
+      "photo": {
+        "path": "assets/finds/met-324714.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324714"
+      }
+    },
+    "324720": {
+      "title": "Hatching beside a stepped line",
+      "observation": "The narrow striped panel on the right meets a broad stepped outline. Compare the spacing of these strokes with the denser hatching on 57.99.15.",
+      "photo": {
+        "path": "assets/finds/met-324720.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324720"
+      }
+    },
+    "324705": {
+      "title": "Scallops above fine lines",
+      "observation": "A row of small arches runs just below the upper edge. Beneath them, closely spaced lines follow the wall of the vessel. A single fragment preserves two different rhythms of brushwork.",
+      "photo": {
+        "path": "assets/finds/met-324705.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324705"
+      }
+    },
+    "324707": {
+      "title": "Arches and a sloping band",
+      "observation": "An arcaded border meets a broad slanting stripe. Compare the small linked arches with those on 57.99.3. A shared motif alone cannot establish that two sherds came from one vessel.",
+      "photo": {
+        "path": "assets/finds/met-324707.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324707"
+      }
+    },
+    "324708": {
+      "title": "Fine stripes on red clay",
+      "observation": "The spacing of the fine lines varies across the orange surface. The longest edge crosses them at an angle. This small piece preserves too little of the profile to identify the complete form.",
+      "photo": {
+        "path": "assets/finds/met-324708.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324708"
+      }
+    },
+    "324709": {
+      "title": "Curves above horizontal bands",
+      "observation": "Two broad arcs dip towards a pair of lines. They disappear into the broken edges, leaving open how the design repeated around the vessel.",
+      "photo": {
+        "path": "assets/finds/met-324709.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324709"
+      }
+    },
+    "324712": {
+      "title": "Curved band with hatching",
+      "observation": "Short strokes fill a curved dark band. The band ends at the break on both sides, making it difficult to follow the original outline.",
+      "photo": {
+        "path": "assets/finds/met-324712.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324712"
+      }
+    },
+    "324715": {
+      "title": "Striped triangular panel",
+      "observation": "Closely spaced strokes fill the point of a large triangle. The triangular outline of the surviving piece is a break, separate from the painted geometry.",
+      "photo": {
+        "path": "assets/finds/met-324715.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324715"
+      }
+    },
+    "324717": {
+      "title": "Hatched chevron",
+      "observation": "A wide V is filled with fine, nearly vertical strokes. Above it, straight lines circle the vessel. The upper edge preserves a much gentler curve than the point of the pattern.",
+      "photo": {
+        "path": "assets/finds/met-324717.jpg",
+        "author": "The Metropolitan Museum of Art",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/324717"
+      }
+    },
+    "Painted storage jar": {
+      "title": "Painted storage jar",
+      "observation": "Follow the horizontal bands around the shoulder. They divide a curved surface into smaller fields filled with repeated motifs. The low ring beneath the jar in this photograph supports it for display.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/storage-jar.jpg",
+        "author": "Aadrit28",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Storage_Jar_from_the_Mature_Harappan_Period.jpg"
+      }
+    },
+    "Animals on wheels": {
+      "title": "Animals on wheels",
+      "observation": "Look at the ends of the rods projecting through the wheels. A rod links the discs on opposite sides. The photograph shows the assembly on display. It cannot tell us which fittings were replaced or who played with it.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/wheeled-animals.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Animal_Figurines_with_wheels,_Late_Harappan_Period,_Ropar,_Punjab.jpg"
+      }
+    },
+    "Two bulls at different scales": {
+      "title": "Two bulls at different scales",
+      "observation": "Find the ridge above the shoulders, the folds of skin along the neck and the lowered head. The smaller figure below makes a useful comparison. Their placement together in the case says nothing about whether they were buried together.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/bulls.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bull_figurines,_Mohenjodaro,_Indus_Valley_Civilisation,_circa_2500-2000_BCE,_National_Museum,_Delhi.jpg"
+      }
+    },
+    "Cubical die": {
+      "title": "Cubical die",
+      "observation": "Count the pits on each visible face. The photo caption reports that opposite faces total seven. Seeing three faces alone cannot establish that arrangement or reveal the rules of a game.",
+      "sourceLabel": "Ashmolean Museum · collection link from the caption",
+      "photo": {
+        "path": "assets/finds/die.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dice_Mohenjodaro_EAMd25.jpg"
+      }
+    },
+    "Toy monkeys": {
+      "title": "Toy monkeys",
+      "observation": "One animal crouches close to the base, while the other has long arms bent towards its face. A rod is visible in the display. Its presence alone cannot establish how a child might have moved the figure.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/monkeys.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Terracotta_Toy_Monkeys,_circa_2500-2000_BCE,_Indus_Valley_Civilisation,_National_Museum,_Delhi.jpg"
+      }
+    },
+    "Red stone torso": {
+      "title": "Red stone torso",
+      "observation": "Look down into the hollow at the neck and compare it with the two at the shoulders. They suggest that separate parts were fitted to the body. The missing parts leave the original pose open to interpretation.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "additionalSource": {
+        "title": "Four views published by M. S. Vats in 1940 and a note on dating",
+        "url": "https://commons.wikimedia.org/wiki/File:Harappa_male_torso.jpg"
+      },
+      "photo": {
+        "path": "assets/finds/red-torso.jpg",
+        "author": "Gary Todd",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappa_red_jasper_male_torso.jpg"
+      }
+    },
+    "Elephant seal and impression": {
+      "title": "Elephant seal and impression",
+      "observation": "Compare the two trunks. The change in direction shows how the engraved image transfers into relief. The signs also reverse. Their language and meaning remain undeciphered.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/elephant-seal.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sceau_Indus_%C3%A9l%C3%A9phant_Guimet.jpg"
+      }
+    },
+    "Carnelian and clay beads": {
+      "title": "Carnelian and clay beads",
+      "observation": "Compare the dark translucent red pair with the four lighter tubes. A similar outline can conceal quite different work. A hard stone must be drilled, while soft clay can be pierced before firing.",
+      "sourceLabel": "Museum catalogue",
+      "additionalSource": {
+        "title": "British Museum · terracotta bead 1939,0619.305",
+        "url": "https://www.britishmuseum.org/collection/object/A_1939-0619-305"
+      },
+      "photo": {
+        "path": "assets/finds/beads.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_carnelian_and_terracotta_beads_-_Mohenjo-daro.jpg"
+      }
+    },
+    "Spinning tops": {
+      "title": "Spinning tops",
+      "observation": "Compare the widths of their bases and the heights of their knobs. A central stem offers a place to grip and twist. Testing replicas would help establish how readily the different shapes could spin.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/tops.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spinning_toys,_Late_Harappan_Period,_Ropar,_Punjab.jpg"
+      }
+    },
+    "Wide-rimmed pitcher": {
+      "title": "Wide-rimmed pitcher",
+      "observation": "Dark horizontal lines divide the shoulder into bands. On the broadest band, sloping strokes interrupt the horizontal pattern. The spreading rim would give a hand a place to grip the vessel.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/pitcher.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Painted_pitcher,_circa_2000-1400_BCE,_Harappan_Period,_Ropar,_Punjab.jpg"
+      }
+    },
+    "Twisting stone torso": {
+      "title": "Twisting stone torso",
+      "observation": "Compare the angle of the shoulders with the hips, then look for a recess at the neck. This figure and the red torso pose a similar question about how separate parts of a statue were joined.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/grey-torso.jpg",
+        "author": "Gary Todd",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappa_13_grey_stone_male_dancer_statuette.jpg"
+      }
+    },
+    "Ram-headed bird on wheels": {
+      "title": "Ram-headed bird on wheels",
+      "observation": "The wheels stand almost as tall as the body. Look for the end of the axle at the centre of the nearer disc. The hybrid animal shows how a maker could combine a mechanical idea with an imagined creature.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/bird.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oiseau_a_tete_de_belier_monte_sur_roues_Indus_Guimet.jpg"
+      }
+    },
+    "Dish on a stand": {
+      "title": "Dish on a stand",
+      "observation": "Trace the profile from rim to foot. The stem narrows sharply below the dish. Compare this stand with the taller painted example in New Delhi. The shape alone cannot establish what was served or displayed.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/pedestal-dish.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dish_on_a_Stand,_Harappa,_2500-1500_BCE,_Indus_Valley_Civilisation,_Islamabad_Museum.jpg"
+      }
+    },
+    "Dog with a collar": {
+      "title": "Dog with a collar",
+      "observation": "Notice the raised strips that wrap around the neck separately from the body. They resemble a collar. That detail invites questions about relationships with dogs but cannot identify the work of a particular animal.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/dog.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Figurine_chien_Harappa_Guimet.jpg"
+      }
+    },
+    "Faience bangle": {
+      "title": "Faience bangle",
+      "observation": "Small ridges repeat around the outer edge. Compare the uneven outline with the circular shell bracelets from the National Museum. A similar wearable form could be made by very different processes.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/bangle.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faience_Bangle_(Typical_Harappa_Bangle_Style)_circa_2000-1400_BCE,_Ropar_Mound,_housed_in_the_ASI_Museum,_Ropar,_Punjab.jpg"
+      }
+    },
+    "Triangular clay cakes": {
+      "title": "Triangular clay cakes",
+      "observation": "Compare the rounded corners and flat faces. One proposal is that such pieces helped retain heat. The photograph does not assign a particular site or hearth to either individual piece.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/cakes.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_terracotta_triangular_cakes_-_BM.jpg"
+      }
+    },
+    "Miniature cart and animals": {
+      "title": "Miniature cart and animals",
+      "observation": "Compare the solid little wheels with the long bodies of the animals. The pieces are grouped by the museum. We do not know whether these particular figures once formed a set.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/miniatures.jpg",
+        "author": "Trish Mayo from New York, US",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_small_figures.jpg"
+      }
+    },
+    "Quetta zigzag jar": {
+      "title": "Quetta zigzag jar",
+      "observation": "Find the stepped, dark motifs suspended between peaks of the zigzag. A row of thin lines runs around the lower body. Compare the spacing of the peaks where the band turns away from view.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/quetta-jar.jpg",
+        "author": "Daderot",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jar,_Indus_Valley_Tradition,_Harappan_Phase,_Quetta,_Southern_Baluchistan,_Pakistan,_c._2500-1900_BC_-_Royal_Ontario_Museum_-_DSC09717.JPG"
+      }
+    },
+    "Three chert weights": {
+      "title": "Three chert weights",
+      "observation": "Look for flat faces and nearly right-angled edges. The arrangement invites a comparison of sizes. Recovering a system of units requires measured masses from a much larger sample.",
+      "sourceLabel": "Ashmolean Museum · collection link from the caption",
+      "photo": {
+        "path": "assets/finds/cubes.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cubical_weights_Mohenjodaro_Ashmolean.jpg"
+      }
+    },
+    "Carved ivory long die": {
+      "title": "Carved ivory long die",
+      "observation": "A circle, crossed lines and short parallel grooves occupy different parts of the narrow face. Compare the marks with the pips on the clay cube. The surviving fragment gives no complete set of rules.",
+      "sourceLabel": "Museum catalogue",
+      "photo": {
+        "path": "assets/finds/ivory.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ivory_long_die_-_Mohenjo-daro_-_BM.jpg"
+      }
+    },
+    "Shell bracelets and cut pieces": {
+      "title": "Shell bracelets and cut pieces",
+      "observation": "Compare the curve of the large cut shell with that of the rings. Cutting across a spiral shell can produce a continuous band. Displaying the pieces together does not establish that they came from a single workshop.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/shell.jpg",
+        "author": "Gary Todd",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_(Indus_Valley)_Shell_Bracelets_and_Shell_Artifacts.jpg"
+      }
+    },
+    "Painted round pot": {
+      "title": "Painted round pot",
+      "observation": "Look for the narrow stripes above and below the broader band. The maker kept the lower part of the pot relatively plain, concentrating the pattern where the body rounds out.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/painted-pot.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mature_Harappan_painted_pot_(2700-2000_BCE),_National_Museum,_New_Delhi.jpg"
+      }
+    },
+    "Figures with fan-shaped headdresses": {
+      "title": "Figures with fan-shaped headdresses",
+      "observation": "Look at the broad outline above each face. Compare the small applied details with the flatter surfaces beneath them. A headdress alone cannot identify a figure as a goddess.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/headdresses.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Female_terracotta_figurines_-_Mohenjo-daro_-_BM.jpg"
+      }
+    },
+    "One-horned animal seal": {
+      "title": "One-horned animal seal",
+      "observation": "The animal occupies the lower field. A line of signs fills the space above its back. Compare their placement with the elephant seal. The visual resemblance does not supply a translation.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/unicorn.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Unicorn%22_Seal_from_Mohenjodaro,_circa_2500-2000_BCE,_National_Museum,_Delhi.jpg"
+      }
+    },
+    "Cylindrical beads": {
+      "title": "Cylindrical beads",
+      "observation": "Trace one strand from a long cylinder to the smaller spacers. Altering the lengths changes the rhythm of the strand. The museum arrangement cannot tell us the original stringing order.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/cylinder-beads.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cylindrical_Beads_from_Ropar,_Punjab,_Late_Harappan_Period,_ASI_Museum,_Ropar.jpg"
+      }
+    },
+    "Perforated model cart body": {
+      "title": "Perforated model cart body",
+      "observation": "Paired rows of perforations run along two sides. They could have accommodated uprights. The surviving piece gives us no direct view of the wheels or of any cargo. The writing on its surface is a modern marking.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/cart.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piece_of_a_toy_cart_retreived_from_Chandigarh_Town_Planning_Excavation_1954,_Le_Corbusier_Centre_Sector_19_Chandigarh.jpg"
+      }
+    },
+    "Reassembled urn": {
+      "title": "Reassembled urn",
+      "observation": "Follow the seams between sherds. A broad piece at the top crosses several smaller fragments below. Reassembly helps recover the profile that an isolated sherd cannot show.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/urn.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Urn_retrieved_from_Chandigarh_Townplanning_excavations_in_the_1950s,_Mature_Harappan_Period_(2300-2100_BCE),_Indus_Valley_Civilisation,_Panjab_University.jpg"
+      }
+    },
+    "Miniature elephant on a base": {
+      "title": "Miniature elephant on a base",
+      "observation": "The long trunk curves inward, leaving a gap between the trunk and the front legs. Look under the platform for holes that could take axles. The photograph shows no wheels, so a rolling reconstruction remains a possibility.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/miniature-elephant.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miniature_Elephant_Figurine,_Indus_Valley_Civilisation,_National_Museum,_New_Delhi,.jpg"
+      }
+    },
+    "Horned clay mask": {
+      "title": "Horned clay mask",
+      "observation": "The projections are part of the outline of the head. Shadows pick out the eye sockets and raised nose. Neither the features nor the label establishes who the face represents or how it was used.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/mask.jpg",
+        "author": "James Glazier",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_Earthenware_Mask_of_Horned_and_Bearded_God_in_National_Museum,_Delhi.jpg"
+      }
+    },
+    "Flared pedestal dish": {
+      "title": "Flared pedestal dish",
+      "observation": "Notice how the wide lip projects beyond the base. Compare that profile with the dish from Harappa. Differences in height and width are easier to describe than differences in function.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/stand.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dish_with_a_stand,_Mature_Harappan_Period_2300-2100_BCE,_Mahorana,_Indus_Valley_Civilisation,_Panjab_University_Chandigarh.jpg"
+      }
+    },
+    "Mahorana painted sherd": {
+      "title": "Mahorana painted sherd",
+      "observation": "Two dark curved lines meet near the break, leaving a light triangular space. A fragment records part of a pattern even when too little of the rim survives to determine the vessel’s diameter.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/mahorana-sherd.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_fragment_of_painted_pottery_sherd,_with_geometric_designs,_circa_2300-2100_BCE,_Mahorana,_Punjab.jpg"
+      }
+    },
+    "Spotted animal figurine": {
+      "title": "Spotted animal figurine",
+      "observation": "Small pits cover the shoulders and hindquarters while parallel grooves cross the middle of the body. Compare the different textures the maker produced in the same clay.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/animal.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Figurine_animal_Harappa_Guimet.jpg"
+      }
+    },
+    "Ovoid vase and carnelian beads": {
+      "title": "Ovoid vase and carnelian beads",
+      "observation": "The beads hang across the lip in the display. This arrangement differs from the excavated pot of 133 beads at Harappa, where the contents were recorded together. A shared display case is a different kind of evidence.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/vase.jpg",
+        "author": "James Glazier",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_Burnished_and_Painted_Clay_Ovoid_Vase_with_Round_Carnelian_Beads_in_National_Museum,_Delhi_(3rd_Millennium-2nd_Millennium_BC).jpg"
+      }
+    },
+    "Three seated figures": {
+      "title": "Three seated figures",
+      "observation": "Compare the small central figure with those on either side. Their knees, hands and torsos form different silhouettes. Several activities could produce a similar posture.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/seated.jpg",
+        "author": "James Glazier",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_Earthenware_Figurines_of_Seated_and_Praying_People_in_National_Museum,_Delhi.jpg"
+      }
+    },
+    "Standing male figurine": {
+      "title": "Standing male figurine",
+      "observation": "Look for the raised horizontal bands above the forehead and the dark markings on the torso. The surviving face has more detail than the lower body. The figure’s role is unknown.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/male-figure.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Terracotta_Male_Figurine,_Indus_Valley_Civilisation,_Mature_Harappan_Phase,_National_Museum,_New_Delhi.jpg"
+      }
+    },
+    "Tall painted dish stand": {
+      "title": "Tall painted dish stand",
+      "observation": "Follow the dark lines from the edge of the dish to the base. The decoration continues below the part that held the contents. A side view brings the ornament on the stem into view.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/painted-stand.jpg",
+        "author": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dish_with_a_stand,_painted,_Mature_Harappan_Phase,_National_Museum,_New_Delhi.jpg"
+      }
+    },
+    "Round pot with leaf motifs": {
+      "title": "Round pot with leaf motifs",
+      "observation": "Repeated diagonal lines meet along a central stem to make leaf-like shapes. The greatest diameter is almost twice the opening. That difference is easy to miss in a view straight down into the pot.",
+      "sourceLabel": "Museum catalogue",
+      "photo": {
+        "path": "assets/finds/leaf-pot.jpg",
+        "author": "Auckland Museum Tāmaki Paenga Hira",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pot_(AM_2004.29.1-4).jpg"
+      }
+    },
+    "Bowl with scalloped bands": {
+      "title": "Bowl with scalloped bands",
+      "observation": "Rows of hanging loops frame a central band of short intersecting strokes. Compare the curves at the lip and foot to see how the potter adjusted the spacing as the bowl narrowed.",
+      "sourceLabel": "Museum catalogue",
+      "photo": {
+        "path": "assets/finds/scallops.jpg",
+        "author": "Auckland Museum Tāmaki Paenga Hira",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pot_(AM_2004.29.12-1).jpg"
+      }
+    },
+    "Small pot with striped panels": {
+      "title": "Small pot with striped panels",
+      "observation": "An overhead view reveals both the open interior and the striped pattern on the outer wall. The clear prongs beneath the vessel belong to its museum support.",
+      "sourceLabel": "Museum catalogue",
+      "photo": {
+        "path": "assets/finds/cup.jpg",
+        "author": "Auckland Museum Tāmaki Paenga Hira",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pot_(AM_2004.29.9-5).jpg"
+      }
+    },
+    "Indus-type weight from Susa": {
+      "title": "Indus-type weight from Susa",
+      "observation": "Fine parallel bands run across the reddish faces. The block offers a point of comparison with the cubes from Mohenjo-daro. Identifying a route of exchange would take more evidence than one find.",
+      "sourceLabel": "Photograph and catalogue caption",
+      "photo": {
+        "path": "assets/finds/susa.jpg",
+        "author": "ALFGRN",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indus_Valley_Civilization_weight_excavated_in_Susa._Louvre_Museum_Sb_17774.jpg"
+      }
+    },
+    "Elephant from Dabar Kot": {
+      "title": "Elephant from Dabar Kot",
+      "observation": "The trunk curls inwards until it nearly touches the front legs. The museum records breaks at the ears and hump. The surviving silhouette therefore differs from what the maker modelled.",
+      "sourceLabel": "Museum catalogue",
+      "photo": {
+        "path": "assets/finds/elephant.jpg",
+        "author": "Zunkir",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harappan_elephant_figurine_-_Dabarkot_-_BM.jpg"
+      }
+    }
+  }
 };

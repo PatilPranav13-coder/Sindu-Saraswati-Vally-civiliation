@@ -24,6 +24,12 @@ function researchPassages(archive,ledger) {
         route:study?'updates?paper='+study.sourceId:object?'object-'+object.id:'ledger'
       };
     }),
+    ...(archive.artifacts||[]).map(r=>({
+      id:'artifact:'+r.id,title:r.title||r.name,text:[r.findspot,r.material,r.dateDescription,r.interpretation,r.observation,r.collection].join(' '),
+      kind:r.sourceLabel||'Object catalogue',limit:'Findspots, dates and interpretations have different degrees of certainty. Check the individual record.',
+      sources:[{title:r.sourceLabel||r.collection,url:r.sourceUrl},...(r.additionalSource?[r.additionalSource]:[])],
+      route:'artifacts?find='+r.id
+    })),
     ...archive.encyclopedia.flatMap(r=>r.sections.map((s,i)=>({
       id:'object:'+r.id+':'+i, title:r.name+' · '+s.title, text:s.text, kind:s.status,
       limit:'The listed references cover the catalogue record as a whole.',

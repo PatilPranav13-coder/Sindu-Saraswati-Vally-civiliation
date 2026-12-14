@@ -27,3 +27,5 @@ These are unmodified copies of the 500-pixel thumbnails served by Wikimedia Comm
 | [lothal-basin.jpg](../assets/photos/lothal-basin.jpg) | [Lothal - dockyard.jpg](https://commons.wikimedia.org/wiki/File:Lothal_-_dockyard.jpg) | Sanjunath S | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [lothal-basin-2.jpg](../assets/photos/lothal-basin-2.jpg) | [The Lothal Dockyard.jpg](https://commons.wikimedia.org/wiki/File:The_Lothal_Dockyard.jpg) | Jashjashjash | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [harappa.jpg](../assets/photos/harappa.jpg) | [Archaeological site of Harappa.jpg](https://commons.wikimedia.org/wiki/File:Archaeological_site_of_Harappa.jpg) | M.sohailtariq | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+See the [artifact image register](finds.md) for photographs in `assets/finds`, their sources and individual licences.
