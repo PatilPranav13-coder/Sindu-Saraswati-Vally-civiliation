@@ -205,9 +205,22 @@ window.IVC_ENC=[
         "title": "What survives today?",
         "text": "Parts of the exposed masonry have been restored with modern replacement bricks, and the surrounding colonnades include reconstruction. Photographs show excavated and conserved ruins, not an untouched Bronze Age structure.",
         "status": "Evidence"
+      },
+      {
+        "title": "What lay beside the tank?",
+        "text": "Buried cross-walls formed mud-filled cells that supported the paved walk. Beyond the walk, Passage 12 ran alongside the east chambers. Chamber 15 had a partition and a later recess over a disused water chute. Chamber 16 contained a brick-lined well. The excavators did not establish that these chambers served as changing rooms.",
+        "status": "Evidence"
       }
     ],
     "sources": [
+      {
+        "title": "Ardeleanu-Jansen et al. — Great Bath plan, p. 62, Plate 6, after Marshall (1931), Plate XXII",
+        "url": "https://ignca.gov.in/Asi_data/70897.pdf#page=62"
+      },
+      {
+        "title": "Marshall (ed., 1931), vol. I — foundations, pp. 135–136, east chambers, pp. 138–139, and well, p. 142",
+        "url": "https://archive.org/details/in.ernet.dli.2015.722/page/n177/mode/1up"
+      },
       {
         "title": "Kenoyer — Great Bath: structure and water supply",
         "url": "https://www.harappa.com/content/great-bath-mohenjo-daro-c"

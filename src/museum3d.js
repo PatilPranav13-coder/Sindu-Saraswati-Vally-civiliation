@@ -2,8 +2,20 @@
 
 function boxMesh(boxes) {
   const vertices=[], faces=[], colors=[], materials=[], waterFaces=[];
-  for(const {x,y,z,w,d,h,c,pool,material,well} of boxes) {
+  for(const {x,y,z,w,d,h,c,pool,material,well,pot} of boxes) {
     const offset=vertices.length;
+    if(pot) {
+      const [cx,cy,base,size]=pot;
+      const vessel=profileMesh([[0,0],[.26,0],[.44,.24],[.47,.49],[.38,.68],[.20,.79],[.22,.85],
+        [.16,.85],[.15,.77],[.32,.64],[.41,.46],[.38,.26],[.22,.07],[0,.07]],{steps:16});
+      for(const [u,v,z] of vessel.vertices)vertices.push([cx+u*size,cy+v*size,base+z*size]);
+      vessel.faces.forEach((face,i)=>{
+        faces.push(face.map(id=>id+offset));
+        colors.push(i<96?i>=64&&i<80?'#693c2b':'#bb5835':'#733f2c');
+        materials.push(undefined);
+      });
+      continue;
+    }
     if(well) {
       const ring=brickWellMesh(...well);
       vertices.push(...ring.vertices);
@@ -25,11 +37,11 @@ function boxMesh(boxes) {
     }
     if(pool)waterFaces.push(faces.length-1);
   }
-  return {vertices,faces,colors,materials,waterFaces};
+  return {vertices,faces,colors,materials,waterFaces,labels:boxes.flatMap(box=>box.labels||[])};
 }
 
-function brickWellMesh(x,y,z,inner,outer,height,shaft=false) {
-  const bricks=20, courses=4;
+function brickWellMesh(x,y,z,inner,outer,height,shaft=false,courses=4) {
+  const bricks=20;
   const arc=2*Math.PI/bricks, rise=height/courses;
   const gap=.025;
   const mortar=profileMesh([
@@ -62,7 +74,7 @@ function brickWellMesh(x,y,z,inner,outer,height,shaft=false) {
   return {vertices,faces,colors};
 }
 
-function profileMesh(profile,{closed=false,steps=64,color}={}) {
+function profileMesh(profile,{closed=false,steps=64,color,finish,paintThrough}={}) {
   const vertices=[], faces=[];
   const rings=profile.map(([radius,z])=>{
     const count=radius===0?1:steps;
@@ -80,27 +92,103 @@ function profileMesh(profile,{closed=false,steps=64,color}={}) {
       else faces.push([a[i],a[k],b[k],b[i]]);
     }
   }
-  return {vertices,faces,colors:faces.map(()=>color),smooth:true};
+  return {vertices,faces,colors:faces.map(()=>color),materials:finish?faces.map((_,i)=>paintThrough!=null&&i>=paintThrough*steps?'terracotta':finish):undefined,smooth:true};
 }
 
-function modelMesh(kind) {
+// A hollow cylinder tiled in the unrolled (angle, height) plane. Each
+// rectangular patch has twelve edges around one pierced opening. Adjacent
+// patches share vertex IDs, including the seam where the angle wraps.
+function piercedVessel() {
+  const vertices=[],faces=[],colors=[],materials=[],ids=new Map();
+  const columns=14, rows=7, step=2*Math.PI/columns, rise=.143;
+  const foot=.105, shoulder=foot+rows*rise, outer=.428, inner=.385;
+  function vertex(angle,z,radius) {
+    const point=[radius*Math.cos(angle),radius*Math.sin(angle),z];
+    const key=point.map(x=>Math.round(x*1e7)).join(',');
+    if(!ids.has(key))ids.set(key,vertices.push(point)-1);
+    return ids.get(key);
+  }
+  function face(indices,color) {
+    faces.push(indices);colors.push(color);materials.push('terracotta');
+  }
+  const boundary=[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]];
+  for(let j=0;j<rows;j++)for(let i=0;i<columns;i++) {
+    const patch=r=>boundary.map(([u,v])=>vertex((i+u/3)*step,foot+(j+v/3)*rise,r));
+    const hole=r=>boundary.map((_,k)=>{
+      const a=k*Math.PI/6-3*Math.PI/4;
+      return vertex((i+.5)*step+.090*Math.cos(a),foot+(j+.5)*rise+.039*Math.sin(a),r);
+    });
+    const front=patch(outer),back=patch(inner),lip=hole(outer),bore=hole(inner);
+    for(let k=0;k<12;k++) {
+      const n=(k+1)%12;
+      face([front[k],front[n],lip[n],lip[k]],'#cd784d');
+      face([back[n],back[k],bore[k],bore[n]],'#955137');
+      face([lip[k],lip[n],bore[n],bore[k]],'#84402b');
+    }
+  }
+  // Close the base and roll the rim back into the inner wall.
+  function turn(profile) {
+    for(let i=0;i<columns*3;i++) {
+      const ring=(j,k)=>vertex(k*step/3,profile[j][1],profile[j][0]);
+      for(let j=0;j<profile.length-1;j++) {
+        const quad=[ring(j,i),ring(j,i+1),ring(j+1,i+1),ring(j+1,i)];
+        face([...new Set(quad)],'#bf7048');
+      }
+    }
+  }
+  turn([[0,0],[.365,0],[.402,.032],[outer,foot]]);
+  turn([[inner,foot],[.35,.071],[0,.071]]);
+  turn([[outer,shoulder],[.423,shoulder+.052],[.455,shoulder+.066],[.463,shoulder+.105],
+    [.452,shoulder+.122],[.395,shoulder+.122],[.38,shoulder+.10],[inner,shoulder]]);
+  return {vertices,faces,colors,materials};
+}
+
+function dressedStone(height,color) {
+  const vertices=[], faces=[];
+  for(const [r,z] of [[.474,0],[.5,.026],[.5,height-.026],[.474,height]]) {
+    const t=r-.036;
+    for(const [x,y] of [[-t,-r],[t,-r],[r,-t],[r,t],[t,r],[-t,r],[-r,t],[-r,-t]])vertices.push([x,y,z]);
+  }
+  faces.push([7,6,5,4,3,2,1,0]);
+  for(let k=0;k<24;k++){
+    const next=k%8===7?k-7:k+1;
+    faces.push([k,next,next+8,k+8]);
+  }
+  faces.push([24,25,26,27,28,29,30,31]);
+  return {vertices,faces,colors:faces.map(()=>color),materials:faces.map(()=>'chert')};
+}
+
+function sealBlank() {
+  const mesh=dressedStone(.19,'#d5bd90');
+  // The horizontal bore goes all the way through the raised boss.
+  const boss=profileMesh([[.068,-.115],[.153,-.115],[.19,-.085],[.19,.085],[.153,.115],[.068,.115]],
+    {closed:true,steps:32,color:'#ccb98e'});
+  const offset=mesh.vertices.length;
+  for(const [x,y,z] of boss.vertices)mesh.vertices.push([x,-z,.305+y]);
+  for(const face of boss.faces){
+    mesh.faces.push(face.map(i=>i+offset));
+    mesh.colors.push('#d6bc8e');
+    mesh.materials.push('chert');
+  }
+  return mesh;
+}
+
+function modelMesh(kind,config) {
   switch(kind) {
-    case 'weight': return boxMesh([{x:-.5,y:-.5,z:0,w:1,d:1,h:1,c:'#827d73'}]);
-    case 'seal': return boxMesh([
-      {x:-.5,y:-.5,z:0,w:1,d:1,h:.22,c:'#caba98'},
-      {x:-.18,y:-.1,z:.22,w:.36,d:.2,h:.22,c:'#caba98'}
-    ]);
+    case 'weight':return dressedStone(1,'#858073');
+    case 'seal':return sealBlank();
+    case 'perforated':return piercedVessel();
     case 'jar': return profileMesh([
       [0,0],[.32,0],[.36,.035],[.44,.12],[.5,.23],[.55,.36],[.58,.5],[.57,.62],
       [.52,.76],[.44,.87],[.34,.97],[.29,1.035],[.30,1.06],[.33,1.075],[.33,1.095],
       [.28,1.095],[.245,1.06],[.24,1.02],[.29,.93],[.39,.83],[.47,.72],[.52,.59],
       [.53,.5],[.50,.37],[.45,.24],[.39,.13],[.30,.06],[0,.06]
-    ],{color:'#bc744f'});
+    ],{color:'#cb7249',finish:'painted',paintThrough:14});
     case 'bead': return profileMesh([
       [.12,0],[.16,.025],[.20,.075],[.25,.17],[.28,.32],[.29,.48],[.27,.64],
       [.23,.75],[.18,.83],[.12,.88],[.1,.88],[.1,0]
-    ],{closed:true,color:'#a44e38'});
-    default: return boxMesh(modelFor(kind));
+    ],{closed:true,color:'#b25234',finish:'carnelian'});
+    default: return boxMesh(modelFor(kind,config));
   }
 }
 
@@ -143,7 +231,7 @@ function encodeOBJ(mesh,label) {
     mesh.faces.map(f=>'f '+f.map(i=>i+1).join(' ')).join('\n')+'\n';
 }
 
-function prepareMesh(mesh) {
+function prepareMesh(mesh,detail) {
   const lo=[Infinity,Infinity,Infinity], hi=[-Infinity,-Infinity,-Infinity];
   const used=new Set();
   for(const face of mesh.faces)for(const index of face)used.add(index);
@@ -160,8 +248,10 @@ function prepareMesh(mesh) {
   const center=low.map((value,i)=>(value+high[i])/2);
   const [x,y,z]=low.map((value,i)=>high[i]-value);
   const span=Math.hypot(x,y,z)||1;
-  const vertices=mesh.vertices.map((v,index)=>used.has(index)?
-    v.map((n,i)=>(n/extent-center[i])/span):[0,0,0]);
+  const normalize=v=>v.map((n,i)=>(n/extent-center[i])/span);
+  const vertices=mesh.vertices.map((v,index)=>used.has(index)?normalize(v):[0,0,0]);
+  const labels=mesh.labels?.map(({point,text})=>({point:normalize(point),text}));
+  const focus=detail?{center:normalize(detail.center),width:detail.width/extent/span}:null;
   const normals=mesh.faces.map(face=>meshFaceNormal(face.map(i=>vertices[i])));
   const ground=(low[2]-center[2])/span;
   const floor=vertices.map(([vx,vy,vz])=>{
@@ -181,7 +271,7 @@ function prepareMesh(mesh) {
     return {left:low[0],front:low[1],right:high[0],back:high[1]};
   });
   const materialSpace=mesh.materials?.some(Boolean)?{scale:span*extent,origin:center.map(value=>value*extent)}:null;
-  return {...mesh,vertices,normals,floor,vertexLight,pools,materialSpace,shadowMap:buildMeshShadow(vertices,mesh.faces),
+  return {...mesh,vertices,normals,floor,vertexLight,pools,materialSpace,labels,focus,shadowMap:buildMeshShadow(vertices,mesh.faces),
     radius:Math.hypot(x,y)/span,vertical:z/span};
 }
 
@@ -258,6 +348,7 @@ const artifactMotion={
   weight:{rebound:.32,friction:.9},
   seal:{rebound:.22,friction:1.05},
   jar:{rebound:.16,friction:1.2},
+  perforated:{rebound:.12,friction:1.2},
   bead:{rebound:.46,friction:.75}
 };
 
@@ -288,6 +379,7 @@ const masonryFinishes={
   'mud-brick':{width:.38,course:.15,mortar:.01},
   'small-brick':{width:.23,course:.085,mortar:.008},
   stone:{width:.68,course:.28,mortar:.025},
+  'edge-brick':{width:.56,course:.16,mortar:.014},
   paver:{width:.72,course:.47,mortar:.024}
 };
 
@@ -304,18 +396,45 @@ function masonryTone(u,v,finish,footprint) {
   return 1+variation*.17+joint*.19;
 }
 
+// Coordinates are reconstructed on the surface, so markings follow the
+// object through rotation, zoom and OBJ-viewer motion demonstrations.
+function specimenShader(material,coordinate) {
+  const u=coordinate(0),v=coordinate(1),h=coordinate(2);
+  return (x,y,z)=>{
+    const a=u(x,y,z),b=v(x,y,z),c=h(x,y,z);
+    const hash=Math.imul(Math.floor(a*290),73856093)^Math.imul(Math.floor(b*290),19349663)^Math.imul(Math.floor(c*290),83492791);
+    const grain=((hash^(hash>>>11))&63)/63-.5;
+    if(material==='chert') {
+      const vein=Math.sin(17*a+8*b+9*c+1.2*Math.sin(10*b+6*c));
+      return 1+grain*.13+vein*.044+Math.max(0,vein-.89)*.43;
+    }
+    if(material==='carnelian')return 1+grain*.049+.056*Math.sin(54*c+6*b+2*Math.cos(10*a));
+    let tone=1+grain*.072+Math.sin(230*c)*.012;
+    if(material==='painted'&&c>.51&&c<.95) {
+      const theta=Math.atan2(a,b);
+      const motif=Math.abs(Math.sin(theta*8));
+      if(Math.abs(c-.56)<.018||Math.abs(c-.896)<.023||
+        Math.abs(c-.61)<.007||Math.abs(c-.846)<.008||
+        Math.abs(c-.73-.081*(motif*2-1))<.013||
+        Math.abs(c-.73+.081*(motif*2-1))<.013)tone*=.35;
+    }
+    return tone;
+  };
+}
+
 function makeMasonryShader(material,normal,mesh,axes,originX,originY,sx,sy) {
   const finish=masonryFinishes[material];
   const {scale,origin}=mesh.materialSpace;
   const footprint=scale/Math.min(sx,sy);
-  if(footprint>=finish.course/2)return null;
-  const fading=Math.min(1,(finish.course/2-footprint)/(finish.course/4));
+  if(finish&&footprint>=finish.course/2)return null;
   const [right,down,towardViewer]=axes;
   const coordinate=i=>{
     const x=right[i]*scale/sx, y=down[i]*scale/sy, z=towardViewer[i]*scale;
     const bias=origin[i]+(.5-originX)*x+(.5-originY)*y;
     return (px,py,depth)=>bias+px*x+py*y+depth*z;
   };
+  if(!finish)return specimenShader(material,coordinate);
+  const fading=Math.min(1,(finish.course/2-footprint)/(finish.course/4));
   const u=coordinate(Math.abs(normal[0])>.5?1:0);
   const v=coordinate(Math.abs(normal[2])>.5?1:2);
   // Fade detail on very oblique faces to avoid shimmering in the turntable.
@@ -332,19 +451,27 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom,motion) {
   if(canvas.height!==pixelsHigh)canvas.height=pixelsHigh;
   const ctx=canvas.getContext('2d');
   if(!ctx)return;
+  const view=waterViews.get(canvas);
+  const pose=[yaw,pitch,zoom,pixelsWide,pixelsHigh].join('/');
+  if(!motion && view?.mesh===mesh && view.surface?.pose===pose && view.ripples.length) {
+    drawWaterFrame(canvas,ctx,view);
+    return;
+  }
   const a=yaw*Math.PI/180, b=pitch*Math.PI/180;
   const ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
   const projectedHeight=mesh.radius*Math.abs(sb)+mesh.vertical*Math.abs(cb);
   const fit=mesh.doubleSided?Math.min(w,h):
     Math.min(w/Math.max(mesh.radius,.01),h/Math.max(projectedHeight,.01));
   const framing=motion ? .66 : .9;
-  const scale=framing*zoom*fit;
+  // A close-up changes only the camera. Shadows and material coordinates
+  // stay in the same normalized space as the full model.
+  const scale=zoom*(mesh.focus?Math.min(w,h*1.55)/mesh.focus.width:framing*fit);
   const right=[ca,-sa,0], down=[sa*sb,ca*sb,-cb], towardViewer=[sa*cb,ca*cb,sb];
   const axes=[right,down,towardViewer];
   const sx=scale*pixelsWide/w, sy=scale*pixelsHigh/h;
   const position=motion?.position??{x:0,z:0};
   const frameCenter=motion?.kind==='drop'?.16:0;
-  const offset=[position.x,0,position.z-frameCenter];
+  const offset=mesh.focus?mesh.focus.center.map(n=>-n):[position.x,0,position.z-frameCenter];
   const originX=pixelsWide/2+dotMesh(offset,right)*sx;
   const originY=pixelsHigh/2+dotMesh(offset,down)*sy;
   const project=v=>[originX+dotMesh(v,right)*sx,originY+dotMesh(v,down)*sy,dotMesh(v,towardViewer)];
@@ -366,15 +493,40 @@ function meshDraw(canvas,mesh,yaw,pitch,zoom,motion) {
     const polygon=face.map(i=>mesh.vertexLight?[...points[i],mesh.vertexLight[i]]:points[i]);
     const pool=owners?mesh.waterFaces.indexOf(index)+1:0;
     const material=mesh.materials?.[index];
-    const texture=material?makeMasonryShader(material,normal,mesh,axes,originX,originY,sx,sy):null;
+    const texture=pool?basinLight(waterViews.get(canvas).surface,mesh.pools[pool-1]):material?makeMasonryShader(material,normal,mesh,axes,originX,originY,sx,sy):null;
     drawMeshPolygon(image,depth,polygon,rgb,{ambient,key,sample,slopeX,slopeY,owners,pool,texture});
   });
-  if(owners)paintWaterRipples(canvas,image,performance.now());
+  if(owners&&view.button)view.button.disabled=!owners.some(Boolean);
   ctx.putImageData(image,0,0);
   if(pitch>0) {
     const offset=[-position.z*studioLight[0]/studioLight[2],-position.z*studioLight[1]/studioLight[2],-position.z];
     const shadowPoints=mesh.floor.map(v=>project(v.map((coordinate,i)=>coordinate+offset[i])));
     drawGroundShadow(ctx,shadowPoints,mesh.faces,ratio,pitch,position.z);
+  }
+  if(mesh.labels?.length && pitch>0) {
+    ctx.save();
+    ctx.font='bold '+12*ratio+'px sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    const drawn=[];
+    for(const {point,text} of mesh.labels) {
+      const [x,y,z]=project(point);
+      if(x<0 || y<0 || x>=pixelsWide || y>=pixelsHigh)continue;
+      if(depth[Math.floor(y)*pixelsWide+Math.floor(x)]>z+2/sx)continue;
+      if(drawn.some(([u,v])=>Math.hypot(u-x,v-y)<25*ratio))continue;
+      drawn.push([x,y]);
+      ctx.fillStyle='#392d24';
+      ctx.beginPath();
+      ctx.arc(x,y,11*ratio,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle='#fff5e6';
+      ctx.fillText(text,x,y+ratio);
+    }
+    ctx.restore();
+  }
+  if(owners) {
+    view.surface.pose=pose;
+    if(view.ripples.length)drawWaterFrame(canvas,ctx,view);
   }
 }
 
@@ -467,7 +619,86 @@ function drawMeshPolygon({width,height,data},depth,points,[r,g,b]=[],lighting) {
   }
 }
 
-function museum3dPage(){return head('museum3d')+'<div class="notice">Interactive three-dimensional geometry, not scans of archaeological objects. Teaching models illustrate form only. You can open a local OBJ mesh that you have rights to use; its provenance and accuracy remain your responsibility.</div><div class="split"><div class="glass card"><canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas><p class="canvas-note" id="meshHelp">Drag to rotate. Pinch or use the Zoom slider to change magnification.</p>'+waterControls('museumWater')+'<section class="mesh-physics" id="meshPhysics" aria-labelledby="meshPhysicsTitle"><h3 id="meshPhysicsTitle">Motion demos</h3><p class="canvas-note">A simplified demonstration of gravity, bounce, and friction.</p><div class="toolbar"><button id="meshDrop" type="button">Drop</button><button id="meshSlide" type="button">Slide</button><button id="meshMotionPause" type="button" hidden>Pause motion</button></div><p class="canvas-note" id="meshMotionStatus" role="status"></p></section><div class="model-controls"><label>Rotation<input type="range" id="meshYaw" min="0" max="360" step=".1" value="35"></label><label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="32"></label><label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label></div><div class="toolbar">'+modelOrbitButton('meshOrbit')+'<button id="meshReset">Reset view</button><button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div></div><div class="glass card"><label>Model<select id="meshType">'+options([['weight','Cubical stone weight (concept)'],['seal','Stamp seal blank (concept)'],['jar','Ceramic vessel (concept)'],['bead','Drilled bead form (concept)'],...D.architecture.map(a=>[a[6],a[0]+' (schematic)']),['city-harappa','Harappa (conceptual city)'],['city-mohenjo','Mohenjo-daro (conceptual city)'],['city-dholavira','Dholavira (conceptual city)']])+'</select></label><p id="meshInfo"></p><div id="meshBathContext" hidden>'+greatBathContext()+'</div><label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label><p id="meshFormat" class="muted">Up to 5 MB. Preview and OBJ export use polygon geometry with Z as the vertical axis.</p><p id="meshStatus" role="status"></p><p>Explore real find histories and photographs before drawing conclusions from a model.</p><a class="button" href="#collection">Open museum collection</a></div></div>'}
+const modelNotes={
+  bath:['Great Bath','Look for the opposing stairs and the low ledges at their feet. The cutaway reveals how the paving was supported. The water height is illustrative.','great-bath'],
+  house:['Courtyard house','Trace a route from the open court past the well to the washing floor. Pots, a hearth and a stair suggest possible activities in this composite house. For excavated examples, compare the house interiors.','courtyard-house'],
+  well:['Brick-lined well','Look down into the shaft. Wedge-shaped bricks fit a circular course. Each new course bridges joints below it. The pots illustrate one way to carry water.','brick-well'],
+  drain:['Under a street','Lift the covers to see a smaller branch meet the main channel. Follow the stepped bed downhill. This illustrative section exaggerates the fall so it is easier to see.','street-drains'],
+  reservoir:['Reservoir complex','Steps provided access as water levels fell. Compare the depth of the two basins. Their sizes and relative positions in this diagram are schematic.','dholavira-reservoir'],
+  gate:['Fortified enclosure','Compare the width of the entrance with the masonry on either side. A narrow route could control access. The lintel and stairs are conjectural.','dholavira-gate'],
+  storage:['Raised platforms','Gaps between the parallel supports help explain proposals about ventilation. The model leaves the upper structure open because the contents and purpose remain disputed.','great-hall'],
+  dock:['Lothal basin','A large brick-lined basin survives at Lothal. Its relationship to ancient channels matters when testing proposals for how boats could have reached it.','lothal-basin'],
+  brick:['Brick module','Compare the long and short edges. This stack uses a 1 to 2 to 4 ratio of thickness, width and length. Builders could combine two short edges along one long edge.','brick-module'],
+  weight:['Cubical stone weight','Notice the cut corners and flat faces. A useful comparison is mass, which cannot be read from this model’s size on screen.','weights'],
+  jar:['Painted ceramic vessel','Tilt the mouth towards you to see the turned lip and hollow interior. The dark bands and geometric decoration are illustrative. Compare village potters’ use of hand building and wheel finishing.','perforated-jar'],
+  perforated:['Perforated vessel','Look through the pierced walls. The model has 98 openings to illustrate construction. Their number is a design choice. Chemical tests provide an independent way to investigate how such pots were used.','perforated-jar'],
+  bead:['Drilled bead','Rotate to see both ends of the bore. The path meets in the middle of the model. Real drill holes can preserve traces of how craftspeople worked the stone.','bead-hoard'],
+  seal:['Stamp seal blank','Turn the seal to the side to find the perforation in the raised boss. The stamping face is deliberately blank. Compare excavated imagery in the catalogue.','unicorn-hr743']
+};
+function galleryNotes(kind) {
+  if(kind==='imported')return '<h3>Local OBJ</h3><p>This geometry came from your file. Its scale, source and date have not been verified.</p>';
+  if(!Object.hasOwn(modelNotes,kind))return '<h3>City layout study</h3><p>The model groups characteristic structures to show their relationships. Street lengths, buildings and enclosure positions are illustrative.</p><a href="#sites">Explore site records</a>';
+  const [title,description,record]=modelNotes[kind];
+  const other={
+    house:['house-interiors','Compare excavated plans'],weight:['metrology','Compare measured weights'],
+    jar:['updates?paper=POTTERS','Study pottery production'],perforated:['updates?paper=LIPIDS','Explore the residue tests']
+  }[kind];
+  return `<h3>${title}</h3><p>${description}</p>
+    <div class="flex"><a href="#object-${record}">Catalogue record</a>
+    ${other?`<a href="#${other[0]}">${other[1]}</a>`:'<a href="#guides">Field guides</a>'}</div>`;
+}
+
+function museum3dPage() {
+  const models=[...D.architecture.map(a=>[a[6],a[0]]),
+    ['perforated','Perforated vessel'],['jar','Painted ceramic vessel'],['weight','Cubical stone weight'],
+    ['seal','Stamp seal blank'],['bead','Drilled bead'],['city-harappa','Harappa city study'],
+    ['city-mohenjo','Mohenjo-daro city study'],['city-dholavira','Dholavira city study']];
+  const requested=new URLSearchParams(location.hash.split('?')[1]).get('model');
+  const current=models.some(([key])=>key===requested)?requested:'bath';
+  return `<div class="gallery-heading"><div><div class="eyebrow">Interactive reconstructions</div>
+    <h2>3D Museum</h2></div>
+    <label>Choose a model <select id="meshType">${options(models,current)}</select></label></div>
+    <div class="split gallery-layout">
+      <div class="glass card gallery-stage">
+        <canvas class="canvas" id="meshCanvas" aria-label="Rotatable three-dimensional model" aria-describedby="meshHelp"></canvas>
+        <section id="drainDemo" hidden>
+          <div class="flex"><button type="button" id="liftCovers">Lift covers</button>
+            <label>Drain exposed <input type="range" id="openDrain" min="0" max="100" value="0"></label></div>
+          <p class="canvas-note">A cutaway demonstration. The covers move aside to show the channel below.</p>
+        </section>
+        ${waterControls('museumWater')}
+        <label id="waterLevelControl" hidden>Illustrative water level
+          <input id="meshLevel" type="range" min="5" max="100" value="42" step="1">
+          <output for="meshLevel">42%</output>
+        </label>
+        <p class="canvas-note" id="meshHelp">Drag to rotate. Pinch to zoom. The view returns to normal zoom after three seconds.</p>
+        <div class="model-controls">
+          <label>Rotation<input type="range" id="meshYaw" min="0" max="360" step=".1" value="35"></label>
+          <label>Elevation<input type="range" id="meshPitch" min="-90" max="90" value="38"></label>
+          <label>Zoom<input type="range" id="meshZoom" min=".5" max="2" step=".05" value="1"></label>
+        </div>
+        <div class="toolbar">${modelOrbitButton('meshOrbit')}<button id="meshReset">Reset view</button>
+          <button id="meshExport">Export OBJ</button><button id="meshPNG">Save illustration</button></div>
+      </div>
+      <div class="glass card gallery-label">
+        <div class="eyebrow">What to look for</div><div id="modelNotes" aria-live="polite"></div>
+        <section class="mesh-physics" id="meshPhysics" aria-labelledby="meshPhysicsTitle">
+          <h3 id="meshPhysicsTitle">Motion demos</h3>
+          <p class="canvas-note">A simplified demonstration of gravity, bounce and friction.</p>
+          <div class="toolbar"><button id="meshDrop" type="button">Drop</button>
+            <button id="meshSlide" type="button">Slide</button><button id="meshMotionPause" type="button" hidden>Pause motion</button></div>
+          <p class="canvas-note" id="meshMotionStatus" role="status"></p>
+        </section>
+        <div class="model-meta"><p>These teaching models use illustrative geometry. They are not scans.</p>
+          <p id="meshInfo"></p>
+          <label>Import local OBJ<input id="meshFile" type="file" accept=".obj,text/plain" aria-describedby="meshFormat"></label>
+          <p id="meshFormat" class="muted">Up to 5 MB. Use files you have permission to open. Z is the vertical axis. OBJ saves geometry only.</p>
+          <p id="meshStatus" role="status"></p>
+          <a href="#collection">Open museum collection</a></div>
+      </div>
+    </div>
+    <div id="meshBathContext" class="glass card subhead" hidden>${greatBathContext()}</div>`;
+}
 
 function museum3dInit() {
   const canvas=$('#meshCanvas'), yaw=$('#meshYaw'), pitch=$('#meshPitch'), zoom=$('#meshZoom');
@@ -482,13 +713,53 @@ function museum3dInit() {
   };
   const water=bindWaterView(canvas,$('#museumWater'),draw,schedule);
   const camera=bindIdleCamera(canvas,{yaw,pitch,zoom,orbit,draw:schedule});
+  const level=$('#meshLevel'), levelControl=$('#waterLevelControl');
+  const drain=$('#drainDemo'), lift=$('#liftCovers'), exposed=$('#openDrain');
+  let lifting=null, liftTarget=1;
+  function updateCovers(progress) {
+    exposed.value=Math.round(progress*100);
+    lift.textContent=lifting?'Pause motion':progress>=1?'Replace covers':'Lift covers';
+    mesh=modelMesh('drain',{opened:progress});
+    preview=prepareMesh(mesh);
+  }
+  function stopLift() {
+    lifting=null;
+    lift.textContent=+exposed.value===100||liftTarget===0&&+exposed.value>0?'Replace covers':'Lift covers';
+  }
+  exposed.oninput=()=>{
+    liftTarget=1;
+    stopLift();
+    camera.touch();
+    updateCovers(+exposed.value/100);
+    draw();
+  };
+  lift.onclick=()=>{
+    camera.touch();
+    if(lifting){stopLift();return;}
+    const start=+exposed.value/100, end=start===1?0:start===0?1:liftTarget;
+    liftTarget=end;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      updateCovers(end);
+      draw();
+      return;
+    }
+    lifting={start,end,at:performance.now()};
+    schedule();
+  };
   const resetMotion=()=>{
+    stopLift();
     motion=null;
     motionPause.hidden=true;
     motionStatus.textContent='';
   };
   const animate=time=>{
     frame=null;
+    if(lifting) {
+      const {start,end,at}=lifting;
+      const t=Math.min(1,Math.max(0,(time-at)/(2350*Math.abs(end-start))));
+      if(t===1)lifting=null;
+      updateCovers(start+(end-start)*t);
+    }
     const elapsed=previousTime===null?0:Math.min(time-previousTime,50);
     if(motion?.playing) {
       motion.time+=elapsed/1000;
@@ -500,7 +771,7 @@ function museum3dInit() {
       }
     }
     draw();
-    const playing=motion?.playing || waterIsMoving(canvas);
+    const playing=lifting || motion?.playing || waterIsMoving(canvas);
     previousTime=playing?time:null;
     if(playing)schedule();
   };
@@ -529,7 +800,13 @@ function museum3dInit() {
     motionStatus.textContent=motion.playing?'Motion resumed.':'Motion paused.';
     if(motion.playing)schedule();
   };
+  const viewFor=bindBathViews(canvas,yaw,zoom,()=>select.onchange(),pitch);
   const show=(data,name)=>{
+    viewFor(select.value);
+    levelControl.hidden=!data.waterFaces?.length;
+    drain.hidden=select.value!=='drain';
+    exposed.value=0;
+    $('#modelNotes').innerHTML=galleryNotes(select.value);
     resetMotion();
     physics.hidden=!Object.hasOwn(artifactMotion,select.value);
     bathContext.hidden=select.value!=='bath';
@@ -544,13 +821,26 @@ function museum3dInit() {
     request++;
     status.textContent='';
     if(select.value==='imported')show(imported.mesh,imported.label);
-    else show(modelMesh(select.value),select.selectedOptions[0].textContent);
+    else {
+      const view=viewFor(select.value);
+      const name=select.selectedOptions[0].textContent;
+      show(modelMesh(select.value,{view,opened:0,level:+level.value/100}),select.value==='bath'?name+' · '+bathViews[view][0]:name);
+    }
+  };
+  level.oninput=()=>{
+    levelControl.querySelector('output').value=level.value+'%';
+    camera.touch();
+    mesh=modelMesh(select.value,{view:viewFor(select.value),level:+level.value/100});
+    preview=prepareMesh(mesh);
+    draw();
   };
   $('#meshReset').onclick=()=>{
     resetMotion();
     clearWaterRipples(canvas);
     yaw.value=35;
-    pitch.value=32;
+    pitch.value=38;
+    if(!drain.hidden)updateCovers(0);
+    if(!levelControl.hidden){level.value=42;level.oninput();}
     zoom.value=1;
     camera.touch();
     draw();
@@ -605,5 +895,5 @@ function museum3dInit() {
     water.cleanup();
     resize.disconnect();
   };
-  show(modelMesh(select.value),select.selectedOptions[0].textContent);
+  select.onchange();
 }

@@ -20,3 +20,11 @@ test('semantic relevance can retrieve a passage without keyword overlap',()=>{
   assert.deepEqual(rankResearch(small,'Quaternion manifolds',[.09,.61]),[b]);
   assert.deepEqual(rankResearch(small,'Quaternion manifolds',[.09,.25]),[]);
 });
+
+test('changing room search preserves the uncertainty and cites the Great Bath plan',()=>{
+  const [passage]=rankResearch(index,'Did the Great Bath have changing rooms?');
+  assert.equal(passage.route,'object-great-bath');
+  assert.match(passage.text,/did not establish.*changing rooms/);
+  assert.match(passage.text,/mud-filled cells/);
+  assert.ok(passage.sources.some(s=>s.url.endsWith('70897.pdf#page=62')));
+});

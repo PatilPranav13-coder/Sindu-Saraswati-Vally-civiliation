@@ -21,6 +21,7 @@ function bindIdleCamera(canvas,{yaw,zoom,orbit,pitch,draw}) {
   let rotating=!reduced.matches, visible=false, timer=null, lastTick=null, angle=+yaw.value;
   let pinchZoom=+zoom.value, lastInput=performance.now();
 
+  let returningFrom=1;
   const setButton=()=>orbit.setAttribute('aria-pressed',String(rotating));
   const cancel=()=>{clearTimeout(timer);timer=null;};
   const queue=delay=>{cancel();timer=setTimeout(tick,delay);};
@@ -28,7 +29,7 @@ function bindIdleCamera(canvas,{yaw,zoom,orbit,pitch,draw}) {
     lastInput=performance.now();
     lastTick=null;
     angle=+yaw.value;
-    pinchZoom=+zoom.value;
+    returningFrom=pinchZoom=+zoom.value;
     if(!held.size)queue(cameraIdleDelay);
   };
   const tick=()=>{
@@ -37,8 +38,12 @@ function bindIdleCamera(canvas,{yaw,zoom,orbit,pitch,draw}) {
     const now=performance.now(), remaining=cameraIdleDelay-(now-lastInput);
     if(remaining>0){queue(remaining);return;}
     let changed=+zoom.value!==1;
-    if(changed)zoom.value=1;
-    pinchZoom=+zoom.value;
+    if(changed) {
+      const fraction=reduced.matches?1:Math.min(1,-remaining/420);
+      zoom.value=1+(returningFrom-1)*(1-fraction)**3;
+      pinchZoom=+zoom.value;
+      if(pinchZoom!==1)queue(24);
+    }
     if(rotating && visible) {
       angle=rotationAfterDrag(angle,(lastTick===null?0:Math.min(120,now-lastTick))*idleDegreesPerMillisecond);
       lastTick=now;
@@ -81,11 +86,12 @@ function bindIdleCamera(canvas,{yaw,zoom,orbit,pitch,draw}) {
   setButton();
   queue(cameraIdleDelay);
   const camera={
-    zoom,touch,
+    zoom,touch,draw,
     pinch(factor) {
       pinchZoom=Math.max(+zoom.min,Math.min(+zoom.max,pinchZoom*factor));
       const previous=zoom.value;
       zoom.value=pinchZoom;
+      returningFrom=+zoom.value;
       if(zoom.value!==previous)draw();
     },
     cleanup() {

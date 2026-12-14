@@ -65,3 +65,9 @@ SS_OLLAMA_MODEL=qwen2.5:3b python3 backend/server.py
 ```
 
 Open the server URL, sign in through the Research workspace, and select **Draft a cited answer** after a search. Only the current question and public archive excerpts go to the configured local model. The portal does not store drafts or send notebook contents. GitHub Pages supports search and has no Python or Ollama service. [Research methodology](docs/methodology.md)
+
+## Visiting the museum
+
+Open the home page for the illustrated introduction, or use **Explore → Field guides** for two guided investigations of water engineering and objects in use. The 3D museum includes 17 teaching models. Try `#museum3d?model=drain` to expose a covered channel, `#museum3d?model=bath` to compare the paved court with its buried foundations, or `#museum3d?model=perforated` to inspect a pierced vessel. The model selector and sliders work with a keyboard. Reduced motion disables automatic rotation and skips the moving cover sequence.
+
+The [model notes](docs/methodology.md#learning-from-a-model) describe which details are illustrative. The [asset register](docs/assets.md) credits the photographs and fonts and identifies generated artwork.

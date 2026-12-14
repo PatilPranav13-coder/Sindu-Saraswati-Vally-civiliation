@@ -194,3 +194,104 @@ test('masonry joints alternate by course and use a fixed color per block',()=>{
   assert.ok(tone(.23,.3,brick,.01)>tone(0,.3,brick,.01));
   assert.equal(tone(.16,.1,brick,.01),tone(.17,.11,brick,.01));
 });
+
+test('east foundation cells sit below the walk and appear in the cutaway',()=>{
+  const court=run("modelFor('bath')"), cut=run("modelFor('bath',{view:'foundations'})");
+  const paving=court.find(b=>b.y===8 && b.material==='paver' && b.d>1);
+  assert.ok(paving);
+  assert.ok(!cut.some(b=>b.y===8 && b.material==='paver' && b.d>1));
+  const beneath=boxes=>boxes.filter(b=>b.y===paving.y && b.d===paving.d && b.z===0);
+  const cells=beneath(cut).sort((a,b)=>a.x-b.x);
+  assert.equal(cells.length,11); // Two ends, four intermediate walls, five fills.
+  assert.ok(beneath(court).every(b=>Math.abs(b.h-paving.z)<1e-9));
+  let x=paving.x;
+  for(const [i,b] of cells.entries()) {
+    assert.ok(Math.abs(b.x-x)<1e-9);
+    assert.ok(i%2?b.h<paving.z:b.material==='brick' && b.h===paving.z);
+    x+=b.w;
+  }
+  assert.ok(Math.abs(x-paving.x-paving.w)<1e-9);
+  assert.equal(cut.filter(b=>b.pool).length,1);
+  assert.ok(!cut.some(b=>b.well));
+});
+
+test('the east range keeps the well clear of walls and separate from interactive water',()=>{
+  const boxes=run("modelFor('bath',{view:'east'})");
+  const rings=boxes.filter(b=>b.well).map(b=>b.well);
+  assert.equal(rings.length,2);
+  const [[cx,cy,z,inner,outer],shaft]=rings;
+  assert.deepEqual(Array.from(shaft.slice(0,3)),[cx,cy,z]);
+  assert.ok(shaft[6] && shaft[4]<inner);
+  for(const wall of boxes.filter(b=>b.z>=z)) {
+    const distance=Math.hypot(Math.max(wall.x-cx,0,cx-wall.x-wall.w),Math.max(wall.y-cy,0,cy-wall.y-wall.d));
+    assert.ok(distance>outer);
+  }
+  const mesh=run("prepareMesh(modelMesh('bath',{view:'east'}))");
+  assert.deepEqual(Array.from(mesh.labels,l=>l.text),['13','14','15','16']);
+  assert.ok(mesh.labels.every(l=>l.point.every(Number.isFinite)));
+  assert.equal(mesh.pools.length,0);
+  const context=run('greatBathContext()');
+  assert.match(context,/70897\.pdf#page=62/);
+  assert.match(context,/p\. 142/);
+  assert.doesNotMatch(context,/Possible changing room/);
+});
+
+test('the jar has 98 actual passages through one continuous, manifold shell',()=>{
+  const {vertices,faces}=run('piercedVessel()');
+  const edges=new Map();
+  for(const face of faces) {
+    assert.equal(new Set(face).size,face.length);
+    for(const [index,start] of face.entries()) {
+      const end=face[(index+1)%face.length],key=[Math.min(start,end),Math.max(start,end)].join('-');
+      const pair=edges.get(key)||[];
+      pair.push(Math.sign(start-end));
+      edges.set(key,pair);
+    }
+  }
+  assert.ok([...edges.values()].every(pair=>pair.length===2 && pair[0]===-pair[1]));
+  // Euler characteristic of a closed, connected, orientable mesh with 98 handles.
+  assert.equal(vertices.length-edges.size+faces.length,2-2*98);
+  assert.equal(run("parseOBJ(encodeOBJ(piercedVessel(),'Vessel')).faces.length"),faces.length);
+});
+
+test('all gallery models have finite geometry and nondegenerate faces',()=>{
+  for(const key of ['house','well','drain','brick','bath','reservoir','dock','gate','storage',
+    'city-harappa','city-dholavira','city-mohenjo','weight','jar','seal','perforated','bead']) {
+    const model=run('prepareMesh(modelMesh('+JSON.stringify(key)+'))');
+    assert.ok(model.vertices.flat().every(Number.isFinite),key);
+    assert.ok(model.normals.every(n=>Math.hypot(...n)>.99),key);
+  }
+});
+
+test('drain covers lift clear, slide and return to street level without moving the bed',()=>{
+  const closed=run("modelFor('drain',{opened:0})");
+  const opening=run("modelFor('drain',{opened:.125})");
+  const open=run("modelFor('drain',{opened:1})");
+  const slabs=arr=>arr.filter(b=>b.d===1.18);
+  assert.equal(slabs(closed).length,12);
+  assert.ok(slabs(opening)[0].z>slabs(closed)[0].z);
+  assert.equal(slabs(opening)[11].z,slabs(closed)[11].z);
+  assert.ok(slabs(open).every(b=>b.y>4.1 && Math.abs(b.z-1.06)<1e-6));
+  const bed=arr=>arr.filter(b=>b.material==='edge-brick');
+  assert.deepEqual(bed(closed),bed(open));
+  assert.ok(bed(open).every((b,i,blocks)=>!i||b.h<blocks[i-1].h));
+});
+
+test('water height stays within the coping and does not change staircase geometry',()=>{
+  for(const kind of ['bath','reservoir']){
+    const parts=level=>run('modelFor('+JSON.stringify(kind)+',{level:'+level+'})');
+    const low=parts(.05),high=parts(1);
+    assert.deepEqual(low.filter(b=>!b.pool),high.filter(b=>!b.pool));
+    for(const [i,b] of high.entries())if(b.pool){
+      assert.ok(low[i].h>0 && b.h>low[i].h && b.h<=b.clearance);
+    }
+  }
+  assert.equal(run("modelFor('bath',{view:'east',level:.5}).some(b=>b.pool)"),false);
+});
+
+test('teaching house includes movable objects without adding them to design-studio plans',()=>{
+  const house=run("modelFor('house')");
+  assert.equal(house.filter(b=>b.well).length,1);
+  assert.equal(house.filter(b=>b.pot).length,6);
+  assert.ok(!run("modelFor('house',{w:12,d:10,rooms:4,water:true})").some(b=>b.pot||b.well));
+});

@@ -22,6 +22,8 @@ function addInteriorObject(mesh,object) {
       const boxes=[];
       if(kind==='well') {
         boxes.push({well:[0,0,0,.50,.70,.54,true]});
+      } else if(kind==='jar-socket') {
+        boxes.push({well:[0,0,0,.36,.5,.08,true]});
       } else if(kind==='brick-hearth' || kind==='rectangular-hearth') {
         box(boxes,-.48,-.40,0,.96,.80,.045,'#61483a');
         box(boxes,-.48,-.4,.045,.96,.15,.18,'#a46f50','small-brick');
@@ -85,9 +87,20 @@ function interiorMesh(record,selected,includeIllustrative) {
   for(const room of record.rooms) {
     const [x,y,w,d]=room.bounds;
     const floor=room.id===selected?'#c78855':room.outside?'#c9ae88':'#e2c9a5';
-    box(boxes,x,y,0,w,d,.15,floor);
+    box(boxes,x,y,0,w,d,.15,floor,room.paving);
   }
   for(const [x,y,w,d] of record.walls)box(boxes,x,y,.15,w,d,.7,'#ad8263','mud-brick');
+  // Continuous surfaces keep the passage and thresholds under the room highlights.
+  for(const [x,y,w,d] of record.surfaces||[])box(boxes,x,y,0,w,d,.14,'#ccb18a');
+  // These wall segments run along Y. Keep the sill solid, leaving a real
+  // opening through the masonry, and leave any adjoining passage clear.
+  for(const {x,y,w,d,offset,span,sill,head,height} of record.windows||[]) {
+    const segment=(start,length,z,h)=>box(boxes,x,y+start,.15+z,w,length,h,'#ab7451','brick');
+    segment(0,offset,0,height);
+    segment(offset+span,d-offset-span,0,height);
+    segment(offset,span,0,sill);
+    segment(offset,span,head,height-head);
+  }
   const model=boxMesh(boxes);
   record.walls.forEach(([x,y,w,d,angle],index)=>{
     if(!angle)return;
@@ -128,7 +141,7 @@ function houseInteriorsPage() {
     '<label>Excavated house<select id="interiorHouse">'+
     groups+'</select></label>'+
     '<canvas class="canvas" id="interiorCanvas" aria-label="Roofless schematic of selected house" aria-describedby="interiorCaption"></canvas>'+
-    '<p class="canvas-note" id="interiorCaption">Drag to rotate. Select a room to highlight it.</p>'+
+    '<p class="canvas-note" id="interiorCaption"></p><button type="button" id="interiorDetail" hidden></button>'+
     '<div class="model-controls"><label>Rotation<input type="range" min="0" max="360" step=".1" value="35" id="interiorYaw"></label>'+
     '<label>Elevation<input type="range" min="20" max="90" value="47" id="interiorPitch"></label>'+
     '<label>Zoom<input type="range" min=".5" max="2" step=".05" value="1" id="interiorZoom"></label></div>'+modelOrbitButton('interiorOrbit')+
@@ -143,15 +156,35 @@ function initHouseInteriors() {
   const canvas=$('#interiorCanvas'), select=$('#interiorHouse'), props=$('#interiorProps');
   const yaw=$('#interiorYaw'), pitch=$('#interiorPitch'), zoom=$('#interiorZoom');
   const rooms=$('#interiorRooms'), evidence=$('#interiorEvidence');
-  let record, room, mesh;
+  const detailButton=$('#interiorDetail'), caption=$('#interiorCaption');
+  let record, room, mesh, detail=null, previousView;
+  const setDetail=next=>{
+    if(next) {
+      previousView=[yaw.value,pitch.value,zoom.value];
+      yaw.value=next.yaw;
+      pitch.value=next.pitch;
+      zoom.value=1;
+    } else if(detail) {
+      [yaw.value,pitch.value,zoom.value]=previousView;
+    }
+    detail=next;
+    detailButton.hidden=!record.detail;
+    detailButton.textContent=detail?'Show whole house':record.detail?.label||'';
+    caption.textContent=detail?.caption||'Drag to rotate. Select a room to highlight it.';
+    if(detail) {
+      const photo=record.visualReferences.find(r=>r.id===detail.reference);
+      caption.insertAdjacentHTML('beforeend',' <a href="'+esc(photo.url)+'" target="_blank" rel="noopener">'+esc(photo.title)+'</a>');
+    }
+  };
   const draw=()=>meshDraw(canvas,mesh,+yaw.value,+pitch.value,+zoom.value);
   const camera=bindIdleCamera(canvas,{yaw,pitch,zoom,orbit:$('#interiorOrbit'),draw});
   const redraw=()=>{
     camera.touch();
-    mesh=prepareMesh(interiorMesh(record,room.id,props.checked));
+    mesh=prepareMesh(interiorMesh(record,room.id,props.checked),detail);
     draw();
   };
   const showRoom=selected=>{
+    if(detail && detail.room!==selected.id)setDetail(null);
     room=selected;
     for(const button of rooms.querySelectorAll('button')) {
       button.setAttribute('aria-pressed',String(button.dataset.room===room.id));
@@ -172,6 +205,7 @@ function initHouseInteriors() {
   };
   const selectHouse=()=>{
     record=HOUSE_INTERIORS.find(r=>r.id===select.value)||HOUSE_INTERIORS[0];
+    setDetail(null);
     $('#interiorTitle').textContent=record.title;
     $('#interiorPlan').textContent=record.planNote;
     rooms.replaceChildren(...record.rooms.map(r=>{
@@ -190,6 +224,10 @@ function initHouseInteriors() {
       record.visualReferences.map(reference=>'<li><a href="'+esc(reference.url)+'" target="_blank" rel="noopener">'+
         esc(reference.title)+'</a> · '+esc(reference.note)+'</li>').join('')+'</ul>':'');
     showRoom(record.rooms.find(r=>r.objects.length)||record.rooms[0]);
+  };
+  detailButton.onclick=()=>{
+    setDetail(detail?null:record.detail);
+    showRoom(detail?record.rooms.find(r=>r.id===detail.room):room);
   };
   select.onchange=selectHouse;
   props.onchange=()=>showRoom(room);

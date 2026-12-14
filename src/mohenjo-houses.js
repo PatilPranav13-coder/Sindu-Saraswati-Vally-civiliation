@@ -91,13 +91,27 @@ const MOHENJO_HOUSES=[
   },
   {
     id:'mohenjo-vs-a-2-xiii',title:'VS Area, Block 2 · House XIII',site:'Mohenjo-daro',
-    planNote:'Selected rooms redrawn from the area plan and House XIII oblique view. Courts 69, 67, and 57 sit on the street-facing side. Upper structures and minor cells have been omitted.',
-    sources:[{id:'marshall-report',locator:'Vol. I, pp. 20–22 and 218–219; pl. VI (oblique view)'},{id:'marshall-plates',locator:'Vol. III, pls. LIII, LV, LVI(c)'}],
-    visualReferences:[{url:MOHENJO_SOURCE.url,title:'House XIII excavation view, Plate VI',note:'The oblique view shows courtyards, wall divisions and surviving brickwork.'}],
+    planNote:'Three entrances faced First Street. The model uses the room numbers on Plates VI and LIII. The caption to Plate LV(c) gives a different number for the window beside Court 57. Wall heights and the top of the window are schematic.',
+    sources:[{id:'marshall-report',locator:'Vol. I, pp. 20–22 and 218–219, pl. VI (oblique view)'},{id:'marshall-plates',locator:'Vol. III, p. viii, pls. LIII, LV(a, c), LVI(c)'}],
+    visualReferences:[
+      {url:MOHENJO_SOURCE.url+'/page/n54/mode/1up',title:'House XIII description, p. 20',note:'The text places the large window between Court 57 and paved Room 59.'},
+      {url:MOHENJO_SOURCE.url+'/page/n55/mode/1up',title:'House XIII, Plate VI',note:'The projection looks from First Street into the three courts.'},
+      {url:'https://ignca.gov.in/Asi_data/48270.pdf#page=84',title:'VS Area plan, Plate LIII',note:'Room 59 lies west of Court 57. Room 58 adjoins Vestibule 68 near the street.'},
+      {url:'https://ignca.gov.in/Asi_data/48270.pdf#page=11',title:'Photograph index, p. viii',note:'The entry for Plate LV(c) names Room 58.'},
+      {id:'plate-lv-c',url:'https://ignca.gov.in/Asi_data/48270.pdf#page=88',title:'Court 57 photograph, Plate LV(c)',note:'At lower right, compare the raised window sill with the full-height opening beside it. The caption also names Room 58.'}
+    ],
     walls:[[0,0,22,.43],[0,0,.43,27],[0,26.57,22,.43],[21.57,0,.43,5.5],[21.57,6.8,.43,7.7],[21.57,16,.43,7.6],[21.57,25,.43,2],
-      [0,10,5.7,.4],[7.1,10,2.6,.4],[9.7,0,.4,11.4],[9.7,12.7,.4,3.9],[9.7,18,.4,9],
+      [0,10,5.7,.4],[7.1,10,2.6,.4],[9.7,0,.4,11.4],[9.7,12.7,.4,3.9],[9.7,18,.4,2.38],
       [10,5.3,4,.38],[15.2,5.3,6.5,.38],[10,11.55,6.5,.38],[18,11.55,4,.38],
-      [9.8,19.5,6,.38],[17.3,19.5,4.3,.38],[0,20,4.2,.38],[5.3,20,4.6,.38],[4.7,20.4,.38,6.3]],
+      [9.8,19.5,6,.38],[17.3,19.5,4.3,.38],[0,20,4.2,.38],[5.3,20,4.4,.38],[4.7,20.38,.38,6.19],
+      // Vestibule 68 and the oblique street-side wall of Room 58.
+      [17.3,11.55,.38,2.95],[17.3,16,.38,3.5],[19.1,16.1,2.5,.34],[19.97,16.31,.35,3.35,17],
+      // The passage south of Room 59 remains open to Court 57.
+      [5.08,24.46,2.24,.34],[8.5,24.46,1.2,.34],[19.75,23.28,1.82,.32]],
+    detail:{room:'r57',reference:'plate-lv-c',label:'Inspect the Court 57 window',center:[11.7,23.32,.75],width:8.8,yaw:90,pitch:23,
+      caption:'View from Court 57 towards Room 59. Compare the raised sill and the passage beside it. The caption calls this Room 58.'},
+    surfaces:[[5.08,20.38,16.49,6.19],[17.68,16,3.89,3.5]],
+    windows:[{x:9.7,y:20.38,w:.4,d:4.42,offset:1.4,span:1.74,sill:.58,head:1.65,height:1.96}],
     rooms:[
       {id:'r76',label:'Room 76 · deep wall niches',bounds:[.5,.48,9.05,9.28],
         evidence:'Five deep niches with double reveals were recorded. Fragments of a pierced alabaster lattice (VS 2766) also came from this room.',
@@ -115,14 +129,31 @@ const MOHENJO_HOUSES=[
         evidence:'Nine stair treads survived in good condition. The excavator inferred the room may have been open to the sky.',
         use:'The stair gave access above the ground floor. An open stair court is plausible.',locator:'p. 219, pl. VI',
         objects:[{kind:'stairs',x:5.8,y:16.4,scale:1.25,label:'Schematic stair flight',illustrative:true}]},
-      {id:'r67',label:'Court 67 · middle forecourt',bounds:[10.3,12.05,11.1,7.24],
-        evidence:'The report places a stair west of this middle forecourt.',
-        use:'The layout suggests circulation between front courts and interior spaces. The model does not assign specific domestic work.',locator:'pp. 218–219, pl. VI',
+      {id:'r67',label:'Court 67 · middle forecourt',bounds:[10.3,12.05,6.82,7.24],
+        evidence:'A doorway led from Vestibule 68 into the middle court. A stair lay to the west.',
+        use:'The court connected the entrance to interior spaces. The excavator suggested that it also admitted light and air.',locator:'p. 20, pl. VI',
         objects:[]},
-      {id:'r57',label:'Court 57 · storage jar hollows',bounds:[10.3,20.05,11.1,6.4],
-        evidence:'This court retained brick paving and two brick-lined hollows that the report compared to the jar supports in House II.',
-        use:'Storage is suggested by the hollows. The vessels visualize how the supports may have worked.',locator:'p. 218, pl. VI',
-        objects:[{kind:'jar',x:14.4,y:23.1,scale:.86,label:'Illustrative jar above a brick-lined hollow',illustrative:true},{kind:'jar',x:16.6,y:23.55,scale:.76,label:'Second illustrative storage vessel',illustrative:true}]}
+      {id:'r68',label:'Vestibule 68 · street entrance',bounds:[17.76,12.05,3.72,3.95],
+        evidence:'The central entrance from First Street opened into this small vestibule, with another doorway opposite it into Court 67.',
+        use:'A visitor could enter Court 67 through this space. Court 57 had its own street entrance.',locator:'p. 20, pl. VI',
+        objects:[]},
+      {id:'r58',label:'Room 58 · beside the vestibule',bounds:[17.76,16.54,1.65,2.83],
+        evidence:'Plates VI and LIII place 58 beside Vestibule 68, with an angled east wall. The caption of Plate LV(c) also uses 58 for the room beyond the Court 57 window, where the text names Room 59.',
+        use:'The excavator interpreted the small room by the main entrance as a porter’s lodge. The plan alone cannot establish who occupied it.',locator:'p. 20, pl. VI and vol. III, pls. LIII, LV(c)',
+        objects:[]},
+      {id:'r59',label:'Room 59 · window to Court 57',bounds:[5.18,20.48,4.42,3.88],paving:'edge-brick',
+        evidence:'The written account describes a brick-on-edge floor and a large window between Room 59 and Court 57. Plate LV(c) shows a raised sill beside an open passage, but its caption and the index say Room 58.',
+        use:'Light could enter from Court 57. The excavator considered a kitchen and storeroom in this part of the house, but the window cannot establish either use.',locator:'p. 20, pl. VI and vol. III, pls. LIII, LV(c)',
+        objects:[]},
+      {id:'r57',label:'Court 57 · window and jar hollows',bounds:[10.2,20.05,11.2,6.4],paving:'edge-brick',
+        evidence:'Strips of brick-on-edge paving and two brick-lined hollows survived. The window in the west wall has a raised sill. The adjacent passage opens at floor level.',
+        use:'The hollows may have supported large jars. Hide illustrative objects to see both sockets. The model follows the text and plan for Room 59, although Plate LV(c) names Room 58.',locator:'pp. 20 and 218, vol. III, pl. LV(c)',
+        objects:[
+          {kind:'jar-socket',x:12.06,y:21.3,label:'Northern brick-lined hollow, schematic position'},
+          {kind:'jar-socket',x:12.91,y:24.02,label:'Southern brick-lined hollow, schematic position'},
+          {kind:'jar',x:12.06,y:21.3,scale:1.11,label:'Illustrative jar over the northern hollow',illustrative:true},
+          {kind:'jar',x:12.91,y:24.02,scale:1.05,label:'Illustrative jar over the southern hollow',illustrative:true}
+        ]}
     ]
   },
   {

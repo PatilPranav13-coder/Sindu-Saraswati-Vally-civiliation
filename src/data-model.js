@@ -25,6 +25,6 @@ function buildSearchIndex(d,e,titles,ledger){const all=[];const add=(title,descr
 function findMatches(index,query){const q=searchText(query);if(!q)return [];const words=q.split(' ');return index.filter(r=>words.every(w=>r.text.includes(w))).sort((a,b)=>Number(searchText(b.title).includes(q))-Number(searchText(a.title).includes(q)))}
 
 function resolveRoute(hash,titles,records){const path=String(hash||'').replace(/^#/,'')||'home';
-  const id=path.startsWith('updates?')?'updates':path;
+  const id=/^(updates|museum3d)\?/.test(path)?path.split('?')[0]:path;
   const objectRecord=id.startsWith('object-')?records.find(r=>'object-'+r.id===id):null;return {id:Object.prototype.hasOwnProperty.call(titles,id)||id==='search'||objectRecord?id:'home',objectRecord:objectRecord||null}}
 if(typeof module!=='undefined')module.exports={safeHttps,slug,sourceIds,validateArchive,normalizeArchive,searchText,buildSearchIndex,findMatches,resolveRoute};
