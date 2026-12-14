@@ -47,3 +47,46 @@ test('all models render finite meshes and can hide illustrative objects',()=>{
   }
   assert.ok(hidden>0);
 });
+
+test('House XIII preserves the raised window, adjoining passage and conflicting room numbers',()=>{
+  const house=run("MOHENJO_HOUSES.find(h=>h.id==='mohenjo-vs-a-2-xiii')");
+  const room=id=>house.rooms.find(r=>r.id===id);
+  const court=room('r57'), west=room('r59'), entry=room('r58');
+  const [window]=house.windows;
+  assert.ok(west.bounds[0]+west.bounds[2]<=window.x);
+  assert.ok(court.bounds[0]>=window.x+window.w);
+  assert.ok(entry.bounds[1]+entry.bounds[3]<court.bounds[1]);
+  assert.match(west.evidence,/Room 58/);
+  assert.match(court.use,/Room 59/);
+  assert.ok(house.visualReferences.some(r=>r.url.endsWith('48270.pdf#page=11')));
+  assert.ok(house.visualReferences.some(r=>r.id===house.detail.reference && r.url.endsWith('48270.pdf#page=88')));
+
+  const fixed=run("interiorMesh")(house,court.id,false);
+  const wallFaces=fixed.faces.filter(face=>face.every(i=>Math.abs(fixed.vertices[i][0]-window.x-window.w)<1e-8));
+  const covers=(y,z)=>wallFaces.some(face=>{
+    const points=face.map(i=>fixed.vertices[i]);
+    return points.some(p=>p[1]<y) && points.some(p=>p[1]>y) &&
+      points.some(p=>p[2]<z) && points.some(p=>p[2]>z);
+  });
+  const middle=window.y+window.offset+window.span/2;
+  assert.ok(covers(middle,.3)); // Sill
+  assert.ok(!covers(middle,1));
+  assert.ok(covers(middle,2));
+  assert.ok(!covers(window.y+window.d+.5,.3)); // Passage
+  const close=run('prepareMesh')(fixed,house.detail);
+  assert.ok(close.focus.width>0 && close.focus.center.every(Number.isFinite));
+  assert.equal(close.vertices.length,fixed.vertices.length);
+});
+
+test('Court 57 keeps the pair of brick-lined hollows when jars are hidden',()=>{
+  const court=run("MOHENJO_HOUSES.find(h=>h.id==='mohenjo-vs-a-2-xiii').rooms.find(r=>r.id==='r57')");
+  const sockets=court.objects.filter(o=>o.kind==='jar-socket' && !o.illustrative);
+  const jars=court.objects.filter(o=>o.kind==='jar' && o.illustrative);
+  assert.equal(sockets.length,2);
+  assert.equal(jars.length,2);
+  for(const {x,y} of sockets)assert.ok(jars.some(j=>j.x===x && j.y===y));
+  const excerpt={rooms:[court],walls:[]};
+  const fixed=run('interiorMesh')(excerpt,court.id,false);
+  assert.ok(fixed.vertices.length>8);
+  assert.ok(run('interiorMesh')(excerpt,court.id,true).vertices.length>fixed.vertices.length);
+});

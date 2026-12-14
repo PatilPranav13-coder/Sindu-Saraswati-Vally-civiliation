@@ -18,6 +18,14 @@ def public_passages(root):
                 'title':c['author'], 'text':c['statement'], 'kind':c['kind'],
                 'limit':c['qualification']
             }
+    for r in archive['artifacts']:
+        if r['sourceUrl'].startswith('https://'):
+            passages['artifact:'+r['id']]={
+                'title':r['title'],
+                'text':' '.join(r[k] for k in ('findspot','material','dateDescription','interpretation','observation','collection')),
+                'kind':r.get('sourceLabel','Object catalogue'),
+                'limit':'Findspots, dates and interpretations have different degrees of certainty. Check the individual record.'
+            }
     for r in archive['encyclopedia']:
         if any(s['url'].startswith('https://') for s in r['sources']):
             for i,s in enumerate(r['sections']):

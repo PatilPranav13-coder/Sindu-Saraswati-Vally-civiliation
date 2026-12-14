@@ -43,6 +43,8 @@ Regenerate `data/archive.json` whenever canonical records change. The normalized
 
 ## Research integrity
 
+Open `#updates` for research findings by topic, including charts for Khirsara crops and the 2013–16 Rakhigarhi cemetery. The [review of twelve Indus studies](docs/indus-research-findings.md) compares earlier coverage with the evidence added to the archive. Each study links to the cited publication and its supporting claims.
+
 The script is undeciphered; pattern statistics are not translations. The paper is a research manuscript, not peer-reviewed. Dates, site coordinates, photograph rights and interpretations require source review. 3D scenes and the house design tool are schematic and rule-based, not measured reconstructions or a trained AI.
 
 See [methodology](docs/methodology.md), [data policy](docs/data-policy.md), [contributing](CONTRIBUTING.md), and [Phase 1 audit](docs/phase-1-audit.md).
@@ -63,3 +65,15 @@ SS_OLLAMA_MODEL=qwen2.5:3b python3 backend/server.py
 ```
 
 Open the server URL, sign in through the Research workspace, and select **Draft a cited answer** after a search. Only the current question and public archive excerpts go to the configured local model. The portal does not store drafts or send notebook contents. GitHub Pages supports search and has no Python or Ollama service. [Research methodology](docs/methodology.md)
+
+## Visiting the museum
+
+Open the home page for the illustrated introduction, or use **Explore → Field guides** for two guided investigations of water engineering and objects in use. The 3D museum includes 17 teaching models. Try `#museum3d?model=drain` to expose a covered channel, `#museum3d?model=bath` to compare the paved court with its buried foundations, or `#museum3d?model=perforated` to inspect a pierced vessel. The model selector and sliders work with a keyboard. Reduced motion disables automatic rotation and skips the moving cover sequence.
+
+The [model notes](docs/methodology.md#learning-from-a-model) describe which details are illustrative. The [asset register](docs/assets.md) credits the photographs and fonts and identifies generated artwork.
+
+## Photographed artifacts
+
+Choose **Explore → Artifact archive** or open `#artifacts`. Search by object, material, place or accession number. Try `57.99.7`, `toy` or `Priest-King`. Each catalogue page links to its evidence. The [photograph register](docs/finds.md) explains what is included and credits the images.
+
+When adding a find, keep its twelve catalogue fields in `data.js` and supply an `artifactNotes` entry keyed by the Met object ID or the unique object name. Include a description of visible details, the source, and any verified image with its author and licence. Run `npm run export:data` and `npm test` after changing the catalogue.

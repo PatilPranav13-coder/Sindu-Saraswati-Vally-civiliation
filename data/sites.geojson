@@ -19,7 +19,9 @@
           "V1940",
           "MILL",
           "TABLET",
-          "ISO"
+          "ISO",
+          "FUELS",
+          "ANIMALS"
         ],
         "major": true,
         "periods": [
@@ -100,7 +102,9 @@
         "sourceIds": [
           "ASI",
           "DNA",
-          "PIB"
+          "PIB",
+          "SYNCH",
+          "RGR7"
         ],
         "major": true,
         "periods": [
@@ -380,7 +384,9 @@
         "precision": "approximate",
         "sourceIds": [
           "FAR08",
-          "ISO"
+          "ISO",
+          "LIPIDS",
+          "ANIMALS"
         ],
         "major": false,
         "periods": [

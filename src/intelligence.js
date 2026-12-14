@@ -12,17 +12,24 @@ function researchPassages(archive,ledger) {
   const sites=new Map(archive.sites.map(x=>[x.id,x.name]));
   const objects=new Map(archive.encyclopedia.map(x=>[x.id,x]));
   const records=new Map(archive.sources.map(x=>[x.id,x]));
+  const studies=new Map((ledger.studyUpdates||[]).flatMap(s=>s.claimIds.map(id=>[id,s])));
   return [
     ...ledger.claims.map(c=>{
-      const object=objects.get(c.recordId);
+      const object=objects.get(c.recordId), study=studies.get(c.id);
       return {
-        id:'claim:'+c.id, title:object?.name||sites.get(c.recordId)||c.author||'Evidence ledger',
+        id:'claim:'+c.id, title:study?.title||object?.name||sites.get(c.recordId)||c.author||'Evidence ledger',
         text:c.statement, kind:c.kind, limit:c.qualification,
         locator:[c.page&&'p. '+c.page,c.figure&&'fig. '+c.figure,c.table&&'table '+c.table,c.section].filter(Boolean).join(' · '),
         sources:[{url:c.sourceUrl,title:records.get(c.sourceId)?.title||c.author||'Supporting source'}],
-        route:object?'object-'+object.id:'ledger'
+        route:study?'updates?paper='+study.sourceId:object?'object-'+object.id:'ledger'
       };
     }),
+    ...(archive.artifacts||[]).map(r=>({
+      id:'artifact:'+r.id,title:r.title||r.name,text:[r.findspot,r.material,r.dateDescription,r.interpretation,r.observation,r.collection].join(' '),
+      kind:r.sourceLabel||'Object catalogue',limit:'Findspots, dates and interpretations have different degrees of certainty. Check the individual record.',
+      sources:[{title:r.sourceLabel||r.collection,url:r.sourceUrl},...(r.additionalSource?[r.additionalSource]:[])],
+      route:'artifacts?find='+r.id
+    })),
     ...archive.encyclopedia.flatMap(r=>r.sections.map((s,i)=>({
       id:'object:'+r.id+':'+i, title:r.name+' · '+s.title, text:s.text, kind:s.status,
       limit:'The listed references cover the catalogue record as a whole.',

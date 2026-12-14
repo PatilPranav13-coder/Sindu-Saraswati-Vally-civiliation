@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "siteMetadata": {
     "site-mehrgarh": {
       "id": "site-mehrgarh",
@@ -576,6 +576,114 @@
       "classification": "Scholarly chapter based on excavation research",
       "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Measuring%20the%20Harappan%20World.pdf#page=11",
       "title": "Measuring the Harappan world"
+    },
+    "BHANDO": {
+      "author": "Jiménez-Arteaga et al.",
+      "year": 2025,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1038/s41598-025-20110-w",
+      "title": "New evidence reveals dispersal of pearl millet from West Africa to South Asia by 2500 BCE",
+      "journal": "Scientific Reports",
+      "fullText": "https://www.nature.com/articles/s41598-025-20110-w"
+    },
+    "DAIRY": {
+      "author": "Chakraborty et al.",
+      "year": 2020,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1038/s41598-020-72963-y",
+      "title": "Compound specific isotope analysis of lipid residues provides the earliest direct evidence of dairy product processing in South Asia",
+      "journal": "Scientific Reports",
+      "fullText": "https://www.nature.com/articles/s41598-020-72963-y"
+    },
+    "LIPIDS": {
+      "author": "Suryanarayan et al.",
+      "year": 2021,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1016/j.jas.2020.105291",
+      "title": "Lipid residues in pottery from the Indus Civilisation in northwest India",
+      "journal": "Journal of Archaeological Science",
+      "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829615/"
+    },
+    "RICE": {
+      "author": "Bates, Petrie & Singh",
+      "year": 2017,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1016/j.jas.2016.04.018",
+      "title": "Approaching rice domestication in South Asia: New evidence from Indus settlements in northern India",
+      "journal": "Journal of Archaeological Science",
+      "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7773629/"
+    },
+    "KHIRSARA": {
+      "author": "Pokharia et al.",
+      "year": 2017,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1371/journal.pone.0185684",
+      "title": "Altered cropping pattern and cultural continuation with declined prosperity following abrupt and extreme arid event at ~4,200 yrs BP: Evidence from an Indus archaeological site Khirsara, Gujarat, western India",
+      "journal": "PLOS ONE",
+      "fullText": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185684"
+    },
+    "FUELS": {
+      "author": "Lancelotti",
+      "year": 2018,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1371/journal.pone.0192364",
+      "title": "'Not all that burns is wood'. A social perspective on fuel exploitation and use during the Indus urban period (2600-1900 BC)",
+      "journal": "PLOS ONE",
+      "fullText": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0192364"
+    },
+    "POTTERS": {
+      "author": "Parikh & Petrie",
+      "year": 2019,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1080/00438243.2019.1601463",
+      "title": "‘We are inheritors of a rural civilisation’: rural complexity and the ceramic economy in the Indus Civilisation in northwest India",
+      "journal": "World Archaeology",
+      "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643715/"
+    },
+    "KUNAL": {
+      "author": "Kanth, Singh & Mani",
+      "year": 2022,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1002/ansa.202100050",
+      "title": "Archaeometallurgical characterisation of ancient copper slags from pre‐Harappan site, Kunal, India",
+      "journal": "Analytical Science Advances",
+      "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10989616/"
+    },
+    "ANIMALS": {
+      "author": "Petrie et al.",
+      "year": 2024,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1038/s41598-023-50249-3",
+      "title": "Animal movement on the hoof and on the cart and its implications for understanding exchange within the Indus Civilisation",
+      "journal": "Scientific Reports",
+      "fullText": "https://www.nature.com/articles/s41598-023-50249-3"
+    },
+    "CHOLO": {
+      "author": "Orengo et al.",
+      "year": 2020,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1073/pnas.2005583117",
+      "title": "Automated detection of archaeological mounds using machine-learning classification of multisensor and multitemporal satellite data",
+      "journal": "PNAS",
+      "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414161/"
+    },
+    "SYNCH": {
+      "author": "Petrie & Lynam",
+      "year": 2020,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1080/00934690.2019.1664848",
+      "title": "Revisiting Settlement Contemporaneity and Exploring Stability and Instability: Case Studies from the Indus Civilization",
+      "journal": "Journal of Field Archaeology",
+      "fullText": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7665820/"
+    },
+    "RGR7": {
+      "author": "Shinde et al.",
+      "year": 2018,
+      "classification": "Peer-reviewed journal article",
+      "url": "https://doi.org/10.1371/journal.pone.0192299",
+      "title": "Archaeological and anthropological studies on the Harappan cemetery of Rakhigarhi, India",
+      "journal": "PLOS ONE",
+      "fullText": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0192299"
     }
   },
   "claims": [
@@ -1138,6 +1246,390 @@
       "verification": "Source page and text inspected",
       "qualification": "Published assignment to Hemmy category J; possible reuse as hammerstone/pestle; numerical fit is poor and assignment should be tested",
       "kind": "Reported measurement"
+    },
+    {
+      "id": "bhando-ash",
+      "recordId": "topic-trade-pearl-millet-in-the-lower-indus-valley",
+      "statement": "Researchers identified three charred pearl millet grains in an ash deposit in layer 4B-2 at Bhando Qubo, Sindh.",
+      "sourceId": "BHANDO",
+      "author": "Jiménez-Arteaga et al.",
+      "publicationYear": 2025,
+      "page": null,
+      "figure": "2",
+      "table": null,
+      "section": "Results, Macroremains",
+      "sourceUrl": "https://www.nature.com/articles/s41598-025-20110-w",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The ash may mark a fireplace. The exact activity remains uncertain.",
+      "kind": "Excavated context"
+    },
+    {
+      "id": "bhando-dates",
+      "recordId": "topic-trade-pearl-millet-in-the-lower-indus-valley",
+      "statement": "Two pearl millet grains from Bhando Qubo dated to 2578–2358 and 2576–2356 cal BCE respectively.",
+      "sourceId": "BHANDO",
+      "author": "Jiménez-Arteaga et al.",
+      "publicationYear": 2025,
+      "page": null,
+      "figure": "2",
+      "table": null,
+      "section": "Results, Macroremains",
+      "sourceUrl": "https://www.nature.com/articles/s41598-025-20110-w",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "These are the 95.4% calibrated ranges for PM ARCH 2 and 3, before sequence modelling. Neither range dates the first arrival of the crop.",
+      "kind": "Radiocarbon dates"
+    },
+    {
+      "id": "dairy-selection",
+      "recordId": "topic-culture-dairy-foods-at-kotada-bhadli",
+      "statement": "Researchers selected 21 of 59 pottery fragments from Kotada Bhadli for isotope analysis because the residues showed signs of animal fats.",
+      "sourceId": "DAIRY",
+      "author": "Chakraborty et al.",
+      "publicationYear": 2020,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Samples · Results and discussion",
+      "sourceUrl": "https://www.nature.com/articles/s41598-020-72963-y",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "Selection favoured preserved animal fats and does not represent all meals.",
+      "kind": "Sample selection"
+    },
+    {
+      "id": "dairy-fat",
+      "recordId": "topic-culture-dairy-foods-at-kotada-bhadli",
+      "statement": "At Kotada Bhadli at least five of the 21 tested samples retained a dairy fat signal under the more conservative isotope criterion.",
+      "sourceId": "DAIRY",
+      "author": "Chakraborty et al.",
+      "publicationYear": 2020,
+      "page": null,
+      "figure": "5",
+      "table": null,
+      "section": "Results and discussion",
+      "sourceUrl": "https://www.nature.com/articles/s41598-020-72963-y",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The researchers allowed for mixtures of body fats and dairy fats. The evidence does not identify a recipe.",
+      "kind": "Residue interpretation"
+    },
+    {
+      "id": "lipids-samples",
+      "recordId": "perforated-jar",
+      "statement": "In northwest India, 15 of 23 perforated vessel fragments had lipid concentrations comparable to rim sherds from other vessel forms.",
+      "sourceId": "LIPIDS",
+      "author": "Suryanarayan et al.",
+      "publicationYear": 2021,
+      "page": null,
+      "figure": "8",
+      "table": null,
+      "section": "4.5. Patterns of vessel usage",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829615/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "Eight fragments contained less than 5 micrograms of lipid per gram. The sample does not include a demonstrated match to the illustrated museum vessel.",
+      "kind": "Reported measurement"
+    },
+    {
+      "id": "lipids-sites",
+      "recordId": "site-farmana",
+      "statement": "At Farmana, 18 of 30 pottery samples exceeded the study’s threshold of 5 micrograms of lipid per gram.",
+      "sourceId": "LIPIDS",
+      "author": "Suryanarayan et al.",
+      "publicationYear": 2021,
+      "page": null,
+      "figure": null,
+      "table": "4",
+      "section": "3.1. Survival of absorbed residues",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829615/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The threshold measures residue recovery across vessel types. It does not identify food or show the frequency of cooking.",
+      "kind": "Reported measurement"
+    },
+    {
+      "id": "rice-bases",
+      "recordId": "topic-science-rice-before-irrigated-paddies",
+      "statement": "In Mature Harappan context 514 at Masudpur VII, 75.84% of rice spikelet bases were wild-type, 9.55% domesticated-type and 14.61% immature.",
+      "sourceId": "RICE",
+      "author": "Bates, Petrie & Singh",
+      "publicationYear": 2017,
+      "page": null,
+      "figure": null,
+      "table": "2",
+      "section": "5.1.1. Masudpur VII",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7773629/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The percentages describe the recovered bases in one context. These categories do not give the area under rice.",
+      "kind": "Plant remains"
+    },
+    {
+      "id": "rice-weeds",
+      "recordId": "topic-science-rice-before-irrigated-paddies",
+      "statement": "Weed remains at Masudpur I, Masudpur VII and Bahola include wetland and dryland species with no consistent shift toward wetter cultivation across the sequence.",
+      "sourceId": "RICE",
+      "author": "Bates, Petrie & Singh",
+      "publicationYear": 2017,
+      "page": null,
+      "figure": "5",
+      "table": "5",
+      "section": "5.2. Weeds and 7. Conclusions",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7773629/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The authors could not infer a single transition to flooded rice paddies from these assemblages.",
+      "kind": "Environmental evidence"
+    },
+    {
+      "id": "khirsara-early",
+      "recordId": "topic-decline-changing-crops-at-khirsara",
+      "statement": "At Khirsara, barley accounted for about 73% and small-grained millets about 14% of the phase 1A crop remains.",
+      "sourceId": "KHIRSARA",
+      "author": "Pokharia et al.",
+      "publicationYear": 2017,
+      "page": null,
+      "figure": "4C",
+      "table": "1",
+      "section": "Macrobotanical remains",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185684",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "Different crops produce different numbers of seeds and survive charring differently.",
+      "kind": "Plant remains"
+    },
+    {
+      "id": "khirsara-change",
+      "recordId": "topic-decline-changing-crops-at-khirsara",
+      "statement": "Small-grained millets at Khirsara accounted for about 68% of crop remains in the transition and 85% in phase 1B.",
+      "sourceId": "KHIRSARA",
+      "author": "Pokharia et al.",
+      "publicationYear": 2017,
+      "page": null,
+      "figure": "4A–B",
+      "table": null,
+      "section": "Macrobotanical remains",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185684",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The study proposes a response to dry conditions. These percentages alone cannot establish the cause of change.",
+      "kind": "Plant remains"
+    },
+    {
+      "id": "fuels-hearths",
+      "recordId": "site-harappa",
+      "statement": "Dung-related mineral spheres called spherulites occurred in 2 of 4 fireplace samples from Harappa and 7 of 8 from Kanmer.",
+      "sourceId": "FUELS",
+      "author": "Lancelotti",
+      "publicationYear": 2018,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Spherulite and chemical analyses",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0192364",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "These are small samples of fireplace deposits. Absence of the spheres does not rule out dung use.",
+      "kind": "Reported measurement"
+    },
+    {
+      "id": "fuels-fuel",
+      "recordId": "site-harappa",
+      "statement": "The four-site fuel study infers wood and alternative fuels at Harappa, Kanmer and Shikarpur, with cane particularly important at Alamgirpur.",
+      "sourceId": "FUELS",
+      "author": "Lancelotti",
+      "publicationYear": 2018,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Dung as a fuel resource and Conclusions",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0192364",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "Crop waste can leave traces similar to those of fodder in dung. Their relative quantities remain uncertain.",
+      "kind": "Interpretation"
+    },
+    {
+      "id": "potters-rims",
+      "recordId": "topic-science-how-village-potters-built-a-vessel",
+      "statement": "Join marks on village pottery from northwest India show that potters could attach a rim and finish it on the wheel after forming the body.",
+      "sourceId": "POTTERS",
+      "author": "Parikh & Petrie",
+      "publicationYear": 2019,
+      "page": null,
+      "figure": "4",
+      "table": null,
+      "section": "Indus villages and ceramic production in northwest India",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643715/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "Wheel marks on one part do not establish the forming technique of the entire vessel.",
+      "kind": "Manufacturing traces"
+    },
+    {
+      "id": "potters-cloth",
+      "recordId": "topic-science-how-village-potters-built-a-vessel",
+      "statement": "Five sherds from Masudpur VII bore textile impressions. The authors suggest that cloth touched the clay before firing.",
+      "sourceId": "POTTERS",
+      "author": "Parikh & Petrie",
+      "publicationYear": 2019,
+      "page": null,
+      "figure": null,
+      "table": null,
+      "section": "Indus villages and ceramic production in northwest India",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643715/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The impressions do not identify the fibre or show that the cloth was clothing.",
+      "kind": "Manufacturing traces"
+    },
+    {
+      "id": "kunal-droplets",
+      "recordId": "topic-science-copper-working-at-kunal",
+      "statement": "Researchers observed small copper droplets within the glassy slag from Kunal in Haryana.",
+      "sourceId": "KUNAL",
+      "author": "Kanth, Singh & Mani",
+      "publicationYear": 2022,
+      "page": null,
+      "figure": "3E",
+      "table": null,
+      "section": "3.2. Optical microscopic examination",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10989616/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "A trapped droplet records metalworking waste. It cannot identify the finished products.",
+      "kind": "Microscopic observation"
+    },
+    {
+      "id": "kunal-minerals",
+      "recordId": "topic-science-copper-working-at-kunal",
+      "statement": "X-ray diffraction showed prominent fayalite and magnetite in Kunal’s glassy slag and calcite in the granular slag.",
+      "sourceId": "KUNAL",
+      "author": "Kanth, Singh & Mani",
+      "publicationYear": 2022,
+      "page": null,
+      "figure": "4–5",
+      "table": null,
+      "section": "3.3. Phase composition",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10989616/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "These are mineral identifications for the analysed samples. They do not fix the ore source.",
+      "kind": "Mineral identification"
+    },
+    {
+      "id": "animals-teeth",
+      "recordId": "site-farmana",
+      "statement": "Animal tooth enamel from Farmana, Masudpur I and Masudpur VII had similar strontium isotope ratios to teeth from Rakhigarhi.",
+      "sourceId": "ANIMALS",
+      "author": "Petrie et al.",
+      "publicationYear": 2024,
+      "page": null,
+      "figure": "3",
+      "table": "2",
+      "section": "Materials and methods · Results",
+      "sourceUrl": "https://www.nature.com/articles/s41598-023-50249-3",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "Overlapping geological signatures make local movements difficult to detect. The 94 measurements came from 39 teeth across the four newly sampled sites.",
+      "kind": "Isotope measurements"
+    },
+    {
+      "id": "animals-transport",
+      "recordId": "site-harappa",
+      "statement": "The regional strontium study found limited evidence for distant movement of cattle. One bovid from Harappa had an enamel signature consistent with Haryana.",
+      "sourceId": "ANIMALS",
+      "author": "Petrie et al.",
+      "publicationYear": 2024,
+      "page": null,
+      "figure": "3",
+      "table": null,
+      "section": "Discussion, Long-distance movement and the Indus Civilisation",
+      "sourceUrl": "https://www.nature.com/articles/s41598-023-50249-3",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "An isotopic match is not a unique birthplace. The teeth do not reveal an animal’s load or adult travel history.",
+      "kind": "Interpretation"
+    },
+    {
+      "id": "cholo-clusters",
+      "recordId": "topic-excavations-looking-for-mounds-in-cholistan",
+      "statement": "A satellite survey in Cholistan identified 337 clusters of pixels with mound-like signatures at a model threshold above 0.55.",
+      "sourceId": "CHOLO",
+      "author": "Orengo et al.",
+      "publicationYear": 2020,
+      "page": null,
+      "figure": "5–6",
+      "table": null,
+      "section": "Results, RF Probability Field",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414161/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "A predicted surface signature cannot establish a settlement date or replace field inspection.",
+      "kind": "Remote sensing"
+    },
+    {
+      "id": "cholo-matches",
+      "recordId": "topic-excavations-looking-for-mounds-in-cholistan",
+      "statement": "The Cholistan team linked 71 of 337 candidate clusters to earlier survey records with reasonable confidence.",
+      "sourceId": "CHOLO",
+      "author": "Orengo et al.",
+      "publicationYear": 2020,
+      "page": null,
+      "figure": "5–6",
+      "table": null,
+      "section": "Results, RF Probability Field",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414161/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The 71 include five training and twenty validation mounds. Uncertain historic locations can prevent matches.",
+      "kind": "Survey comparison"
+    },
+    {
+      "id": "synch-counts",
+      "recordId": "site-rakhigarhi",
+      "statement": "The Rakhigarhi Hinterland Survey assigned 17 sites to the Mature Harappan period and 33 to the Late Harappan period.",
+      "sourceId": "SYNCH",
+      "author": "Petrie & Lynam",
+      "publicationYear": 2020,
+      "page": null,
+      "figure": null,
+      "table": "5",
+      "section": "Settlement Dynamics on the Plains of Northwestern India",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7665820/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "A site can be occupied for only part of a period. The totals cover different spans of time.",
+      "kind": "Survey comparison"
+    },
+    {
+      "id": "synch-overlap",
+      "recordId": "site-rakhigarhi",
+      "statement": "For the Rakhigarhi hinterland, the simulated mean number of simultaneously occupied sites was 12.00 in the Mature period and 9.64 in the Late period.",
+      "sourceId": "SYNCH",
+      "author": "Petrie & Lynam",
+      "publicationYear": 2020,
+      "page": null,
+      "figure": null,
+      "table": "7",
+      "section": "Settlement Dynamics on the Plains of Northwestern India",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7665820/",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The reported standard deviations were 1.82 and 3.60 sites, respectively. These estimates depend on assumptions about continuity.",
+      "kind": "Model estimate"
+    },
+    {
+      "id": "rgr7-counts",
+      "recordId": "site-rakhigarhi",
+      "statement": "At Rakhigarhi, the 2013–16 cemetery study classified 53 contexts as 41 primary, 5 secondary, 6 symbolic and 1 unused.",
+      "sourceId": "RGR7",
+      "author": "Shinde et al.",
+      "publicationYear": 2018,
+      "page": null,
+      "figure": null,
+      "table": "1",
+      "section": "The burials at Rakhigarhi",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0192299",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "The 53 contexts are neither a count of individuals nor the total cemetery population. Later excavations are separate.",
+      "kind": "Excavated context"
+    },
+    {
+      "id": "rgr7-pit",
+      "recordId": "site-rakhigarhi",
+      "statement": "The Rakhigarhi excavators found no human or animal bones or grave goods in pit A2/BR30. They interpreted it as possibly unused.",
+      "sourceId": "RGR7",
+      "author": "Shinde et al.",
+      "publicationYear": 2018,
+      "page": null,
+      "figure": null,
+      "table": "1",
+      "section": "The burials at Rakhigarhi",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0192299",
+      "verification": "Full article checked against the cited passage",
+      "qualification": "An absence of finds cannot reveal why the pit remained empty. Symbolic burials were a separate category.",
+      "kind": "Interpretation"
     }
   ],
   "recordKinds": {
@@ -1678,6 +2170,209 @@
   ],
   "studyUpdates": [
     {
+      "sourceId": "BHANDO",
+      "date": "2025",
+      "theme": "Food and farming",
+      "title": "How early did pearl millet reach Sindh?",
+      "method": "Researchers identified grains by shape and anatomy, then radiocarbon dated two individual grains from the same ash deposit.",
+      "finding": "Two charred grains from Bhando Qubo in Sindh place pearl millet there around 2500 BCE. Dating the grains themselves gives firmer evidence of the crop’s presence than dating nearby pottery.",
+      "limits": "Both grains came from one layer. They cannot establish the first arrival, the transport route or how widely people grew the crop.",
+      "claimIds": [
+        "bhando-ash",
+        "bhando-dates"
+      ]
+    },
+    {
+      "sourceId": "DAIRY",
+      "date": "2020",
+      "theme": "Food and farming",
+      "title": "What did milk leave behind in a pot?",
+      "method": "The team compared carbon isotopes in two fatty acids absorbed by pottery from Kotada Bhadli, Gujarat, occupied around 2300–1950 BCE.",
+      "finding": "At Kotada Bhadli in Gujarat, researchers selected 21 of 59 pottery fragments for isotope analysis. At least five showed traces of dairy fat even when the researchers allowed for mixtures of animal fats.",
+      "limits": "The 21 samples were selected for preservation. Their results cannot give the proportion of dairy foods in the whole settlement’s diet or distinguish milk, curds and other products.",
+      "claimIds": [
+        "dairy-selection",
+        "dairy-fat"
+      ],
+      "related": "LIPIDS"
+    },
+    {
+      "sourceId": "LIPIDS",
+      "date": "2021",
+      "theme": "Food and farming",
+      "title": "Were perforated jars cheese strainers?",
+      "method": "The team extracted fats absorbed in pottery at seven settlements in northwest India and compared isotope measurements across vessel shapes.",
+      "finding": "Of 23 perforated fragments, 15 had lipid concentrations comparable to rims of other pots. Their chemical signatures could reflect plant products, animal fats or mixtures. The authors questioned a mainly dairy role for this sample.",
+      "limits": "Low lipid yields and repeated use can blur the signal. This sample cannot explain every perforated vessel in the Indus region.",
+      "claimIds": [
+        "lipids-samples",
+        "lipids-sites"
+      ],
+      "related": "DAIRY"
+    },
+    {
+      "sourceId": "RICE",
+      "date": "2017",
+      "theme": "Food and farming",
+      "title": "Does finding rice mean a field was flooded?",
+      "method": "The researchers classified the bases of rice spikelets, where the grain separates from the stalk. They separately examined weeds that favour wet or dry ground.",
+      "finding": "At Masudpur VII, wild-type and domesticated-type bases occurred together. Across three settlements the weeds gave no consistent sign of a shift to wetter fields as domesticated traits became more common.",
+      "limits": "Some contexts produced very few remains. A domesticated trait describes the plant. It does not identify how a farmer watered a field.",
+      "claimIds": [
+        "rice-bases",
+        "rice-weeds"
+      ]
+    },
+    {
+      "sourceId": "KHIRSARA",
+      "date": "2017",
+      "theme": "Food and farming",
+      "title": "How did crops change at Khirsara?",
+      "method": "The study compared charred seeds and grains from three archaeological phases with carbon isotope measurements of soil organic matter.",
+      "finding": "Small-grained millets rose from about 14% of the crop remains in phase 1A to about 85% in phase 1B. The authors suggest that farmers adapted to weaker rainfall.",
+      "limits": "These proportions measure preserved remains. Harvest weights, field areas and calories remain unknown. The overlap with drying does not establish why individual farmers changed crops.",
+      "claimIds": [
+        "khirsara-early",
+        "khirsara-change"
+      ],
+      "chart": {
+        "caption": "Approximate millet share of crop remains",
+        "rows": [
+          [
+            "Phase 1A",
+            14
+          ],
+          [
+            "Transition",
+            68
+          ],
+          [
+            "Phase 1B",
+            85
+          ]
+        ],
+        "maximum": 100,
+        "unit": "%"
+      }
+    },
+    {
+      "sourceId": "FUELS",
+      "date": "2018",
+      "theme": "Craft and fuel",
+      "title": "What kept Harappan hearths burning?",
+      "method": "The researcher compared wood charcoal, microscopic plant remains, sediment chemistry and spherulites, tiny mineral spheres that can form in animal dung.",
+      "finding": "Spherulites appeared in seven of eight fireplace samples at Kanmer and two of four at Harappa. The combined evidence suggests people burned wood and dung, and may also have used crop waste.",
+      "limits": "Individual hearth deposits can represent a single fire. Preservation varies, and the counts cannot measure how much fuel a settlement consumed.",
+      "claimIds": [
+        "fuels-hearths",
+        "fuels-fuel"
+      ]
+    },
+    {
+      "sourceId": "POTTERS",
+      "date": "2019",
+      "theme": "Craft and fuel",
+      "title": "Can a handmade pot have a wheel-finished rim?",
+      "method": "The researchers examined joins, surface marks and decoration on pottery from villages in northwest India.",
+      "finding": "Some vessels combined a body built from coils of clay with a wheel-finished rim. Five fragments from Masudpur VII retained impressions of cloth, an indirect trace of textiles that rarely survive.",
+      "limits": "Finishing can erase earlier marks. The impressions suggest contact with cloth before firing but cannot identify a garment, a fibre or a particular craftsperson.",
+      "claimIds": [
+        "potters-rims",
+        "potters-cloth"
+      ]
+    },
+    {
+      "sourceId": "KUNAL",
+      "date": "2022",
+      "theme": "Craft and fuel",
+      "title": "What survives after copper smelting?",
+      "method": "The team used microscopy and X-ray diffraction to examine glassy and granular slag, the waste left by metalworking at Kunal.",
+      "finding": "At Kunal in Haryana, the glassy slag contained microscopic copper droplets. Its prominent minerals included fayalite, an iron silicate, and magnetite, an iron oxide. The granular sample also contained abundant calcite.",
+      "limits": "The study examined selected waste samples. They cannot establish the scale of regional production or identify the mine supplying the ore.",
+      "claimIds": [
+        "kunal-droplets",
+        "kunal-minerals"
+      ]
+    },
+    {
+      "sourceId": "ANIMALS",
+      "date": "2024",
+      "theme": "Settlements and exchange",
+      "title": "Did the same animals travel the entire trade route?",
+      "method": "Researchers measured strontium isotopes in 94 samples from 39 animal teeth from Farmana, Masudpur I, Masudpur VII and Alamgirpur. They compared these results with published data from other parts of the Indus region.",
+      "finding": "Strontium ratios in teeth from Farmana and the two Masudpur sites resembled those at Rakhigarhi. The wider comparison showed little evidence of long-distance cattle movement and some pigs with apparently distant origins.",
+      "limits": "Enamel records the period when it formed. Trips later in life, or between areas with similar geology, may leave no detectable difference. Relay transport remains a hypothesis.",
+      "claimIds": [
+        "animals-teeth",
+        "animals-transport"
+      ]
+    },
+    {
+      "sourceId": "CHOLO",
+      "date": "2020",
+      "theme": "Settlements and exchange",
+      "title": "How many satellite detections are known sites?",
+      "method": "A random forest classifier combined Sentinel-1 radar with Sentinel-2 optical imagery taken at different times in Cholistan, Pakistan.",
+      "finding": "Satellite images of Cholistan, Pakistan, revealed 337 clusters with mound-like surface signatures. Of these, 71 could be linked with reasonable confidence to records from earlier surveys, including the 25 used to train and test the model.",
+      "limits": "Older survey coordinates can be imprecise. An unmatched cluster is a candidate for field investigation. It could be an already recorded site or a feature of another date.",
+      "claimIds": [
+        "cholo-clusters",
+        "cholo-matches"
+      ],
+      "related": "SYNCH"
+    },
+    {
+      "sourceId": "SYNCH",
+      "date": "2020",
+      "theme": "Settlements and exchange",
+      "title": "Were neighbouring settlements occupied at the same time?",
+      "method": "The authors compared settlement records across successive periods and simulated how long occupation at different places might overlap.",
+      "finding": "For the Rakhigarhi hinterland, the survey totals rose from 17 sites in the Mature period to 33 in the Late period. The model estimated averages of 12 and about 10 settlements occupied at any one time, respectively.",
+      "limits": "These are model averages with substantial uncertainty. The simulation cannot identify which villages coexisted or count the people living in them.",
+      "claimIds": [
+        "synch-counts",
+        "synch-overlap"
+      ],
+      "related": "CHOLO"
+    },
+    {
+      "sourceId": "RGR7",
+      "date": "2018",
+      "theme": "Burial practices",
+      "title": "How did excavators distinguish an empty grave from a symbolic one?",
+      "method": "The team recorded pit shapes, skeletal arrangements and associated objects in 53 cemetery contexts at Rakhigarhi during the 2013–16 campaigns.",
+      "finding": "At Rakhigarhi, researchers classified six features with grave goods but no surviving human remains as symbolic. One pit, A2/BR30, held neither bones nor offerings. The team suggested it went unused.",
+      "limits": "These are excavation categories from one study. Preservation complicates interpretation, and the features cannot establish particular beliefs. The 2025–26 field report covers a separate campaign.",
+      "claimIds": [
+        "rgr7-counts",
+        "rgr7-pit"
+      ],
+      "chart": {
+        "caption": "Cemetery contexts, 2013–16 (53 total)",
+        "rows": [
+          [
+            "Primary",
+            41
+          ],
+          [
+            "Secondary",
+            5
+          ],
+          [
+            "Symbolic",
+            6
+          ],
+          [
+            "Unused",
+            1
+          ]
+        ],
+        "maximum": 53,
+        "unit": ""
+      },
+      "related": "PIB"
+    },
+    {
       "sourceId": "GINI",
       "date": "2026-05-18",
       "title": "Residential inequality at Mohenjo-daro",
@@ -1689,7 +2384,8 @@
         "gini-overall",
         "gini-dkg-early",
         "gini-dkg-late"
-      ]
+      ],
+      "theme": "Settlements and exchange"
     },
     {
       "sourceId": "MUT",
@@ -1701,7 +2397,8 @@
       "claimIds": [
         "mehrgarh-cemetery-start",
         "mehrgarh-sample-n"
-      ]
+      ],
+      "theme": "Climate and chronology"
     },
     {
       "sourceId": "DRO",
@@ -1712,7 +2409,8 @@
       "limits": "Basin-scale inference; no sole cause of societal transformation demonstrated.",
       "claimIds": [
         "drought-model"
-      ]
+      ],
+      "theme": "Climate and chronology"
     },
     {
       "sourceId": "PIB",
@@ -1724,7 +2422,9 @@
       "claimIds": [
         "rakhigarhi-burials",
         "rakhigarhi-transfer"
-      ]
+      ],
+      "theme": "Burial practices",
+      "related": "RGR7"
     }
   ],
   "notes": "New records paraphrase checked source text. Missing pages, uncertainty, laboratory values and exact loci remain null. Existing articles are not retroactively labelled claim-verified.",
@@ -2085,18 +2785,34 @@
     }
   ],
   "revision": {
-    "baseline": "5b12344455e5f1d7c4a9c0cc9819624a9f1a056a",
-    "date": "2026-12-06",
-    "notes": [
-      "Added two sourced individual weight records and 24 published group means.",
-      "Added five source-checked museum catalogue objects.",
-      "Added four conventional Harappa phase intervals."
-    ],
+    "baseline": "d2c9d8ea35e0cae3c775c6d12ab6a0cbd93cf483",
+    "date": "2026-12-13",
     "previousCounts": {
       "sites": 29,
-      "artifacts": 22,
-      "sources": 69,
-      "claims": 33
+      "artifacts": 25,
+      "sources": 73,
+      "claims": 35
+    },
+    "notes": [
+      "Added twelve published studies on crops, cooking, crafts, exchange, cemeteries and survey methods.",
+      "Linked 24 findings to their original articles and added context to the perforated vessels and terracotta carts."
+    ]
+  },
+  "previousRevisions": [
+    {
+      "baseline": "5b12344455e5f1d7c4a9c0cc9819624a9f1a056a",
+      "date": "2026-12-06",
+      "notes": [
+        "Added two sourced individual weight records and 24 published group means.",
+        "Added five source-checked museum catalogue objects.",
+        "Added four conventional Harappa phase intervals."
+      ],
+      "previousCounts": {
+        "sites": 29,
+        "artifacts": 22,
+        "sources": 69,
+        "claims": 33
+      }
     }
-  }
+  ]
 }

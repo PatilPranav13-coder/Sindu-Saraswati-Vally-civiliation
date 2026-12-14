@@ -137,10 +137,27 @@ function waterWaveSlope(waves,x,y) {
   return slope;
 }
 
+// A fixed camera only needs a new water layer. Capture the finished frame
+// once, including labels and ground shadows. beginWaterFrame invalidates
+// this cache when the geometry, zoom, canvas dimensions or pose changes.
+function drawWaterFrame(canvas,ctx,view) {
+  const s=view.surface;
+  if(!s.still) {
+    s.still=ctx.getImageData(0,0,s.width,s.height);
+    s.animated=ctx.createImageData(s.width,s.height);
+    s.wet=[];
+    for(let i=0;i<s.owners.length;i++)if(s.owners[i])s.wet.push(i);
+  }
+  s.animated.data.set(s.still.data);
+  paintWaterRipples(canvas,s.animated,performance.now());
+  ctx.putImageData(s.animated,0,0);
+  if(!view.ripples.length)s.still=s.animated=s.wet=null;
+}
+
 function paintWaterRipples(canvas,image,time) {
   const view=waterViews.get(canvas);
   if(!view?.surface)return;
-  if(view.button)view.button.disabled=!view.surface.owners.some(owner=>owner>0);
+
   if(!view.ripples.length)return;
   view.ripples=view.ripples.filter(ripple=>(time-ripple.start)/1000<rippleDuration);
   if(!view.ripples.length)return;
@@ -152,8 +169,7 @@ function paintWaterRipples(canvas,image,time) {
     wavesByPool.set(ripple.pool,waves);
   }
   const {owners,depth,modelX,modelY,width}=view.surface;
-  for(let i=0;i<owners.length;i++) {
-    if(!owners[i])continue;
+  for(const i of view.surface.wet) {
     const waves=wavesByPool.get(owners[i]);
     if(!waves)continue;
     const x=i%width, y=Math.floor(i/width), z=depth[i];
@@ -163,4 +179,21 @@ function paintWaterRipples(canvas,image,time) {
     image.data[offset+1]+=125*shade;
     image.data[offset+2]+=138*shade;
   }
+}
+
+// Use surface coordinates, rather than screen coordinates, to keep the
+// reflection pattern anchored in the basin when the viewer orbits.
+function basinLight(surface,pool) {
+  const {modelX,modelY}=surface;
+  const sx=12/(pool.right-pool.left),sy=7/(pool.back-pool.front);
+  return (px,py,depth)=>{
+    const x=(modelX(px,py,depth)-pool.left)*sx;
+    const y=(modelY(px,py,depth)-pool.front)*sy;
+    const edge=Math.min(x,y,12-x,7-y);
+    const wave=Math.sin(7*x+3*y)+.55*Math.sin(14*y-3*x);
+    const crest=Math.sin(y*18+wave*1.7)*Math.sin(x*2-y*8+wave);
+    const fleck=Math.max(0,crest-.64);
+    const reflection=.08*Math.sin(x*.7+y*1.8+wave*.39);
+    return 1.06+reflection+wave*.025+crest*.062+fleck*fleck*3.3-.27*Math.max(0,1-edge*1.7);
+  };
 }

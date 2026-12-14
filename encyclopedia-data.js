@@ -6,11 +6,11 @@ window.IVC_ENC=[
     "category": "Sculpture",
     "site": "Mohenjo-daro",
     "date": "Mature Harappan, generally late urban occupation; often dated c. 2200–1900 BCE",
-    "discovery": "1927; Dikshit excavations, DK area, object DK 1909",
+    "discovery": "DK 1909, Chamber 1, Block 2, Section B of the DK area, Mohenjo-daro",
     "location": "National Museum of Pakistan, Karachi • accession 50.852",
     "material": "White steatite (soapstone), low-fired",
     "dimensions": "17.5 cm high × 11 cm wide (Kenoyer catalogue)",
-    "intro": "A small, carefully carved male bust became one of the best-known images of the Harappan world. Its familiar title is a modern interpretation, not the name or office of an identified historical person.",
+    "intro": "A bearded man wears a band with a round ornament across his forehead. Only the head and shoulders of the small stone sculpture survive. The name “Priest-King” reflects a modern guess about his status.",
     "photos": [
       {
         "file": "Mohenjo-daro Priesterkönig.jpeg",
@@ -27,17 +27,17 @@ window.IVC_ENC=[
       },
       {
         "title": "Discovery and context",
-        "text": "The field number DK 1909 belongs to the Dikshit excavations at Mohenjo-daro. The piece was recovered in 1927; the excavation publication records a broken figure, so the findspot need not be the place where it was originally displayed.",
+        "text": "The excavation register places DK 1909 in Chamber 1 of Block 2, Section B, 4 ft 6 in (about 1.37 m) below the ground surface. The report describes a passage below floor level. Its authors thought the carving might have rolled into the passage when walls collapsed. Where it originally stood remains unknown.",
         "status": "Evidence"
       },
       {
         "title": "How it was made",
-        "text": "The sculptor worked a soft stone and the object was fired. Incised eyes, a carefully arranged beard, a headband, armband and a garment decorated with repeating three-lobed and circular designs survive.",
+        "text": "The sculptor worked soft steatite. On the shawl, look for a small dot in the centre of each circular or three-lobed motif. Kenoyer describes drill marks and traces of a chisel. The stone was fired at a low temperature.",
         "status": "Evidence"
       },
       {
         "title": "What the original looked like",
-        "text": "Red pigment remains in parts of the garment decoration. Inlay and separately attached ornaments are plausible; small holes and recessed areas suggest missing details. Its lower part has not survived.",
+        "text": "The shawl crosses the left shoulder and passes under the right arm. Excavators recorded red pigment inside the patterns. Holes beneath the ears suggest an attachment, perhaps an ornament. The lower body and part of the back of the head are missing.",
         "status": "Evidence"
       },
       {
@@ -55,6 +55,18 @@ window.IVC_ENC=[
       {
         "title": "J. M. Kenoyer — sculpture, material, accession and excavation reference",
         "url": "https://www.harappa.com/slide/priest-king"
+      },
+      {
+        "title": "Marshall (ed.), Mohenjo-daro and the Indus Civilization, vol. I (1931), p. 356 · DK 1909, depth and garment",
+        "url": "https://archive.org/details/in.ernet.dli.2015.722/page/n398/mode/1up"
+      },
+      {
+        "title": "Excavation account, p. 237 · Passage below the floor and possible displacement",
+        "url": "https://archive.org/details/in.ernet.dli.2015.722/page/n279/mode/1up"
+      },
+      {
+        "title": "Excavation register, p. 254 · Finds from Block 2",
+        "url": "https://archive.org/details/in.ernet.dli.2015.722/page/n296/mode/1up"
       },
       {
         "title": "Kenoyer — side-view photograph",
@@ -205,9 +217,22 @@ window.IVC_ENC=[
         "title": "What survives today?",
         "text": "Parts of the exposed masonry have been restored with modern replacement bricks, and the surrounding colonnades include reconstruction. Photographs show excavated and conserved ruins, not an untouched Bronze Age structure.",
         "status": "Evidence"
+      },
+      {
+        "title": "What lay beside the tank?",
+        "text": "Buried cross-walls formed mud-filled cells that supported the paved walk. Beyond the walk, Passage 12 ran alongside the east chambers. Chamber 15 had a partition and a later recess over a disused water chute. Chamber 16 contained a brick-lined well. The excavators did not establish that these chambers served as changing rooms.",
+        "status": "Evidence"
       }
     ],
     "sources": [
+      {
+        "title": "Ardeleanu-Jansen et al. — Great Bath plan, p. 62, Plate 6, after Marshall (1931), Plate XXII",
+        "url": "https://ignca.gov.in/Asi_data/70897.pdf#page=62"
+      },
+      {
+        "title": "Marshall (ed., 1931), vol. I — foundations, pp. 135–136, east chambers, pp. 138–139, and well, p. 142",
+        "url": "https://archive.org/details/in.ernet.dli.2015.722/page/n177/mode/1up"
+      },
       {
         "title": "Kenoyer — Great Bath: structure and water supply",
         "url": "https://www.harappa.com/content/great-bath-mohenjo-daro-c"
@@ -722,12 +747,21 @@ window.IVC_ENC=[
         "title": "Possible purpose",
         "text": "They are conventionally called toys or models. They reveal familiarity with wheeled vehicles, but their exact users and purpose cannot be established.",
         "status": "Interpretation"
+      },
+      {
+        "title": "Could carts carry goods between cities?",
+        "text": "Animal tooth enamel gives a separate test of travel. Few cattle in a regional study showed evidence of crossing distant geological zones while their teeth formed. Goods may have changed hands or moved by boat along part of a route. The clay models cannot tell us how transport was organised.",
+        "status": "Interpretation"
       }
     ],
     "sources": [
       {
         "title": "Sahni (1921) — archival report and object numbers",
         "url": "https://www.harappa.com/slide/two-terracotta-toy-carts"
+      },
+      {
+        "title": "Petrie et al. (2024) — Animal movement on the hoof and on the cart and its implications for understanding exchange within the Indus Civilisation",
+        "url": "https://www.nature.com/articles/s41598-023-50249-3"
       }
     ],
     "question": "What might small objects reveal about children's lives and everyday transportation?"
@@ -804,12 +838,25 @@ window.IVC_ENC=[
         "title": "Evidence limitations",
         "text": "A vessel's shape alone cannot identify its contents. Associated containers, use-wear and chemical residue analysis are needed.",
         "status": "Uncertain"
+      },
+      {
+        "title": "What did residue tests find?",
+        "text": "Of 23 fragments of perforated pots from northwest India, 15 held concentrations of fats comparable to other vessel rims. The study found little support for a mainly dairy use. At Kotada Bhadli in Gujarat, a separate study found dairy fats in a selection of pottery of different shapes. A dairy signal at one settlement cannot identify the use of this particular jar.",
+        "status": "Comparative evidence"
       }
     ],
     "sources": [
       {
         "title": "Kenoyer — archaeological and residue-based interpretations",
         "url": "https://www.harappa.com/slide/perforated-jar"
+      },
+      {
+        "title": "Suryanarayan et al. (2021) — Lipid residues in pottery from the Indus Civilisation in northwest India",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829615/"
+      },
+      {
+        "title": "Chakraborty et al. (2020) — Compound specific isotope analysis of lipid residues provides the earliest direct evidence of dairy product processing in South Asia",
+        "url": "https://www.nature.com/articles/s41598-020-72963-y"
       }
     ],
     "question": "Could chemical traces tell us what ancient people cooked and drank?"
@@ -1434,17 +1481,17 @@ window.IVC_ENC=[
     "id": "ernestite-drills",
     "name": "Ernestite bead drills",
     "category": "Jewellery & craft",
-    "site": "Harappan specialist workshops, including bead-production centers",
+    "site": "Kanmer, Gujarat",
     "date": "Mature Harappan craft tradition",
-    "discovery": "Recovered drill fragments and production evidence; research reported in 2025",
+    "discovery": "Two drill bits from Kanmer were analysed alongside stones from Kanmer, Bhagatrav and Dholavira in the 2025 study.",
     "location": "Multiple archaeological research assemblages; individual inventory not specified",
     "material": "Hard silicate-rich drill material; engineered material interpretation reported for analyzed examples",
     "dimensions": "Varies by recovered drill",
     "intro": "Tiny drill fragments provide evidence for an unusually demanding precision craft: producing long perforations in hard stones.",
     "photos": [],
     "photoSource": {
-      "title": "Nature India — Harappans engineered their own super-stone",
-      "url": "https://www.nature.com/articles/d44151-025-00231-x"
+      "title": "Original photographs · Fig. 2b, drill bits from Kanmer",
+      "url": "https://www.nature.com/articles/s40494-025-02147-2/figures/2"
     },
     "sections": [
       {
@@ -1454,7 +1501,7 @@ window.IVC_ENC=[
       },
       {
         "title": "Recent research",
-        "text": "A 2025 report describes evidence consistent with deliberately manufactured high-temperature drill material in analyzed samples. That finding should not automatically be generalized to every drill.",
+        "text": "In Figure 2b, count the drill bits from the left. The team sampled the first and third. Their strontium and neodymium isotope measurements overlap those of the stones. The authors suggest that the mineral textures may record deliberate heating to about 1,100 °C. Their proposed recipe remains a hypothesis.",
         "status": "Scientific study"
       },
       {
@@ -1464,6 +1511,10 @@ window.IVC_ENC=[
       }
     ],
     "sources": [
+      {
+        "title": "Mahala et al. (2025) · Origin of the Harappan Ernestites, npj Heritage Science",
+        "url": "https://doi.org/10.1038/s40494-025-02147-2"
+      },
       {
         "title": "Nature India (2025) — report on engineered drill material",
         "url": "https://www.nature.com/articles/d44151-025-00231-x"

@@ -323,7 +323,7 @@ class Handler(BaseHTTPRequestHandler):
         file=(self.server.root/p).resolve()
         if not file.is_relative_to(self.server.root) or not file.is_file():
             raise ApiError(404,'Not found.')
-        if file.suffix.lower() not in {'.html','.js','.css','.json','.geojson','.csv','.pdf','.md','.png','.jpg','.jpeg','.webp','.svg','.obj','.glb','.gltf','.woff2'}:
+        if file.suffix.lower() not in {'.html','.js','.css','.json','.geojson','.csv','.pdf','.md','.png','.jpg','.jpeg','.webp','.svg','.obj','.glb','.gltf','.woff','.woff2'}:
             raise ApiError(404,'Not found.')
         self.send_response(200);self.headers_common(model_worker=p=='src/intelligence-worker.js')
         mime=mimetypes.guess_type(str(file))[0] or 'application/octet-stream'
